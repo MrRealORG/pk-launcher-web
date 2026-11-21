@@ -1,1 +1,73 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="multiplayer/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="winter">
+<head>
+<pk-head title="Multiplayer — PK Launcher" desc="Servers with live player counts, Quick Join and friends today. Coming soon: real Server List Ping from Rust, LAN worlds, servers.dat import, one-click join and version hints." og="multiplayer" path="multiplayer/" mood="winter"></pk-head>
+</head>
+<body class="p-mp">
+<pk-nav active="multiplayer"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>05</i> / Multiplayer</span><span class="tag tag--soon">New browser coming soon</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Ping it <em>for real.</em></h1>
+    <p class="lede rv" style="--i:1">Today the launcher has My servers, Featured and Recent with live player counts, Quick Join from home, and friends. A rebuilt server browser is being tested now. Here is what's in it, written as a server list.</p>
+  </div>
+</header>
+
+<section class="wrap" aria-labelledby="srvT">
+  <h2 class="sr" id="srvT">Multiplayer features as a server list</h2>
+  <div class="srv step">
+    <div class="srv__bar">
+      <div class="srv__tabs" role="tablist" aria-label="Filter">
+        <button role="tab" aria-selected="true" data-f="all">All</button>
+        <button role="tab" aria-selected="false" data-f="now">In the launcher</button>
+        <button role="tab" aria-selected="false" data-f="soon">Coming soon</button>
+      </div>
+      <span class="srv__count px" id="srvCount">9 entries</span>
+    </div>
+    <ol class="srv__list" id="srvList">
+      <li data-s="soon"><i class="ico ico--a"></i><div><b>Real Server List Ping</b><p class="motd"><span class="m1">Looks up SRV records, speaks the 1.7+ protocol</span> <span class="m2">and falls back to legacy ping.</span> Latency, MOTD colours and icons, straight from Rust.</p></div><span class="ping" data-bars="5"></span><span class="tag tag--soon">Soon</span></li>
+      <li data-s="soon"><i class="ico ico--b"></i><div><b>LAN worlds</b><p class="motd">Finds worlds opened to LAN on your network. <span class="m1">Listens only while the LAN tab is open</span>, then stops by itself.</p></div><span class="ping" data-bars="4"></span><span class="tag tag--soon">Soon</span></li>
+      <li data-s="soon"><i class="ico ico--c"></i><div><b>One-click Join</b><p class="motd">Launches the instance you picked and drops you on the server. <span class="m2">Online-mode servers still need your normal sign-in.</span></p></div><span class="ping" data-bars="5"></span><span class="tag tag--soon">Soon</span></li>
+      <li data-s="soon"><i class="ico ico--d"></i><div><b>Import servers.dat</b><p class="motd">Pick an instance and choose which of its in-game servers to bring in. <span class="m1">Ones you already saved are skipped.</span></p></div><span class="ping" data-bars="3"></span><span class="tag tag--soon">Soon</span></li>
+      <li data-s="soon"><i class="ico ico--e"></i><div><b>Version hints</b><p class="motd">A “Needs 1.21.4” chip, <span class="m2">only when the server really needs a different version</span> than your instance.</p></div><span class="ping" data-bars="4"></span><span class="tag tag--soon">Soon</span></li>
+      <li data-s="soon"><i class="ico ico--f"></i><div><b>Add with a live preview</b><p class="motd">Type an address and it pings as you type. <span class="m1">host, host:port, IPv4 or [IPv6]:port</span>.</p></div><span class="ping" data-bars="5"></span><span class="tag tag--soon">Soon</span></li>
+      <li data-s="now"><i class="ico ico--g"></i><div><b>My servers, Featured, Recent</b><p class="motd">One place for your servers, with <span class="m1">live player counts</span>.</p></div><span class="ping" data-bars="5"></span><span class="tag">Now</span></li>
+      <li data-s="now"><i class="ico ico--h"></i><div><b>Quick Join from home</b><p class="motd">Your favourite servers sit right beside the Launch button.</p></div><span class="ping" data-bars="5"></span><span class="tag">Now</span></li>
+      <li data-s="now"><i class="ico ico--i"></i><div><b>Friends &amp; chat</b><p class="motd">Add friends, chat and send server invites. <span class="m2">Online status is coming soon</span>: nothing made up meanwhile.</p></div><span class="ping" data-bars="4"></span><span class="tag">Now</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="lanT">
+  <div class="wrap two two--media">
+    <div class="radar" aria-hidden="true"><i></i><i></i><i></i><b></b><span class="blip blip--1"></span><span class="blip blip--2"></span></div>
+    <div>
+      <h2 class="px d2" id="lanT">LAN worlds, <em>found.</em></h2>
+      <p class="lede">When a friend opens a world to LAN, Minecraft announces it on your network. The new LAN tab listens for that, shows the world with its host, and forgets it 6 seconds after the last announcement.</p>
+      <dl class="ledger">
+        <div><dt>Shares the port</dt><dd>It can listen alongside a running Minecraft.</dd></div>
+        <div><dt>Stops by itself</dt><dd>When you leave the tab, or 45 s after the page last asked.</dd></div>
+        <div><dt>Sleeps</dt><dd>The radar pauses while a game runs. Reduce motion stills it.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<pk-terrain seed="mp-snow"></pk-terrain>
+<section class="sec band" aria-labelledby="shotsT">
+  <div class="wrap">
+    <h2 class="px d3" id="shotsT">The new browser, in testing.</h2>
+    <div class="mp-shots">
+      <figure class="frame step rv"><pk-shot name="servers" alt="New server browser preview: servers with icons, MOTDs, versions, player counts, latency and Join buttons"></pk-shot><figcaption class="frame__cap">Preview build · My servers</figcaption></figure>
+      <figure class="frame step rv" style="--i:1"><pk-shot name="lan" alt="New server browser preview: LAN worlds found on the local network"></pk-shot><figcaption class="frame__cap">Preview build · LAN</figcaption></figure>
+    </div>
+    <p class="note step"><span><b>Still your account, still your game.</b> Joining uses the normal launch path. Nothing on this page adds a way to play without owning Minecraft: Java Edition.</span></p>
+    <a class="next" href="{{B}}ai/"><span class="label"><i>06</i> / Next slot</span><span class="px">AI &amp; MCP →</span></a>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/multiplayer.ts"></script>
+</body>
+</html>

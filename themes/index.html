@@ -1,1 +1,86 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="themes/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="halloween">
+<head>
+<pk-head title="Themes — PK Launcher" desc="Eleven built-in UI packs, eight of them animated, drawn by one tiny pixel canvas that sleeps while you play. Try them on this page. Five more are coming to the Theme Store." og="themes" path="themes/" mood="halloween"></pk-head>
+</head>
+<body class="p-themes">
+<pk-nav active="themes"></pk-nav>
+<canvas class="weather" id="weather" aria-hidden="true"></canvas>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>04</i> / Themes</span><span class="tag">11 in the launcher</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Wear a <em>different</em> launcher.</h1>
+    <p class="lede rv" style="--i:1">Pick a theme below and this whole page changes into it, the way the launcher does. The weather behind the text is drawn like the launcher's own scenes: one small pixel canvas that stops when you look away.</p>
+  </div>
+</header>
+
+<section class="ward wrap" aria-label="Theme picker">
+  <div class="ward__list" role="radiogroup" aria-label="Themes" id="themeList">
+    <p class="label ward__g">In the launcher</p>
+    <button role="radio" aria-checked="false" data-t="pk" data-shot="home" data-name="PK Default" data-line="Soft graphite, PK red and a solid hero. The signature look." data-fx="none"><i style="--a:#141518;--b:#F2333F;--c:#F3F1EE"></i><span>PK Default</span></button>
+    <button role="radio" aria-checked="true" data-t="halloween" data-shot="halloween" data-name="Halloween Night" data-line="Bats, fog, flickering jack-o'-lanterns and a big pixel moon." data-fx="bats" data-anim><i style="--a:#130B12;--b:#FF8A1F;--c:#B98CFF"></i><span>Halloween Night</span><em>Animated</em></button>
+    <button role="radio" aria-checked="false" data-t="neon" data-shot="neon-rain" data-name="Neon Rain" data-line="A night city in the rain." data-fx="rain" data-anim><i style="--a:#0B0F1E;--b:#E04BFF;--c:#4FD8FF"></i><span>Neon Rain</span><em>Animated</em></button>
+    <button role="radio" aria-checked="false" data-t="dusk" data-shot="pixel-dusk" data-name="Pixel Dusk" data-line="A warm pixel sunset with stepping stars." data-fx="stars" data-anim><i style="--a:#1D1022;--b:#FF8A3D;--c:#FFD27A"></i><span>Pixel Dusk</span><em>Animated</em></button>
+    <button role="radio" aria-checked="false" data-t="lush" data-shot="lush-caves" data-name="Lush Caves" data-line="Glow berries and dripping water." data-fx="drips" data-anim><i style="--a:#0D1712;--b:#9BE15D;--c:#F5B800"></i><span>Lush Caves</span><em>Animated</em></button>
+    <button role="radio" aria-checked="false" data-t="ocean" data-shot="deep-ocean" data-name="Deep Ocean" data-line="Light rays and rising bubbles." data-fx="bubbles" data-anim><i style="--a:#06161F;--b:#38BDF8;--c:#7EF0D0"></i><span>Deep Ocean</span><em>Animated</em></button>
+    <button role="radio" aria-checked="false" data-t="rust" data-shot="rust-home" data-name="Rust Edition" data-line="The edition look: obsidian, molten copper and a Forge scene." data-fx="embers" data-anim><i style="--a:#120D0C;--b:#F0712C;--c:#FFC08A"></i><span>Rust Edition</span><em>Edition</em></button>
+    <p class="ward__also">Also built in: <b>Aurora</b>, <b>Sakura Evening</b> and <b>Taiga Snow</b> (animated), <b>Horizon</b> and <b>Blocky</b>.</p>
+    <p class="label ward__g">Coming to the Theme Store <span class="tag tag--soon">Soon</span></p>
+    <button role="radio" aria-checked="false" data-t="synthwave" data-shot="synthwave" data-name="Neon Synthwave" data-line="Drive into a sliced neon sun." data-fx="grid" data-anim data-soon="Pro"><i style="--a:#150A26;--b:#FF4FB0;--c:#42E8F5"></i><span>Neon Synthwave</span><em>Pro</em></button>
+    <button role="radio" aria-checked="false" data-t="nether" data-shot="nether-ember" data-name="Nether Ember" data-line="Embers rise off a shimmering lava sea." data-fx="embers" data-anim data-soon="Pro"><i style="--a:#170707;--b:#FF5A36;--c:#FFC24A"></i><span>Nether Ember</span><em>Pro</em></button>
+    <button role="radio" aria-checked="false" data-t="end" data-shot="end-void" data-name="End Void" data-line="Crystals pulse above a floating island." data-fx="motes" data-anim data-soon="Pro"><i style="--a:#0C0A16;--b:#C59BFF;--c:#E9E4A6"></i><span>End Void</span><em>Pro</em></button>
+    <button role="radio" aria-checked="false" data-t="winter" data-shot="winter-frost" data-name="Winter Frost" data-line="Windblown snow over a frozen lake." data-fx="snow" data-anim data-soon="Free"><i style="--a:#0C1520;--b:#8FD3FF;--c:#FFFFFF"></i><span>Winter Frost</span><em>Free</em></button>
+    <button role="radio" aria-checked="false" data-t="mesa" data-shot="mesa-sunset" data-name="Mesa Sunset" data-line="Heat haze over terracotta badlands." data-fx="dust" data-anim data-soon="Free"><i style="--a:#1A0F0B;--b:#F08A4B;--c:#F5D29B"></i><span>Mesa Sunset</span><em>Free</em></button>
+  </div>
+  <div class="ward__stage">
+    <figure class="frame step stage">
+      <div class="stage__img" id="stageImg"><pk-shot name="halloween" alt="Halloween Night theme in PK Launcher" sizes="(max-width: 900px) 100vw, 62vw" eager></pk-shot></div>
+      <figcaption class="frame__cap" id="stageCap">In the launcher · Animated</figcaption>
+    </figure>
+    <div class="stage__meta">
+      <h2 class="px d2" id="stageName" aria-live="polite">Halloween Night</h2>
+      <p class="lede" id="stageLine">Bats, fog, flickering jack-o'-lanterns and a big pixel moon.</p>
+    </div>
+  </div>
+</section>
+
+<pk-terrain seed="themes-a"></pk-terrain>
+<section class="sec band" aria-labelledby="cheapT">
+  <div class="wrap two">
+    <div>
+      <h2 class="px d2" id="cheapT">Animated, <em>not heavy.</em></h2>
+      <p class="lede">Every animated scene is drawn by one low-resolution canvas with 4 px texels at 6 to 24 frames a second. Static parts are baked once. Static themes stay perfectly still.</p>
+    </div>
+    <dl class="ledger">
+      <div><dt>Window hidden</dt><dd>The scene stops completely.</dd></div>
+      <div><dt>Idle 10 seconds</dt><dd>Stops when the launcher is unfocused for 10 s.</dd></div>
+      <div><dt>Game running</dt><dd>Held on a still frame, so your GPU goes to Minecraft.</dd></div>
+      <div><dt>Reduce motion</dt><dd>Animated packs stand still, and blur is dropped.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="storeT">
+  <div class="wrap">
+    <div class="store">
+      <div>
+        <p class="label"><span class="tag tag--soon">Coming soon</span></p>
+        <h2 class="px d2" id="storeT">The Theme Store.</h2>
+        <p class="lede">A featured carousel, categories, packs that come as collections, a live preview before you install, and your own library. Free packs and <b>PK Pro</b> packs side by side.</p>
+        <p class="note step"><span><b>Payments aren't live yet.</b> Nothing can be bought today and prices haven't been set. When they are, checkout will happen on the payment provider's own page, never inside the launcher.</span></p>
+      </div>
+      <figure class="frame step rv"><pk-shot name="store-browse" alt="Theme Store preview build: featured End Void pack, categories and theme pack collections"></pk-shot><figcaption class="frame__cap">Preview build</figcaption></figure>
+    </div>
+    <dl class="ledger pkui">
+      <div><dt>UI packs are files</dt><dd>Every theme is a <code>.pkui</code> pack built on PK Default's design tokens. Import one in the launcher and it applies like any built-in pack.</dd></div>
+      <div><dt>Contrast is checked</dt><dd>New packs must keep text and buttons at 4.5:1 or better on every surface. A test enforces it.</dd></div>
+    </dl>
+    <a class="next" href="{{B}}multiplayer/"><span class="label"><i>05</i> / Next slot</span><span class="px">Multiplayer →</span></a>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/themes.ts"></script>
+</body>
+</html>

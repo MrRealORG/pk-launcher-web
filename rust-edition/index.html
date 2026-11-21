@@ -1,1 +1,96 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="rust-edition/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="rust">
+<head>
+<pk-head title="Rust Edition — PK Launcher" desc="Flip one switch and PK Launcher plays Horizon, a Rust rewrite of Minecraft: Java Edition 26.3 by the Horizon Team. Official builds, checked downloads, your own game files, readable errors." og="rust" path="rust-edition/" mood="rust"></pk-head>
+</head>
+<body class="p-rust">
+<pk-nav active="rust"></pk-nav>
+<main id="main">
+<header class="rhero">
+  <div class="wrap">
+    <div class="phero__kick"><span class="label"><i>03</i> / Rust Edition</span><span class="tag">Experimental</span></div>
+    <h1 class="px rhero__t"><span class="rv">Same</span> <span class="rv" style="--i:1">launcher.</span><br><span class="rv rhero__alt" style="--i:2">Other</span> <span class="rv rhero__alt" style="--i:3">engine.</span></h1>
+    <div class="rhero__row">
+      <p class="lede rv" style="--i:3">The edition switch swaps the whole launcher into an obsidian and copper engine mode. In Rust Edition, <b>Launch plays Horizon</b>: Minecraft: Java Edition 26.3, rewritten in Rust by the Horizon Team.</p>
+      <div class="edswitch rv" style="--i:4">
+        <p class="label">Try the switch</p>
+        <div class="seg" role="radiogroup" aria-label="Edition">
+          <button role="radio" aria-checked="false" data-ed="java">Java Edition</button>
+          <button role="radio" aria-checked="true" data-ed="rust">Rust Edition</button>
+          <i class="seg__thumb" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="rshot frame step">
+      <div class="rshot__swap">
+        <pk-shot name="home" class="rshot__java" alt="PK Launcher in the Java Edition look" sizes="(max-width: 1320px) 100vw, 1320px"></pk-shot>
+        <pk-shot name="rust-home" class="rshot__rust" alt="PK Launcher in the Rust Edition look: obsidian and copper panels and a steel Herobrine" sizes="(max-width: 1320px) 100vw, 1320px" eager></pk-shot>
+      </div>
+      <figcaption class="frame__cap" id="edCap">Rust Edition look</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="sec forge" aria-labelledby="forgeT">
+  <div class="wrap two">
+    <div class="forge__sticky">
+      <h2 class="px d2" id="forgeT">Set up once. <em>Four steps.</em></h2>
+      <p class="lede">A setup dialog walks you through it with live progress. A status button beside Launch then says where you are: Not installed, Sign-in needed, Needs preparing, Ready or Playing.</p>
+    </div>
+    <ol class="pipe" id="pipe">
+      <li><span class="pipe__n px">1</span><div><h3 class="px d4">Your Microsoft account</h3><p>It has to own Minecraft: Java Edition. The launcher checks this before every prepare and every start.</p></div></li>
+      <li><span class="pipe__n px">2</span><div><h3 class="px d4">Minecraft 26.3 files</h3><p>From the official launcher if you've played 26.3 there, or from PK Launcher's own 26.3 files if you haven't.</p></div></li>
+      <li><span class="pipe__n px">3</span><div><h3 class="px d4">Install Horizon</h3><p>The official build for your platform, straight from Horizon's GitHub releases, checked against its SHA256SUMS.</p></div></li>
+      <li><span class="pipe__n px">4</span><div><h3 class="px d4">Prepare from your files</h3><p>Horizon prepares its assets from your own copy of the game. A <code>--check</code> runs before every start.</p></div></li>
+      <li class="pipe__end"><span class="pipe__n px">▶</span><div><h3 class="px d4">Launch</h3><p>The same button you already know.</p></div></li>
+      <i class="pipe__fill" aria-hidden="true"></i>
+    </ol>
+  </div>
+</section>
+
+<pk-terrain seed="rust-mid"></pk-terrain>
+<section class="sec band" aria-labelledby="errT">
+  <div class="wrap two two--media">
+    <div>
+      <h2 class="px d2" id="errT">When it breaks, <em>it says why.</em></h2>
+      <p class="lede">Every failure is readable and ends with the path of its log, with <b>Copy log</b> and <b>Open logs</b> buttons right there.</p>
+      <dl class="ledger">
+        <div><dt>Exit codes</dt><dd>Horizon's codes 1, 2 and 101 come with a reason and Horizon's own error line.</dd></div>
+        <div><dt>Windows errors</dt><dd>NTSTATUS codes are named, for example <code>0xC0000135</code>: a missing DLL.</dd></div>
+        <div><dt>Blocked starts</dt><dd>Antivirus blocks, a missing exe and GitHub rate limits are explained in plain words.</dd></div>
+      </dl>
+    </div>
+    <div class="term step" aria-label="Rust Edition log files">
+      <div class="term__bar"><span>horizon/logs</span><span>no tokens written</span></div>
+<pre>horizon.log          <span class="c">install, prepare and launch steps</span>
+prepare-latest.log   <span class="c">the last prepare run</span>
+client-latest.log    <span class="c">the game's own output</span></pre>
+    </div>
+  </div>
+  <div class="wrap"><figure class="media frame step rv"><pk-shot name="rust-error" alt="Rust Edition setup dialog showing a start error with its log path and Copy log and Open logs buttons"></pk-shot><figcaption class="frame__cap">A failed start, explained</figcaption></figure></div>
+</section>
+
+<section class="sec" aria-labelledby="credT">
+  <div class="wrap">
+    <div class="cred">
+      <p class="label">Credit &amp; licence</p>
+      <h2 class="px d3" id="credT">Horizon is made by the Horizon Team.</h2>
+      <div class="cred__cols">
+        <p>Horizon is licensed <b>LGPL-3.0-or-later</b>. Code merged before its licence change stays MIT. PK Launcher <b>bundles no Horizon code, art or Mojang files</b>: it downloads Horizon's official builds and prepares them from your own game.</p>
+        <p>PK Launcher is not affiliated with the Horizon Team, Mojang or Microsoft. Credit and the licence notice are in the launcher under Settings › About. Find Horizon at <a href="https://playhorizon.dev" rel="noopener">playhorizon.dev</a>.</p>
+      </div>
+    </div>
+    <dl class="ledger fps">
+      <div><dt>FPS in Rust Edition</dt><dd>Horizon doesn't share its frame rate with launchers, so PK shows none. Press F3 in Horizon for the real number.</dd></div>
+      <div><dt>Is it finished?</dt><dd>No. Horizon is experimental and so is this mode. Java Edition stays one click away.</dd></div>
+    </dl>
+    <a class="next" href="{{B}}themes/"><span class="label"><i>04</i> / Next slot</span><span class="px">Themes →</span></a>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/rust.ts"></script>
+</body>
+</html>

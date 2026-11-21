@@ -1,1 +1,171 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="features/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="lush">
+<head>
+<pk-head title="Features — PK Launcher" desc="Boost FPS with 13 checked performance mods, frame pacing and Java runtime choice, two-click instances, import from 8 launchers, PK Assistant, 3D skins, stats and quests." og="features" path="features/" mood="lush"></pk-head>
+</head>
+<body class="p-features">
+<pk-nav active="features"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>02</i> / Features</span><span class="tag">In the launcher</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Every&shy;thing in <em>the box.</em></h1>
+    <p class="lede rv" style="--i:1">Five chapters, one launcher. Everything on this page is in PK Launcher 1.4.0 for Windows. The few things still being built are marked <span class="tag tag--soon">Coming soon</span></p>
+  </div>
+</header>
+<pk-terrain seed="feat-top"></pk-terrain>
+
+<div class="band">
+<div class="wrap chap">
+  <nav class="chap__rail" aria-label="Chapters">
+    <a href="#performance"><i>01</i>Performance</a>
+    <a href="#instances"><i>02</i>Instances</a>
+    <a href="#assistant"><i>03</i>PK Assistant</a>
+    <a href="#profile"><i>04</i>Skins &amp; stats</a>
+    <a href="#calm"><i>05</i>Calm by design</a>
+  </nav>
+  <div class="chap__body">
+
+    <!-- 01 performance -->
+    <section id="performance" aria-labelledby="h-perf">
+      <p class="chap__no">01</p>
+      <h2 class="px d2" id="h-perf">More FPS. <em>Honestly measured.</em></h2>
+      <p class="lede">One click on <b>Boost FPS</b> adds the right performance mods for your exact version and loader. Every mod is checked against Modrinth first, there is one mod per job, and anything that clashes with what you already have is skipped. The toast tells you why.</p>
+
+      <div class="boost" id="boost">
+        <div class="boost__head"><span class="px">Boost FPS</span><span class="boost__ver">Fabric 1.21.4 · “Survival” <b id="boostCount">0</b>/13</span></div>
+        <ol class="boost__list">
+          <li><b>Sodium</b><span>renderer</span></li>
+          <li><b>Sodium Extra</b><span>real FPS counter</span></li>
+          <li><b>Lithium</b><span>game logic</span></li>
+          <li><b>FerriteCore</b><span>memory</span></li>
+          <li><b>ModernFix</b><span>startup &amp; memory</span></li>
+          <li><b>ImmediatelyFast</b><span>HUD &amp; text</span></li>
+          <li><b>Entity Culling</b><span>hidden entities</span></li>
+          <li><b>More Culling</b><span>hidden faces</span></li>
+          <li><b>BadOptimizations</b><span>small CPU wins</span></li>
+          <li><b>ScalableLux</b><span>lighting</span></li>
+          <li><b>C2ME</b><span>world generation</span></li>
+          <li><b>Krypton</b><span>networking</span></li>
+          <li><b>Dynamic FPS</b><span>idles when tabbed out</span></li>
+          <li class="boost__skip"><b>OptiFine</b><span>already installed: clashes with Sodium, skipped</span></li>
+        </ol>
+        <p class="boost__foot">On Forge or older NeoForge, Embeddium stands in for Sodium. Where C2ME can't go, Noisium does. A vanilla instance is never touched: you get a separate “Boosted” Fabric copy.</p>
+      </div>
+
+      <div class="pacing" role="group" aria-labelledby="pacingT">
+        <p class="label" id="pacingT"><i>›</i> Frame pacing — pick one</p>
+        <div class="pacing__seg" role="radiogroup">
+          <button role="radio" aria-checked="true" data-p="0">Unlimited</button>
+          <button role="radio" aria-checked="false" data-p="1">Cap at refresh</button>
+          <button role="radio" aria-checked="false" data-p="2">VSync</button>
+          <i class="pacing__thumb" aria-hidden="true"></i>
+        </div>
+        <div class="pacing__out">
+          <p data-p="0" class="on"><b>Unlimited</b> is the default: the game draws as fast as it can.</p>
+          <p data-p="1"><b>Cap at your display's refresh rate</b>, measured by the launcher. VSync stays off and frame times stay even, so there is less stutter.</p>
+          <p data-p="2"><b>VSync</b> locks to the display for zero tearing, at the cost of a little input delay.</p>
+        </div>
+      </div>
+
+      <dl class="ledger">
+        <div><dt>Memory</dt><dd>Sized automatically from your PC's RAM, with tuned Java GC flags when your own JVM arguments set none.</dd></div>
+        <div><dt>Java runtime</dt><dd>Azul Zulu by default, or Eclipse Temurin or GraalVM Community, downloaded for the instance's Java version.</dd></div>
+        <div><dt>Graphics engine</dt><dd><b>OpenGL</b> by default. <b>Vulkan</b> on 26.2+ through the game's own setting, or a separate VulkanMod copy on older versions. Experimental, needs a Vulkan 1.2 GPU, no shaders.</dd></div>
+        <div><dt>CPU priority</dt><dd>On Windows the game starts at “Above normal”, so background apps give way. Never High or Realtime.</dd></div>
+        <div><dt>First launch</dt><dd>A brand-new instance starts with sensible video settings for your hardware. Existing settings are only changed when you press <b>Apply optimised settings</b>.</dd></div>
+      </dl>
+      <figure class="media frame step rv"><pk-shot name="performance" alt="Settings, Performance: automatic memory, tuned GC flags, CPU priority, dedicated GPU, optimised video settings and frame pacing"></pk-shot><figcaption class="frame__cap">Settings › Java &amp; RAM › Performance</figcaption></figure>
+    </section>
+
+    <!-- 02 instances -->
+    <section id="instances" aria-labelledby="h-inst">
+      <p class="chap__no">02</p>
+      <h2 class="px d2" id="h-inst">New worlds in <em>two clicks.</em></h2>
+      <p class="lede">Pick a version, then how you want to start. Each version's own update artwork sets the scene, and the name is optional.</p>
+      <ul class="starts" id="starts">
+        <li><button aria-pressed="true"><span class="px">Performance</span><small>Fabric plus the Boost FPS mods</small></button></li>
+        <li><button aria-pressed="false"><span class="px">Vanilla</span><small>The game as Mojang ships it</small></button></li>
+        <li><button aria-pressed="false"><span class="px">Modded</span><small>NeoForge, ready for your mods</small></button></li>
+        <li><button aria-pressed="false"><span class="px">Rust Edition</span><small>Horizon, through the same Launch button</small></button></li>
+      </ul>
+      <div class="two two--media">
+        <div>
+          <h3 class="px d4 scan__t">Detected on this PC</h3>
+          <p class="mute">A read-only scan finds the installs you already have. Import &amp; play in one click, or recreate the same setup fresh.</p>
+          <ul class="scan" id="scan">
+            <li>Vanilla launcher <code>.minecraft</code></li><li>TLauncher</li><li>Prism Launcher</li><li>MultiMC</li>
+            <li>CurseForge</li><li>Modrinth App</li><li>ATLauncher</li><li>GDLauncher</li>
+          </ul>
+        </div>
+        <figure class="frame step rv"><pk-shot name="create" alt="Create Instance dialog over the version's update artwork, with Performance, Vanilla, Modded and Rust Edition"></pk-shot></figure>
+      </div>
+      <p class="loaders mute"><b>Loaders:</b> Fabric, Forge, NeoForge, Quilt and Vanilla.</p>
+    </section>
+
+    <!-- 03 assistant -->
+    <section id="assistant" aria-labelledby="h-ai">
+      <p class="chap__no">03</p>
+      <h2 class="px d2" id="h-ai">An assistant that <em>fixes things.</em></h2>
+      <p class="lede">Ask “why does my game crash?” or “install Sodium”. PK Assistant inspects your instance, reads the live console, proposes a plan and installs mods from Modrinth with their dependencies. Every step shows on a timeline.</p>
+      <div class="two two--media">
+        <ol class="steps">
+          <li class="rv"><span class="px">You</span><p>My game crashes when I join my world.</p></li>
+          <li class="rv" style="--i:1"><span class="px">Read</span><p>Instance settings and installed mods.</p></li>
+          <li class="rv" style="--i:2"><span class="px">Read</span><p>The live game console.</p></li>
+          <li class="rv" style="--i:3"><span class="px">Plan</span><p>Shows what it wants to change, before it changes it.</p></li>
+          <li class="rv" style="--i:4"><span class="px">Install</span><p>The mod from Modrinth, plus its dependencies.</p></li>
+        </ol>
+        <figure class="frame step rv"><pk-shot name="assistant" alt="PK Assistant agent: a step timeline that reads instance settings, lists mods and finds Sodium on Modrinth, beside a live console"></pk-shot></figure>
+      </div>
+      <p class="mute small">An outline of the agent's steps, not a recorded conversation. <a href="{{B}}ai/">Providers, keys and the MCP server →</a></p>
+    </section>
+
+    <!-- 04 profile -->
+    <section id="profile" aria-labelledby="h-prof">
+      <p class="chap__no">04</p>
+      <h2 class="px d2" id="h-prof">Your skin. <em>Your stats.</em></h2>
+      <div class="two">
+        <div>
+          <figure class="frame step rv"><pk-shot name="skins" alt="Skin studio with a 3D preview and a wardrobe, in the Halloween theme"></pk-shot></figure>
+          <h3 class="px d4 sub">3D skin studio</h3>
+          <p class="mute">Preview skins and capes in 3D, switch classic or slim arms, and wear the original PK Herobrine skin.</p>
+        </div>
+        <div>
+          <figure class="frame step rv" style="--i:1"><pk-shot name="quests" alt="Quest board with rewards in PK coins"></pk-shot></figure>
+          <h3 class="px d4 sub">Stats &amp; quests</h3>
+          <p class="mute">Total playtime, a 7-day chart from launches recorded on this PC, your last played instance, and a quest board that pays out PK coins. Notifications keep one history.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 calm -->
+    <section id="calm" aria-labelledby="h-calm">
+      <p class="chap__no">05</p>
+      <h2 class="px d2" id="h-calm">Calm <em>by design.</em></h2>
+      <dl class="ledger">
+        <div><dt>Sleeps while you play</dt><dd>Animations, music and background polling pause while a game runs. The launcher can minimise itself too.</dd></div>
+        <div><dt>Reduce motion</dt><dd>One switch stops decorative animation and blur. It follows your system setting.</dd></div>
+        <div><dt>Quiet sounds</dt><dd>Subtle synthesized UI sounds, silent while a game runs.</dd></div>
+        <div><dt>Self-updating</dt><dd>Checks, downloads and verifies updates in the background, then restarts when you say so.</dd></div>
+        <div><dt>Feels like an app</dt><dd>No browser menus or devtools in release builds.</dd></div>
+      </dl>
+      <div class="soon">
+        <p class="label"><span class="tag tag--soon">Coming soon</span></p>
+        <h3 class="px d3">In the next update</h3>
+        <ul>
+          <li><b>Report a bug from inside the launcher</b> with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>. The report is cleaned of tokens, keys, emails, paths and IPs before you save, copy or send it.</li>
+          <li><b>A faster start.</b> Startup JavaScript drops from 1.25 MB to 734 KB, with a new splash and loading screens.</li>
+          <li><b>538 of 538 tests passing</b> after a bug sweep.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+<div class="wrap"><a class="next" href="{{B}}rust-edition/"><span class="label"><i>03</i> / Next slot</span><span class="px">Rust Edition →</span></a></div>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/features.ts"></script>
+</body>
+</html>
