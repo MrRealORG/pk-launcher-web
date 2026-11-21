@@ -1,1 +1,68 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="docs/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="ocean">
+<head>
+<pk-head title="Docs & FAQ — PK Launcher" desc="Answers about PK Launcher: getting started, Boost FPS and performance, Rust Edition and its logs, accounts and AI keys, troubleshooting and platforms." og="docs" path="docs/" mood="ocean"></pk-head>
+</head>
+<body class="p-docs">
+<pk-nav active="docs"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>10</i> / Docs &amp; FAQ</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Ask <em>away.</em></h1>
+    <p class="lede rv" style="--i:1">Short answers to what people ask most. If yours isn't here, <a href="{{B}}report-a-bug/">tell us</a>.</p>
+  </div>
+</header>
+
+<section class="wrap docs" aria-label="Questions">
+  <aside class="docs__side">
+    <label class="find" for="q"><span class="sr">Search the questions</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v4h4V3zM3 9h2v1h1v1H5v1H4v1H3v1H2v1H1v-2h1v-1h1z" fill="currentColor"/></svg>
+      <input id="q" type="search" placeholder="Search, e.g. logs" autocomplete="off" spellcheck="false">
+    </label>
+    <nav class="docs__toc" aria-label="Topics">
+      <a href="#start">Getting started</a><a href="#perf">Performance</a><a href="#rust">Rust Edition</a><a href="#acct">Accounts &amp; privacy</a><a href="#trouble">Troubleshooting</a><a href="#plat">Platforms</a>
+    </nav>
+    <p class="docs__count label" id="qCount" aria-live="polite"></p>
+  </aside>
+  <div class="docs__main" id="faq">
+    <section id="start" class="grp"><h2 class="px d4">Getting started</h2>
+      <details><summary>Is PK Launcher free?</summary><p>Yes, the launcher is free to download and use. A Theme Store with free and paid PK Pro packs is coming later. Everything on this site that isn't marked “Coming soon” is in the free launcher.</p></details>
+      <details><summary>Do I need to own Minecraft?</summary><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition. Rust Edition checks this too, before every prepare and every start.</p></details>
+      <details><summary>How do I get going?</summary><p>Download the Windows installer, run it, and sign in with your Microsoft account. Then press <b>Create instance</b>, pick a version and a start (Performance, Vanilla, Modded or Rust Edition), and press Launch. The launcher fetches Java and the game files itself.</p></details>
+      <details><summary>Can I bring my worlds and modpacks from another launcher?</summary><p>Yes. <b>Detected on this PC</b> finds installs from the vanilla launcher, TLauncher, Prism, MultiMC, CurseForge, Modrinth App, ATLauncher and GDLauncher. Import &amp; play, or recreate the same setup. The scan only reads.</p></details>
+    </section>
+    <section id="perf" class="grp"><h2 class="px d4">Performance</h2>
+      <details><summary>Does Boost FPS really add FPS?</summary><p>It installs well-known performance mods (Sodium, Lithium, FerriteCore, ModernFix and others) that match your exact version and loader, plus sensible first-launch video settings. How much you gain depends on your PC and your world. PK Launcher never shows made-up numbers: the real counter comes from the game or Sodium Extra.</p></details>
+      <details><summary>Will the launcher slow my game down?</summary><p>No. While a game runs, the launcher pauses its animations, music and background polling, and it can minimise itself. Animated themes also stop when the window is hidden or idle.</p></details>
+      <details><summary>Which frame pacing should I pick?</summary><p><b>Unlimited</b> for the most frames. <b>Cap at your display's refresh rate</b> for even frame times and less stutter. <b>VSync</b> if you can't stand tearing and don't mind a little input delay.</p></details>
+      <details><summary>Should I switch to Vulkan?</summary><p>Only if you want to experiment. It needs a Vulkan 1.2 GPU, doesn't run shaders (Iris), and works best on dedicated GPUs. OpenGL with Sodium stays the default.</p></details>
+    </section>
+    <section id="rust" class="grp"><h2 class="px d4">Rust Edition</h2>
+      <details><summary>What is Rust Edition?</summary><p>An experimental mode that launches Horizon, a Rust rewrite of Minecraft: Java Edition 26.3 made by the Horizon Team (LGPL-3.0-or-later). PK Launcher downloads Horizon's official builds and prepares them from your own game files. It is separate from Mojang and from the Horizon Team. <a href="{{B}}rust-edition/">More about Rust Edition</a>.</p></details>
+      <details><summary>Where are the Rust Edition logs?</summary><p>In the <code>horizon/logs</code> folder: <code>horizon.log</code> for install, prepare and launch steps, <code>prepare-latest.log</code> for the last prepare, and <code>client-latest.log</code> for the game's own output. Every error message ends with its log path, and the setup dialog has <b>Copy log</b> and <b>Open logs</b>.</p></details>
+      <details><summary>Why is there no FPS counter in Rust Edition?</summary><p>Horizon doesn't send its frame rate to launchers, so PK shows none rather than guess. Press F3 in Horizon to see the real number.</p></details>
+    </section>
+    <section id="acct" class="grp"><h2 class="px d4">Accounts &amp; privacy</h2>
+      <details><summary>Where are my AI keys stored?</summary><p>Only in the launcher's backend, never in the page. On Windows they're encrypted with DPAPI for your user account. You can also skip keys and use a local model with Ollama or LM Studio.</p></details>
+      <details><summary>Can I play offline?</summary><p>An offline nickname is only available to accounts that own Minecraft: Java Edition. PK Launcher doesn't offer a way to play without owning the game.</p></details>
+      <details><summary>Is PK Launcher an official Minecraft product?</summary><p>No. It isn't approved by or associated with Mojang or Microsoft.</p></details>
+    </section>
+    <section id="trouble" class="grp"><h2 class="px d4">Troubleshooting</h2>
+      <details><summary>My game crashed. What now?</summary><p>The crash dialog has a button that opens the logs. Or ask PK Assistant “why did my game crash?”: it reads the live console and your instance, and proposes a fix before changing anything.</p></details>
+      <details><summary>Dictation or the microphone doesn't work</summary><p>Check Windows Settings › Privacy › Microphone first. Then open Settings › Sound &amp; Voice in the launcher, pick your microphone and press <b>Test microphone</b>: the level meter shows whether sound arrives, and errors say what's wrong.</p></details>
+      <details><summary>I can't click anything in the launcher</summary><p>That was a bug in early Windows builds, fixed in 1.1.0. Update to the latest version.</p></details>
+      <details><summary>Where do I report a bug?</summary><p>On the <a href="{{B}}report-a-bug/">Report a bug</a> page. It builds a GitHub issue for you; nothing is sent until you submit it there.</p></details>
+    </section>
+    <section id="plat" class="grp"><h2 class="px d4">Platforms</h2>
+      <details><summary>When are macOS, Linux and Android coming?</summary><p>They're in progress: Linux and macOS builds already pass in CI. Builds will show up on GitHub Releases when they're ready, and the <a href="{{B}}download/">Download</a> page switches their buttons on by itself.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>No. PK Launcher is a desktop app, with Android apps on the way.</p></details>
+    </section>
+    <p class="docs__none" id="qNone" hidden>No answer matches that. <a href="{{B}}report-a-bug/">Ask us on GitHub</a>.</p>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/docs.ts"></script>
+</body>
+</html>

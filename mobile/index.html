@@ -1,1 +1,63 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="mobile/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="mesa">
+<head>
+<pk-head title="Mobile — PK Launcher" desc="Coming soon: an Android companion for news, skins, themes, servers, friends and bug reports, and a separate PK Launcher for Android that plays Minecraft: Java Edition on your phone for accounts that own it." og="mobile" path="mobile/" mood="mesa"></pk-head>
+</head>
+<body class="p-mobile">
+<pk-nav active="mobile"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>07</i> / Mobile</span><span class="tag tag--soon">Coming soon</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">The launcher, <em>pocket size.</em></h1>
+    <p class="lede rv" style="--i:1">Two Android apps are on the way. A <b>companion</b> that keeps you close to your launcher when you're away from your PC, and <b>PK Launcher for Android</b>, which plays Java Edition on the phone itself. Neither is released yet.</p>
+  </div>
+</header>
+
+<section class="sec sec--tight" aria-labelledby="compT">
+  <div class="wrap">
+    <div class="split-h"><span class="label"><i>A</i> The companion</span><span class="rule-h"></span><span class="tag tag--soon">Coming soon</span></div>
+    <div class="pocket">
+      <div class="pocket__phone">
+        <div class="phone step" id="phone">
+          <div class="phone__screen" id="screen"><pk-shot name="m-themes" phone alt="Companion app: the Themes screen with launcher UI packs" sizes="300px"></pk-shot></div>
+        </div>
+        <p class="label pocket__cap" id="screenCap"><i>›</i> Themes</p>
+      </div>
+      <ol class="pocket__list" id="pocketList">
+        <li data-shot="m-splash" data-cap="Splash"><h2 class="px d3" id="compT">News</h2><p>PK Launcher releases and Minecraft: Java Edition patch notes, with pull to refresh and an offline cache.</p></li>
+        <li data-shot="m-themes" data-cap="Themes"><h3 class="px d3">Themes</h3><p>Every launcher UI pack with the same colours. Applying one recolours the app.</p></li>
+        <li data-shot="m-halloween" data-cap="Halloween Night applied"><h3 class="px d3">Wear it</h3><p>Halloween Night, Lush Caves, Deep Ocean and the rest, on your phone.</p></li>
+        <li data-shot="m-store" data-cap="Theme Store"><h3 class="px d3">Theme Store</h3><p>Browse what's coming to the store.</p></li>
+        <li data-shot="m-servers" data-cap="Servers"><h3 class="px d3">Servers</h3><p>A real status check for your saved and popular servers: online, version, players, coloured MOTD and icon.</p></li>
+        <li data-shot="m-friends" data-cap="Friends"><h3 class="px d3">Friends</h3><p>Add friends by Minecraft name. No online status is shown, because the phone has no real presence source.</p></li>
+        <li data-shot="m-bug" data-cap="Report a bug"><h3 class="px d3">Report a bug</h3><p>A form that opens a prefilled GitHub issue. Nothing is sent until you submit it on GitHub.</p></li>
+        <li data-shot="m-settings" data-cap="Settings"><h3 class="px d3">Skins &amp; settings</h3><p>A skin wardrobe with a live 3D preview, plus theme, reduce motion, haptics and cache settings.</p></li>
+      </ol>
+    </div>
+    <p class="note step"><span><b>The companion doesn't run Minecraft.</b> It has no way to play, with or without owning the game. Your PK account lives on the phone until PK Cloud has a public API.</span></p>
+  </div>
+</section>
+
+<pk-terrain seed="mesa-a"></pk-terrain>
+<section class="sec band" aria-labelledby="playT">
+  <div class="wrap two">
+    <div>
+      <div class="split-h"><span class="label"><i>B</i> Phone play edition</span><span class="rule-h"></span><span class="tag tag--soon">Coming soon</span></div>
+      <h2 class="px d2" id="playT">Java Edition, <em>on your phone.</em></h2>
+      <p class="lede">PK Launcher for Android is a fork of <a href="https://github.com/MojoLauncher/MojoLauncher" rel="noopener">MojoLauncher</a>, itself based on <a href="https://github.com/PojavLauncherTeam/PojavLauncher" rel="noopener">PojavLauncher</a>. The hard parts (Java on Android, renderers, controls) are their work. It stays under the GNU LGPL v3.0.</p>
+    </div>
+    <dl class="ledger">
+      <div><dt>Account rule</dt><dd>Playing needs a Microsoft account that owns Minecraft: Java Edition. An offline nickname is only for owners.</dd></div>
+      <div><dt>PK adds</dt><dd>PK branding and themes, server pings and Join, Modrinth mod installs for the selected instance, PK news and a bug reporter.</dd></div>
+      <div><dt>Rust Edition</dt><dd>Not on Android: Horizon has no Android build yet, and the app says so.</dd></div>
+      <div><dt>Release</dt><dd>No release and no Play Store listing yet. Test builds exist for development only.</dd></div>
+    </dl>
+  </div>
+  <div class="wrap"><a class="next" href="{{B}}download/"><span class="label"><i>08</i> / Next slot</span><span class="px">Download →</span></a></div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/mobile.ts"></script>
+</body>
+</html>

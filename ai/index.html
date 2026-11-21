@@ -1,1 +1,123 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="ai/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="end">
+<head>
+<pk-head title="AI & MCP — PK Launcher" desc="PK Assistant works with Gemini, OpenAI, OpenRouter, Anthropic, Groq or a local model, with keys encrypted on your PC. Coming soon: an MCP server so Claude, Cursor and other apps can drive the launcher, with your approval." og="ai" path="ai/" mood="end"></pk-head>
+</head>
+<body class="p-ai">
+<pk-nav active="ai"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>06</i> / AI &amp; MCP</span><span class="tag">Assistant</span><span class="tag tag--soon">MCP soon</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Ask the <em>launcher.</em></h1>
+    <p class="lede rv" style="--i:1">PK Assistant is in the launcher today, with the AI provider you choose or a model on your own PC. Next, the launcher becomes an MCP server, so the AI apps you already use can drive it. <b>Anything risky waits for your yes.</b></p>
+  </div>
+</header>
+
+<!-- assistant today -->
+<section class="sec sec--tight" aria-labelledby="asT">
+  <div class="wrap">
+    <div class="split-h"><span class="label"><i>A</i> In the launcher</span><span class="rule-h"></span></div>
+    <div class="two two--media">
+      <div>
+        <h2 class="px d2" id="asT">Your model. <em>Your keys.</em></h2>
+        <p class="lede">Pick one provider, its model, temperature and limits in Settings › AI Assistant.</p>
+        <ul class="prov" aria-label="Supported providers">
+          <li>Gemini</li><li>OpenAI</li><li>OpenRouter</li><li>Anthropic</li><li>Groq</li><li class="loc">Ollama</li><li class="loc">LM Studio</li><li>Any OpenAI-compatible URL</li>
+        </ul>
+        <dl class="ledger">
+          <div><dt>Keys</dt><dd>Kept only by the launcher's backend, never in the page. On Windows they're encrypted with DPAPI for your user account.</dd></div>
+          <div><dt>No keys at all</dt><dd>Run a model on your own PC with Ollama or LM Studio.</dd></div>
+          <div><dt>Voice</dt><dd>Dictate with local Whisper speech-to-text, with a microphone picker and a live level meter.</dd></div>
+        </dl>
+      </div>
+      <figure class="frame step rv"><pk-shot name="ai-settings" alt="Settings, AI Assistant: provider, model and key settings"></pk-shot><figcaption class="frame__cap">Settings › AI Assistant</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<pk-terrain seed="end-a"></pk-terrain>
+<!-- mcp -->
+<section class="sec band" aria-labelledby="mcpT">
+  <div class="wrap">
+    <div class="split-h"><span class="label"><i>B</i> Coming soon</span><span class="rule-h"></span><span class="tag tag--soon">MCP server</span></div>
+    <div class="two">
+      <div>
+        <h2 class="px d2" id="mcpT">Drive it from <em>Claude or Cursor.</em></h2>
+        <p class="lede">PK Launcher will speak the Model Context Protocol. Turn it on in Settings › AI › MCP and any MCP client can list your instances, find mods on Modrinth, read a crash report or switch your theme.</p>
+        <dl class="ledger">
+          <div><dt>Off by default</dt><dd>Nothing listens until you switch it on.</dd></div>
+          <div><dt>This PC only</dt><dd>Binds to <code>127.0.0.1</code>, refuses other origins and needs a bearer token.</dd></div>
+          <div><dt>Token shown once</dt><dd>Sealed on disk (DPAPI on Windows). After you leave the page, only its last four characters show.</dd></div>
+          <div><dt>Approval first</dt><dd>Deleting, stopping, removing, launching and joining open a sheet in the launcher. No answer in 2 minutes means no.</dd></div>
+        </dl>
+      </div>
+      <div class="sheetdemo">
+        <p class="label">Try the approval sheet</p>
+        <div class="appr step" id="appr" aria-live="polite">
+          <div class="appr__top"><span class="appr__who">Claude Desktop</span><span class="appr__t">asks to</span></div>
+          <p class="appr__what px">Delete instance</p>
+          <p class="appr__obj">“Old Survival 1.20.1” and its worlds</p>
+          <div class="appr__timer"><i id="apprBar"></i></div>
+          <div class="appr__btns">
+            <button class="btn btn--line btn--sm" data-a="no">Don't allow</button>
+            <button class="btn btn--sm" data-a="yes">Allow</button>
+          </div>
+          <p class="appr__res" id="apprRes" hidden></p>
+        </div>
+        <p class="mute small">A demo on this page. In the launcher it waits up to 2 minutes, then answers no.</p>
+      </div>
+    </div>
+
+    <div class="term step cfg">
+      <div class="term__bar"><span>claude_desktop_config.json · stdio, no token in the file</span><button class="copy" data-copy="cfgA">Copy</button></div>
+<pre id="cfgA">{
+  "mcpServers": {
+    "pk-launcher": {
+      "command": "C:\\Users\\you\\AppData\\Local\\PK Launcher\\PK Launcher.exe",
+      "args": ["--mcp"]
+    }
+  }
+}</pre>
+    </div>
+    <div class="term step cfg">
+      <div class="term__bar"><span>Claude Code · Streamable HTTP</span><button class="copy" data-copy="cfgB">Copy</button></div>
+<pre id="cfgB">claude mcp add --transport http pk-launcher http://127.0.0.1:47821/mcp --header "Authorization: Bearer &lt;token&gt;"</pre>
+    </div>
+
+    <h3 class="px d3 tools__t">20 tools. <em>The locked ones ask first.</em></h3>
+    <div class="tools">
+      <div><p class="label">Instances</p><ul><li>list_instances</li><li>create_instance</li><li class="ask">delete_instance</li></ul></div>
+      <div><p class="label">Play</p><ul><li class="ask">launch_instance</li><li class="ask">stop_instance</li><li>list_running</li></ul></div>
+      <div><p class="label">Content</p><ul><li>search_modrinth</li><li>install_project</li><li>list_mods</li><li>enable_mod</li><li>disable_mod</li><li class="ask">remove_mod</li></ul></div>
+      <div><p class="label">Troubleshoot</p><ul><li>read_game_log</li><li>read_crash_report</li></ul></div>
+      <div><p class="label">Settings</p><ul><li>get_launcher_settings</li><li>set_launcher_settings</li></ul></div>
+      <div><p class="label">Servers &amp; look</p><ul><li>list_servers</li><li class="ask">join_server</li><li>list_themes</li><li>switch_theme</li></ul></div>
+    </div>
+    <p class="note step"><span><b>Launching still needs your Microsoft account.</b> launch_instance and join_server refuse offline and third-party accounts. MCP never becomes a way to play without owning Java Edition.</span></p>
+  </div>
+</section>
+
+<!-- assistant next -->
+<section class="sec" aria-labelledby="nextT">
+  <div class="wrap">
+    <div class="split-h"><span class="label"><i>C</i> Coming soon</span><span class="rule-h"></span><span class="tag tag--soon">Assistant upgrades</span></div>
+    <h2 class="px d2" id="nextT">Packs on request. <em>Crashes explained.</em></h2>
+    <div class="two">
+      <div>
+        <figure class="frame step rv"><pk-shot name="ai-mods" alt="Preview build: the assistant planning a 1.21.1 Fabric performance pack"></pk-shot><figcaption class="frame__cap">Preview build · pack planning</figcaption></figure>
+        <ol class="flow"><li><b>Plan</b> from your words: performance, shaders, maps, quality of life, or named mods.</li><li><b>Resolve</b> each mod on Modrinth for your version and loader.</li><li><b>Approve</b> the list, with icons and download counts, and pick the instance.</li><li><b>Install</b> with live progress, then Launch.</li></ol>
+      </div>
+      <div>
+        <figure class="frame step rv" style="--i:1"><pk-shot name="crash-doctor" alt="Preview build: the crash doctor explaining a crash and offering one-click fixes"></pk-shot><figcaption class="frame__cap">Preview build · crash doctor</figcaption></figure>
+        <ol class="flow"><li><b>Read</b> the newest crash report, or the log if there isn't one.</li><li><b>Explain</b> the cause: out of memory, wrong Java, a missing dependency, a mixin failure or a suspect mod.</li><li><b>Fix</b> in one click: install the dependency, disable the mod, or raise RAM.</li></ol>
+      </div>
+    </div>
+    <a class="next" href="{{B}}mobile/"><span class="label"><i>07</i> / Next slot</span><span class="px">Mobile →</span></a>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/ai.ts"></script>
+</body>
+</html>

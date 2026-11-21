@@ -1,1 +1,77 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="download/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Download — PK Launcher" desc="Download PK Launcher for Windows 10 and 11. Free. Linux, macOS and Android builds are coming soon." og="download" path="download/" mood="pk"></pk-head>
+</head>
+<body class="p-dl">
+<pk-nav active="download"></pk-nav>
+<main id="main">
+<header class="dhero">
+  <div class="wrap">
+    <div class="phero__kick"><span class="label"><i>08</i> / Download</span><span class="tag">Free</span></div>
+    <h1 class="px dhero__t"><span class="dhero__you rv">You're on</span><span class="dhero__os rv" style="--i:1" id="osName">Windows.</span></h1>
+    <div class="dhero__row rv" style="--i:2">
+      <div class="launchbig">
+        <a class="btn btn--lg launchbig__go" id="mainBtn" data-releases href="https://github.com/MrRealORG/PK-Launcher/releases/latest" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8h2V7h2v2h-1v1h-1v1h-1v1H8v-1H7v-1H6V9H5V7h2v2h0zM2 12h2v2h8v-2h2v3H2z" fill="currentColor"/></svg><span id="mainLabel">Download for Windows</span></a>
+        <span class="launchbig__meta px" id="mainMeta">v1.4.0 · .exe · 64-bit</span>
+      </div>
+      <p class="dhero__note" id="osNote">Free. Installs for your user only, so it needs no admin rights.</p>
+    </div>
+  </div>
+</header>
+
+<pk-terrain seed="dl-a"></pk-terrain>
+<section class="band sec sec--tight" aria-labelledby="platT">
+  <div class="wrap">
+    <h2 class="px d3" id="platT">Every platform.</h2>
+    <ol class="plats">
+      <li class="plat" data-os="windows">
+        <svg class="plat__logo" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3l6-1v6H1zM8 2l7-1v7H8zM1 9h6v6l-6-1zM8 9h7v7l-7-1z"/></svg>
+        <div class="plat__name"><h3 class="px d4">Windows</h3><p>Installer for Windows 10 and 11, 64-bit</p></div>
+        <span class="tag plat__st">Available</span>
+        <a class="btn btn--sm plat__btn" data-releases href="https://github.com/MrRealORG/PK-Launcher/releases/latest" rel="noopener">Download .exe</a>
+      </li>
+      <li class="plat plat--soon" data-os="linux">
+        <svg class="plat__logo" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h1v4h1v2h1v3h1v2h-1v1H3v-1H2v-2h1V8h1V6h1V2h1zm1 3v1h1V4zm2 0v1h1V4z"/></svg>
+        <div class="plat__name"><h3 class="px d4">Linux</h3><p>AppImage and .deb for x86_64. Builds pass in CI and aren't published yet.</p></div>
+        <span class="tag tag--soon plat__st">Coming soon</span>
+        <span class="btn btn--sm btn--off plat__btn" aria-disabled="true">Not yet</span>
+      </li>
+      <li class="plat plat--soon" data-os="mac">
+        <svg class="plat__logo" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 0h2v2h-1v1H9V2h1zM4 4h3v1h2V4h3v1h1v2h-1v3h1v2h-1v2h-1v1H9v-1H7v1H5v-1H4v-2H3V6h1z"/></svg>
+        <div class="plat__name"><h3 class="px d4">macOS</h3><p>One universal .dmg for Apple silicon and Intel. Not notarized yet, so the first open will need right-click › Open.</p></div>
+        <span class="tag tag--soon plat__st">Coming soon</span>
+        <span class="btn btn--sm btn--off plat__btn" aria-disabled="true">Not yet</span>
+      </li>
+      <li class="plat plat--soon" data-os="android">
+        <svg class="plat__logo" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h1v1h1v1h4V3h1V2h1v1h-1v1h1v1h1v2H2V5h1V4h1V3h-1zm2 2v1h1V4zm3 0v1h1V4zM2 8h12v5h-2v2h-2v-2H6v2H4v-2H2z"/></svg>
+        <div class="plat__name"><h3 class="px d4">Android</h3><p>A companion app, and a separate edition that plays on the phone. <a href="{{B}}mobile/">About both →</a></p></div>
+        <span class="tag tag--soon plat__st">Coming soon</span>
+        <span class="btn btn--sm btn--off plat__btn" aria-disabled="true">Not yet</span>
+      </li>
+    </ol>
+    <p class="mute plats__foot">Every build is published on <a data-releases href="https://github.com/MrRealORG/PK-Launcher/releases/latest" rel="noopener">GitHub Releases</a>. When a new platform build appears there, this page switches its button on by itself.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="reqT">
+  <div class="wrap two">
+    <div>
+      <h2 class="px d2" id="reqT">What you need.</h2>
+      <p class="lede">Not much. The launcher fetches Java and your game files for you.</p>
+    </div>
+    <dl class="ledger">
+      <div><dt>A Minecraft account</dt><dd>A <b>Microsoft account that owns Minecraft: Java Edition</b>. PK Launcher doesn't sell or unlock the game.</dd></div>
+      <div><dt>Windows</dt><dd>Windows 10 or 11, 64-bit. The app runs on Microsoft Edge WebView2; if it's missing, the installer fetches it.</dd></div>
+      <div><dt>Java</dt><dd>Nothing to install. The launcher downloads a runtime for each Minecraft version (Azul Zulu by default).</dd></div>
+      <div><dt>Internet</dt><dd>To sign in and to download game files, loaders and mods.</dd></div>
+      <div><dt>Optional</dt><dd>A Vulkan 1.2 GPU for the experimental Vulkan engine. Minecraft 26.3 files for Rust Edition.</dd></div>
+    </dl>
+  </div>
+  <div class="wrap"><a class="next" href="{{B}}docs/"><span class="label"><i>?</i> / Stuck</span><span class="px">Docs &amp; FAQ →</span></a></div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/download.ts"></script>
+</body>
+</html>

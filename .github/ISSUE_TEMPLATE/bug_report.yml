@@ -9,6 +9,16 @@ body:
       description: What you did, what you expected, and what happened instead.
     validations:
       required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: "1. Open…\n2. Click…\n3. See…"
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      placeholder: "Rust Edition"
   - type: input
     id: version
     attributes:
@@ -17,7 +27,7 @@ body:
   - type: input
     id: os
     attributes:
-      label: Windows version
+      label: Operating system
       placeholder: "Windows 11 23H2"
   - type: dropdown
     id: edition
@@ -28,5 +38,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: Paste the log, or drag the log file here. Rust Edition errors show the log path.
+      description: Paste the log, or drag the log file here. Rust Edition errors show the log path. Remove emails, tokens and your user name first.
       render: text

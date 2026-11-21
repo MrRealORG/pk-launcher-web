@@ -1,0 +1,24 @@
+.p-log .foot { margin-top: 0; }
+.strata { margin-top: 30px; }
+.sv { line-height: 0; }
+.stratum { background: var(--sb); padding: 30px 0 90px; margin-top: -1px; }
+.stratum--last { padding-bottom: 200px; }
+.stratum__in { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+.stratum__depth { position: sticky; top: 40px; align-self: start; display: grid; gap: 8px; }
+.stratum__depth .px { font-size: clamp(30px, 3.4vw, 48px); color: var(--t4); text-shadow: .1em .1em 0 rgba(0,0,0,.4); }
+.stratum__body { max-width: 760px; }
+.stratum__body h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; }
+.stratum__lede { color: var(--mute); margin-top: -6px; }
+.stratum ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.stratum li { position: relative; padding-left: 26px; color: #CDBFC6; font-size: 16.5px; }
+.stratum li::before { content: ''; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; background: var(--t4); box-shadow: inset -2px -2px 0 rgba(0,0,0,.3); }
+.stratum li b { color: var(--ink); }
+.stratum code { font-size: 14px; color: var(--t4); }
+kbd { font: 12px/1 ui-monospace, Consolas, monospace; padding: 2px 6px; background: rgba(255,255,255,.1); color: var(--ink); }
+.ymeter { position: fixed; right: 20px; bottom: 104px; z-index: 40; margin: 0; padding: 8px 10px 7px; background: rgba(10,10,12,.86); color: #9A9DA5; font-size: 12px; }
+.ymeter b { font-weight: 400; color: #fff; display: inline-block; min-width: 3ch; text-align: right; }
+@media (max-width: 800px) {
+  .stratum__in { grid-template-columns: 1fr; gap: 14px; }
+  .stratum__depth { position: static; display: flex; align-items: baseline; gap: 14px; }
+  .ymeter { bottom: 92px; right: 12px; }
+}

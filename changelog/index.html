@@ -1,1 +1,125 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="changelog/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="halloween">
+<head>
+<pk-head title="Changelog — PK Launcher" desc="Every PK Launcher release, newest on top: what is being tested now, 1.4.0's FPS work and Rust Edition v2, animated themes in 1.3.0, the new UI in 1.2.0 and the 1.1.0 overhaul." og="changelog" path="changelog/" mood="halloween"></pk-head>
+</head>
+<body class="p-log">
+<pk-nav active="changelog"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>09</i> / Changelog</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Dig <em>down.</em></h1>
+    <p class="lede rv" style="--i:1">Every release is a layer. The newest sits on the surface, and the deeper you scroll the older it gets. Full notes for each build are on <a data-releases href="https://github.com/MrRealORG/PK-Launcher/releases/latest" rel="noopener">GitHub Releases</a>.</p>
+  </div>
+</header>
+
+<div class="strata">
+  <div class="sv" style="--t1:#7A4FA0;--tb:#241529;--t3:#3A2240;--t4:#FF8A1F"><pk-terrain seed="s0"></pk-terrain></div>
+  <section class="stratum" style="--sb:#241529" aria-labelledby="v-next">
+    <div class="wrap stratum__in">
+      <div class="stratum__depth"><span class="px">Surface</span><span class="label">Being tested</span></div>
+      <div class="stratum__body">
+        <h2 class="px d3" id="v-next">Next update <span class="tag tag--soon">Coming soon</span></h2>
+        <p class="stratum__lede">Built and on test branches. Not released.</p>
+        <ul>
+          <li><b>Report a bug</b> from inside the launcher (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>, the palette, the crash dialog or the title bar). Tokens, keys, emails, paths and IPs are removed first.</li>
+          <li><b>Faster start:</b> startup JavaScript down from 1.25 MB to 734 KB. New splash and loading screens, with reduced motion respected.</li>
+          <li><b>Theme Store</b> with five new animated packs: Neon Synthwave, Nether Ember and End Void (Pro), Winter Frost and Mesa Sunset (free). Payments aren't live.</li>
+          <li><b>Server browser:</b> real Server List Ping, LAN worlds, servers.dat import, one-click Join and version hints.</li>
+          <li><b>MCP server</b> and assistant upgrades: pack building and a crash doctor.</li>
+          <li><b>Linux and macOS builds</b> in CI: AppImage, .deb and a universal .dmg.</li>
+          <li>Security and bug fixes, with all 538 tests passing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="sv" style="--t1:#4A3324;--tb:#2E2019;--t3:#3E2A1E;--t4:#6B4A33;background:#241529"><pk-terrain seed="s1"></pk-terrain></div>
+  <section class="stratum" style="--sb:#2E2019" aria-labelledby="v-14x">
+    <div class="wrap stratum__in">
+      <div class="stratum__depth"><span class="px">1.4.0+</span><span class="label">Since 1.4.0</span></div>
+      <div class="stratum__body">
+        <h2 class="px d3" id="v-14x">Settings, voice and a spooky pack</h2>
+        <ul>
+          <li><b>Settings › AI Assistant:</b> Gemini, OpenAI, OpenRouter, Anthropic, Groq, Ollama, LM Studio or a custom URL. Keys encrypted with DPAPI.</li>
+          <li><b>Microphone &amp; speech:</b> Whisper dictation fixed, plus a mic picker and a live level meter.</li>
+          <li><b>Halloween Night</b> pack, with original Herobrine art and skin.</li>
+          <li><b>Rust Edition errors</b> are readable and come with their log, with Copy log and Open logs.</li>
+          <li>No made-up FPS anywhere. Release builds feel like an app: no browser menus or devtools.</li>
+          <li>Pages no longer go blank when opened while a game runs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="sv" style="--t1:#5B4A3E;--tb:#26201D;--t3:#3A302B;--t4:#F2333F;background:#2E2019"><pk-terrain seed="s2"></pk-terrain></div>
+  <section class="stratum" style="--sb:#26201D" aria-labelledby="v-140">
+    <div class="wrap stratum__in">
+      <div class="stratum__depth"><span class="px">1.4.0</span><span class="label">Latest version</span></div>
+      <div class="stratum__body">
+        <h2 class="px d3" id="v-140">More FPS, Rust Edition v2, new icons</h2>
+        <ul>
+          <li><b>Bigger Boost FPS:</b> 13 performance mods, each checked on Modrinth for your version and loader, with clashes skipped and explained.</li>
+          <li>Vanilla instances get a separate “Boosted” Fabric copy. Tuned configs only where none exist.</li>
+          <li>First-launch video settings and an explicit <b>Apply optimised settings</b> button.</li>
+          <li><b>Frame pacing</b>, a <b>Graphics engine</b> choice (OpenGL or experimental Vulkan), Above-normal CPU priority and a <b>Java runtime</b> picker.</li>
+          <li><b>Rust Edition v2:</b> an obsidian and molten-copper engine mode with a rebuilt Forge scene.</li>
+          <li>A new rail icon set and a rebuilt Your stats card.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="sv" style="--t1:#55575E;--tb:#1F2026;--t3:#34363D;--t4:#8FD3FF;background:#26201D"><pk-terrain seed="s3"></pk-terrain></div>
+  <section class="stratum" style="--sb:#1F2026" aria-labelledby="v-130">
+    <div class="wrap stratum__in">
+      <div class="stratum__depth"><span class="px">1.3.0</span></div>
+      <div class="stratum__body">
+        <h2 class="px d3" id="v-130">Rust Edition, animated themes</h2>
+        <ul>
+          <li><b>Java / Rust Edition switch.</b> In Rust Edition, Launch plays Horizon.</li>
+          <li>Six animated packs: Pixel Dusk, Neon Rain, Aurora, Sakura Evening, Taiga Snow and Deep Ocean.</li>
+          <li>A motion governor and <b>Reduce motion</b>. Settings › Performance. The first Boost FPS.</li>
+          <li><b>Removed:</b> a fake FPS multiplier, background particles and confetti.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="sv" style="--t1:#3A3C44;--tb:#17181D;--t3:#2A2C33;--t4:#C59BFF;background:#1F2026"><pk-terrain seed="s4"></pk-terrain></div>
+  <section class="stratum" style="--sb:#17181D" aria-labelledby="v-120">
+    <div class="wrap stratum__in">
+      <div class="stratum__depth"><span class="px">1.2.0</span></div>
+      <div class="stratum__body">
+        <h2 class="px d3" id="v-120">New UI, UI packs, new icon</h2>
+        <ul>
+          <li>The UI rebuilt on design tokens, with a UI pack engine and <code>.pkui</code> import (PK Default, Horizon, Blocky).</li>
+          <li>PK Assistant rebuilt as an agent with a live step timeline and mod install tools.</li>
+          <li><b>Detected on this PC:</b> import instances from 8 other launchers.</li>
+          <li>The lightning-P logo, version artwork and real loader logos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="sv" style="--t1:#25262B;--tb:#0E0E11;--t3:#1A1A1E;--t4:#3A3A40;background:#17181D"><pk-terrain seed="s5"></pk-terrain></div>
+  <section class="stratum stratum--last" style="--sb:#0E0E11" aria-labelledby="v-110">
+    <div class="wrap stratum__in">
+      <div class="stratum__depth"><span class="px">1.1.0</span><span class="label">Bedrock</span></div>
+      <div class="stratum__body">
+        <h2 class="px d3" id="v-110">The overhaul</h2>
+        <ul>
+          <li>Fixed the “can't click anywhere” bug in Windows builds.</li>
+          <li>Theme engine v2 with a safe mode.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+<p class="ymeter px" id="ymeter" aria-hidden="true">Y <b>64</b></p>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/changelog.ts"></script>
+</body>
+</html>

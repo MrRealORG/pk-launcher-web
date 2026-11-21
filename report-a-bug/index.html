@@ -1,1 +1,83 @@
-<!doctype html><html lang="en" data-mood="pk"><head><pk-head title="stub" path="report-a-bug/"></pk-head></head><body><pk-nav active="x"></pk-nav><main id="main"></main><pk-footer></pk-footer><script type="module" src="/src/shared.ts"></script></body></html>
+<!doctype html>
+<html lang="en" data-mood="nether">
+<head>
+<pk-head title="Report a bug — PK Launcher" desc="Found a bug in PK Launcher? Fill in a few fields and this page opens a ready-made GitHub issue. Nothing is sent until you submit it on GitHub." og="bug" path="report-a-bug/" mood="nether"></pk-head>
+</head>
+<body class="p-bug">
+<pk-nav active="bug"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>11</i> / Report a bug</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Something <em>broke?</em></h1>
+    <p class="lede rv" style="--i:1">Fill this in and we'll open a ready-made GitHub issue for you. <b>Nothing is sent from this page.</b> You check it on GitHub and press Submit there, which needs a free GitHub account.</p>
+  </div>
+</header>
+
+<section class="wrap bug" aria-label="Bug report form">
+  <form class="bugf" id="bugForm" novalidate>
+    <div class="fld fld--wide">
+      <label for="bTitle">Short title <span class="req">required</span></label>
+      <input id="bTitle" name="title" required maxlength="120" placeholder="e.g. Rust Edition won't start after preparing" autocomplete="off">
+      <p class="err" id="eTitle" hidden>Add a short title so it can be found later.</p>
+    </div>
+    <div class="fld">
+      <label for="bArea">Area</label>
+      <select id="bArea" name="area">
+        <option>Launching &amp; instances</option><option>Performance &amp; Boost FPS</option><option>Rust Edition</option><option>Themes</option>
+        <option>PK Assistant</option><option>Accounts &amp; sign-in</option><option>Multiplayer &amp; friends</option><option>Updates &amp; install</option><option>This website</option><option>Something else</option>
+      </select>
+    </div>
+    <div class="fld">
+      <span class="lbl" id="edL">Edition</span>
+      <div class="pick" role="radiogroup" aria-labelledby="edL">
+        <label><input type="radio" name="edition" value="Java Edition" checked><span>Java</span></label>
+        <label><input type="radio" name="edition" value="Rust Edition"><span>Rust</span></label>
+      </div>
+    </div>
+    <div class="fld fld--wide">
+      <label for="bWhat">What happened? <span class="req">required</span></label>
+      <textarea id="bWhat" name="what" rows="5" required placeholder="What you did, what you expected, and what happened instead."></textarea>
+      <p class="err" id="eWhat" hidden>Tell us what happened. A sentence or two is plenty.</p>
+    </div>
+    <div class="fld fld--wide">
+      <label for="bSteps">Steps to make it happen again</label>
+      <textarea id="bSteps" name="steps" rows="4" placeholder="1. Open…&#10;2. Click…&#10;3. See…"></textarea>
+    </div>
+    <div class="fld">
+      <label for="bVer">PK Launcher version</label>
+      <input id="bVer" name="version" value="1.4.0" autocomplete="off">
+    </div>
+    <div class="fld">
+      <label for="bOs">Operating system</label>
+      <input id="bOs" name="os" placeholder="e.g. Windows 11 23H2" autocomplete="off">
+    </div>
+    <div class="bugf__go fld--wide">
+      <button class="btn btn--lg" type="submit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z" fill="currentColor"/></svg>Open on GitHub</button>
+      <p class="mute">Opens in a new tab. Logs can be pasted or dragged in there.</p>
+    </div>
+  </form>
+
+  <aside class="prev" aria-label="Issue preview">
+    <p class="label">Preview</p>
+    <div class="prev__card step">
+      <p class="prev__repo">MrRealORG / pk-launcher-web · New issue</p>
+      <h2 class="prev__t" id="pTitle">Your title</h2>
+      <p class="prev__chips"><span class="tag" id="pArea">Launching &amp; instances</span><span class="tag tag--plain" id="pEd">Java Edition</span><span class="tag tag--plain">bug</span></p>
+      <div class="prev__b">
+        <h3>What happened?</h3><p id="pWhat" class="ph">…</p>
+        <h3>Steps</h3><p id="pSteps" class="ph">…</p>
+        <h3>Version · system</h3><p id="pEnv">1.4.0</p>
+      </div>
+    </div>
+    <dl class="ledger tips">
+      <div><dt>Logs help most</dt><dd>The crash dialog opens the log folder. Rust Edition errors print their log path, in <code>horizon/logs</code>.</dd></div>
+      <div><dt>Keep it private</dt><dd>Issues are public. Remove emails, tokens and your Windows user name from anything you paste.</dd></div>
+    </dl>
+  </aside>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/bug.ts"></script>
+</body>
+</html>
