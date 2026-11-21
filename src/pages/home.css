@@ -119,7 +119,7 @@ html:not(.js) .beats { display: none; }
 .index__head .lede { margin: 0; justify-self: end; max-width: 42ch; }
 .rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--line); }
 .row { border-bottom: 2px solid var(--line); }
-.row a { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1.15fr) minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 26px 8px; text-decoration: none; isolation: isolate; }
+.row a { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1.15fr) minmax(0, 1fr) 210px; gap: 28px; align-items: center; padding: 26px 8px; text-decoration: none; isolation: isolate; }
 .row a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg2); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .row a:hover::before, .row a:focus-visible::before { transform: scaleX(1); }
 .row kbd { font-size: 16px; color: var(--mute); width: 40px; height: 40px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--line); transition: background-color .2s, color .2s; }
@@ -172,7 +172,7 @@ html:not(.js) .beats { display: none; }
 .press .terrain .t1 { fill: #FF6A73; } .press .terrain .t2 { fill: var(--acc); } .press .terrain .t3 { fill: #C21F2A; } .press .terrain .t4 { fill: #FFD0D3; }
 .press__in { background: var(--acc); color: #fff; padding: 30px 0 200px; margin-top: -1px; }
 .press__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
-.press h2 { text-shadow: .1em .1em 0 #B81B26; }
+.press h2 { font-size: clamp(48px, 7.4vw, 124px); text-shadow: .1em .1em 0 #B81B26; }
 .press__key { display: inline-grid; place-items: center; width: .95em; height: .95em; background: #0B0C10; color: #fff; vertical-align: -.05em; text-shadow: none; }
 .press__key svg { width: 60%; height: 60%; shape-rendering: crispEdges; }
 .press__side { display: grid; gap: 18px; justify-items: start; }
