@@ -29,3 +29,9 @@
   .plat__st { grid-column: 2; justify-self: start; }
   .plat__btn { grid-column: 1 / -1; }
 }
+
+.dhero__isl { position: absolute; right: max(-60px, calc((100vw - 1320px) / 2 - 120px)); top: 90px; width: min(46vw, 640px); height: auto; z-index: -1; image-rendering: pixelated; animation: isl 8s ease-in-out infinite; }
+@keyframes isl { 50% { transform: translateY(-14px); } }
+.plat { grid-template-columns: 52px minmax(0, 1fr) auto 190px; }
+@media (max-width: 1100px) { .dhero__isl { opacity: .35; } }
+@media (max-width: 760px) { .dhero__isl { width: 80vw; right: -24vw; top: 70px; opacity: .3; } .plat { grid-template-columns: 40px minmax(0, 1fr); } }

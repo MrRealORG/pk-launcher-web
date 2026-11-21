@@ -235,7 +235,7 @@ precision highp float;
 precision mediump float;
 #endif
 varying vec3 vPos; varying float vFace; varying float vType; varying float vAo; varying float vDist; varying float vSeed;
-uniform vec3 uSky; uniform float uDay; uniform float uTimeF; uniform vec3 uSun;
+uniform vec3 uSky; uniform float uDay; uniform float uTimeF; uniform vec3 uSun; uniform float uFog;
 float h21(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 void main(){
   vec2 uv = vFace < 1.5 ? vPos.zy : (vFace < 3.5 ? vPos.xz : vPos.xy);
@@ -279,7 +279,8 @@ void main(){
   float ao = t == 16.0 || t == 11.0 ? 1.0 : 0.52 + 0.16 * vAo;
   vec3 col = c * mix(nightL, dayL, uDay) * face * ao;
   col = mix(col, c, emit);
-  float fog = smoothstep(34.0, 95.0, vDist);
+  float fog = smoothstep(34.0, 95.0, vDist) * uFog;
+  if (t == 11.0 && uFog < 0.5) discard;
   if (t == 11.0) fog *= 0.5;
   col = mix(col, uSky, fog);
   float a = 1.0;
@@ -320,7 +321,8 @@ function camAt(p: number, narrow = false): Beat {
 /* ---------- run ---------- */
 export function createWorld(o: WorldOpts) {
   const { canvas } = o;
-  const ctx = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: new URLSearchParams(location.search).has('poster') });
+  const CUT = new URLSearchParams(location.search).get('poster') === 'cut';
+  const ctx = canvas.getContext('webgl', { antialias: false, alpha: CUT, premultipliedAlpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: new URLSearchParams(location.search).has('poster') });
   if (!ctx) throw new Error('no webgl');
   const gl: WebGLRenderingContext = ctx;
   build();
@@ -338,7 +340,7 @@ export function createWorld(o: WorldOpts) {
   const pArr = new Float32Array(pts);
   const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, pArr, gl.DYNAMIC_DRAW);
   const U = (p: WebGLProgram, n: string) => gl.getUniformLocation(p, n);
-  const uVP = U(P, 'uVP'), uTime = U(P, 'uTime'), uCam = U(P, 'uCam'), uSky = U(P, 'uSky'), uTimeF = U(P, 'uTimeF'), uDay = U(P, 'uDay'), uSun = U(P, 'uSun');
+  const uVP = U(P, 'uVP'), uTime = U(P, 'uTime'), uCam = U(P, 'uCam'), uSky = U(P, 'uSky'), uTimeF = U(P, 'uTimeF'), uDay = U(P, 'uDay'), uSun = U(P, 'uSun'), uFog = U(P, 'uFog');
   const qVP = U(Q, 'uVP'), qScale = U(Q, 'uScale'), qDay = U(Q, 'uDay');
   const aPos = gl.getAttribLocation(P, 'aPos'), aInfo = gl.getAttribLocation(P, 'aInfo'), aP = gl.getAttribLocation(Q, 'aP');
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -369,7 +371,7 @@ export function createWorld(o: WorldOpts) {
     const dusk = Math.max(0, 1 - Math.abs(day - 0.55) * 4.5);
     let sky = lerp3(skyNight, skyDay, day); sky = lerp3(sky, skyDusk, dusk * 0.75);
     const narrow = w / h < 0.9;
-    const c = camAt(prog01, narrow);
+    const c = CUT ? { pos: [40, 34, 50] as V3, at: [0, -1, 0] as V3 } : camAt(prog01, narrow);
     const drift = o.still ? 0 : Math.sin(t * 0.11) * 0.06;
     const rot = drift + smx * 0.06;
     const cs = Math.cos(rot), sn = Math.sin(rot);
@@ -378,21 +380,21 @@ export function createWorld(o: WorldOpts) {
     const pm = persp((narrow ? 52 : 38) * Math.PI / 180, w / h, 0.5, 400);
     const vp = mul(pm, lookAt(eye, c.at));
     gl.viewport(0, 0, w, h);
-    gl.clearColor(sky[0], sky[1], sky[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.clearColor(sky[0], sky[1], sky[2], CUT ? 0 : 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     // points: stars, sun, moon (sun/moon follow view direction so they sit in the sky)
     const sunPos: V3 = [sunDir[0] * 190, sunDir[1] * 190, sunDir[2] * 190];
     pArr.set([sunPos[0], sunPos[1], sunPos[2], 1, -sunPos[0], Math.abs(sunPos[1]) * 0.8 + 60, -sunPos[2], 2], 260 * 4);
     gl.useProgram(Q); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferSubData(gl.ARRAY_BUFFER, 260 * 16, pArr.subarray(260 * 4));
     gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 4, gl.FLOAT, false, 16, 0);
     gl.uniformMatrix4fv(qVP, false, vp); gl.uniform1f(qScale, scale * 2); gl.uniform1f(qDay, day);
-    gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.POINTS, 0, 262); gl.enable(gl.DEPTH_TEST);
+    if (!CUT) { gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.POINTS, 0, 262); gl.enable(gl.DEPTH_TEST); }
     gl.disableVertexAttribArray(aP);
     // world
     gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
     gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 24, 0);
     gl.enableVertexAttribArray(aInfo); gl.vertexAttribPointer(aInfo, 3, gl.FLOAT, false, 24, 12);
     gl.uniformMatrix4fv(uVP, false, vp); gl.uniform1f(uTime, t); gl.uniform1f(uTimeF, t % 600); gl.uniform3fv(uCam, eye);
-    gl.uniform3fv(uSky, sky); gl.uniform1f(uDay, day); gl.uniform3fv(uSun, sunDir);
+    gl.uniform3fv(uSky, sky); gl.uniform1f(uFog, CUT ? 0 : 1); gl.uniform1f(uDay, day); gl.uniform3fv(uSun, sunDir);
     gl.drawArrays(gl.TRIANGLES, 0, count);
     gl.disableVertexAttribArray(aPos); gl.disableVertexAttribArray(aInfo);
     if (o.onFrame) {

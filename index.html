@@ -2,7 +2,8 @@
 <html lang="en" data-mood="pk">
 <head>
 <pk-head title="PK Launcher — a fast, free Minecraft: Java Edition launcher" desc="A free Minecraft: Java Edition launcher: Boost FPS with checked performance mods and no fake numbers, animated themes, an AI assistant that installs mods, and Rust Edition powered by Horizon." og="home" path="" mood="pk"></pk-head>
-<link rel="preload" as="image" href="{{B}}img/world-poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="{{B}}img/world-poster.webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="{{B}}img/world-poster-m.webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 </head>
 <body class="p-home">
 <pk-nav active="home"></pk-nav>
@@ -11,7 +12,7 @@
 <!-- ======== THE WORLD ======== -->
 <section class="world" id="world" aria-labelledby="worldTitle">
   <div class="world__stick">
-    <img class="world__poster" src="{{B}}img/world-poster.webp" alt="" width="1600" height="1000" fetchpriority="high">
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="{{B}}img/world-poster-m.webp"><img class="world__poster" src="{{B}}img/world-poster.webp" alt="" width="1600" height="1000" fetchpriority="high"></picture>
     <canvas class="world__gl" id="gl" aria-hidden="true"></canvas>
 
     <!-- launcher panels that live in the world (decorative copies of real launcher UI) -->

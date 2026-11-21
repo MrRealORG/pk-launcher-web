@@ -53,6 +53,7 @@ ${path === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canoni
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${BASE}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${BASE}img/apple-touch-icon.png">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"${BASE}*"},"eagerness":"moderate"}]}</script>
 <script>document.documentElement.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')}catch(e){}</script>`;
 }
 
