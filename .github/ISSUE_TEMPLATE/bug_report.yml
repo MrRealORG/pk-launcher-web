@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in PK Launcher isn't working
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PK Launcher version
+      placeholder: "1.4.0"
+  - type: input
+    id: os
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2"
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options: [Java Edition, Rust Edition]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste the log, or drag the log file here. Rust Edition errors show the log path.
+      render: text

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PK Launcher — the fast, beautiful Minecraft launcher</title>
+<meta name="description" content="PK Launcher is a fast, free Minecraft: Java Edition launcher. Boost FPS with checked performance mods, animated themes, an AI assistant that installs mods, import from other launchers, and Rust Edition powered by Horizon.">
+<meta name="theme-color" content="#0B0C0F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PK Launcher — the fast, beautiful Minecraft launcher">
+<meta property="og:description" content="Boost FPS with no fake numbers, animated themes, an AI assistant and Rust Edition powered by Horizon. Free for Windows.">
+<meta property="og:image" content="https://mrrealorg.github.io/pk-launcher-web/img/og.jpg">
+<meta property="og:url" content="https://mrrealorg.github.io/pk-launcher-web/">
+<link rel="canonical" href="https://mrrealorg.github.io/pk-launcher-web/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="img/mark.webp" as="image">
+<script>
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  var seen = false; try { seen = !!sessionStorage.getItem('pk.intro'); } catch (e) {}
+  document.documentElement.classList.add(seen ? 'intro-seen' : 'loading');
+</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ INTRO LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__half loader__half--top"></div>
+  <div class="loader__half loader__half--bottom"></div>
+  <div class="loader__grid"></div>
+  <div class="loader__core">
+    <div class="loader__mark">
+      <img src="img/mark.webp" alt="" width="224" height="256">
+      <svg class="loader__bolt" viewBox="0 0 100 120" aria-hidden="true"><path d="M62 4 L22 66 L48 66 L36 116 L80 46 L54 46 Z"/></svg>
+    </div>
+    <div class="loader__word"><span>P</span><span>K</span><span>&nbsp;</span><span>L</span><span>A</span><span>U</span><span>N</span><span>C</span><span>H</span><span>E</span><span>R</span></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__pct"><span id="loaderPct">00</span><small>%</small></div>
+  </div>
+  <div class="loader__flash"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="PK Launcher home">
+    <img src="img/mark.webp" alt="" width="28" height="32"><span>PK <b>LAUNCHER</b></span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#rust">Rust Edition</a>
+    <a href="#themes">Themes</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#changelog">Changelog</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn--red btn--sm nav__cta" href="#download">Download</a>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas class="hero__embers" id="embers" aria-hidden="true"></canvas>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow"><span class="pill pill--red">v1.4.0</span> More FPS · Rust Edition v2 · new icons</p>
+      <h1 class="hero__title">
+        <span class="line"><span class="w">Minecraft,</span></span>
+        <span class="line"><span class="w">launched</span> <span class="w red">faster.</span></span>
+      </h1>
+      <p class="hero__lede">A free Minecraft: Java Edition launcher that's fast to use and fast to play. Real FPS boosts with no fake numbers, animated themes, an AI assistant that installs mods for you, and Rust Edition powered by Horizon.</p>
+      <div class="hero__actions">
+        <a class="btn btn--red btn--lg magnetic" href="#download" data-os-cta>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          <span data-os-label>Download for Windows</span>
+        </a>
+        <a class="btn btn--ghost btn--lg magnetic" href="#features">See what it does</a>
+      </div>
+      <ul class="hero__meta">
+        <li>Free</li><li>Windows 10 / 11</li><li>Fabric · Forge · NeoForge · Quilt</li>
+      </ul>
+    </div>
+    <div class="hero__stage" id="heroStage">
+      <div class="window hero__back" aria-hidden="true">
+        <div class="window__bar"><i></i><i></i><i></i><span>Halloween Night</span></div>
+        <pk-shot name="halloween" alt="" sizes="(max-width: 900px) 70vw, 40vw"></pk-shot>
+      </div>
+      <div class="window tilt" id="heroWindow">
+        <div class="window__bar"><i></i><i></i><i></i><span>PK Launcher</span></div>
+        <pk-shot name="home" alt="PK Launcher home screen with the red Herobrine hero, Launch Game button, news, friends and Quick Join servers" eager sizes="(max-width: 900px) 94vw, 58vw"></pk-shot>
+      </div>
+      <div class="float-chip chip-a"><b>+FPS</b> Boost FPS<small>13 checked mods</small></div>
+      <div class="float-chip chip-b"><span class="dot-rust"></span> Rust Edition<small>powered by Horizon</small></div>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#marquee" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee" id="marquee" aria-label="Supported loaders and performance mods">
+  <div class="marquee__track">
+    <div class="marquee__row">
+      <span><img src="img/loaders/fabric.webp" alt="" width="28" height="28" loading="lazy">Fabric</span>
+      <span><img src="img/loaders/neoforge.webp" alt="" width="28" height="28" loading="lazy">NeoForge</span>
+      <span><img src="img/loaders/forge.svg" alt="" width="28" height="28" loading="lazy">Forge</span>
+      <span><img src="img/loaders/quilt.svg" alt="" width="28" height="28" loading="lazy">Quilt</span>
+      <span class="m-mc">Vanilla</span>
+      <span><img src="img/loaders/sodium.webp" alt="" width="28" height="28" loading="lazy">Sodium</span>
+      <span><img src="img/loaders/lithium.webp" alt="" width="28" height="28" loading="lazy">Lithium</span>
+      <span class="m-txt">FerriteCore</span><span class="m-txt">ModernFix</span><span class="m-txt">ImmediatelyFast</span><span class="m-txt">Entity Culling</span><span class="m-txt">Dynamic FPS</span><span class="m-txt">Krypton</span><span class="m-txt">C2ME</span>
+    </div>
+    <div class="marquee__row" aria-hidden="true">
+      <span><img src="img/loaders/fabric.webp" alt="" width="28" height="28" loading="lazy">Fabric</span>
+      <span><img src="img/loaders/neoforge.webp" alt="" width="28" height="28" loading="lazy">NeoForge</span>
+      <span><img src="img/loaders/forge.svg" alt="" width="28" height="28" loading="lazy">Forge</span>
+      <span><img src="img/loaders/quilt.svg" alt="" width="28" height="28" loading="lazy">Quilt</span>
+      <span class="m-mc">Vanilla</span>
+      <span><img src="img/loaders/sodium.webp" alt="" width="28" height="28" loading="lazy">Sodium</span>
+      <span><img src="img/loaders/lithium.webp" alt="" width="28" height="28" loading="lazy">Lithium</span>
+      <span class="m-txt">FerriteCore</span><span class="m-txt">ModernFix</span><span class="m-txt">ImmediatelyFast</span><span class="m-txt">Entity Culling</span><span class="m-txt">Dynamic FPS</span><span class="m-txt">Krypton</span><span class="m-txt">C2ME</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats container" aria-label="PK Launcher in numbers">
+  <div class="stat reveal"><b data-count="13">0</b><span>performance mods in Boost FPS, each checked against Modrinth first</span></div>
+  <div class="stat reveal"><b data-count="11">0</b><span>built-in UI packs, 8 of them animated</span></div>
+  <div class="stat reveal"><b data-count="8">0</b><span>launchers it can detect and import from</span></div>
+  <div class="stat reveal"><b class="zero">0</b><span>fake FPS numbers. Ever.</span></div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features" id="features">
+  <div class="container">
+    <header class="sec-head">
+      <p class="eyebrow reveal">Features</p>
+      <h2 class="split">Everything you need. Nothing that slows you down.</h2>
+    </header>
+
+    <article class="feat">
+      <div class="feat__media reveal-clip">
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Settings › Java &amp; RAM › Performance</span></div>
+          <pk-shot name="performance" alt="Performance settings: automatic memory, tuned Java GC flags, CPU priority, dedicated GPU, optimised video settings and frame pacing"></pk-shot></div>
+      </div>
+      <div class="feat__copy">
+        <p class="feat__num">01 — Performance</p>
+        <h3 class="reveal">More FPS. <span class="red">Honestly measured.</span></h3>
+        <p class="reveal">One click on <b>Boost FPS</b> adds the right performance mods for your exact version and loader: Sodium, Lithium, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Dynamic FPS and more. Clashing or duplicate mods are skipped, and the toast tells you why.</p>
+        <ul class="ticks reveal">
+          <li>Automatic memory sized to your PC, tuned Java GC flags</li>
+          <li>Frame pacing: unlimited, cap at your display's refresh rate, or VSync</li>
+          <li>Pick your Java runtime: Azul Zulu, Eclipse Temurin or GraalVM CE</li>
+          <li>OpenGL by default, Vulkan where your version supports it (experimental)</li>
+          <li>Vanilla stays untouched: you get a separate “Boosted” Fabric copy</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat feat--flip">
+      <div class="feat__media reveal-clip">
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>PK Assistant</span></div>
+          <pk-shot name="assistant" alt="PK Assistant agent: a step timeline that reads instance settings, lists installed mods and finds Sodium on Modrinth, next to a live game console"></pk-shot></div>
+      </div>
+      <div class="feat__copy">
+        <p class="feat__num">02 — PK Assistant</p>
+        <h3 class="reveal">An AI agent that <span class="red">actually fixes things.</span></h3>
+        <p class="reveal">Ask “why does my game crash?” or “install Sodium”. The assistant inspects your instance, reads the live console, proposes a plan and installs mods from Modrinth with their dependencies. Every step shows up on a live timeline.</p>
+        <ul class="ticks reveal">
+          <li>Bring your own provider: Gemini, OpenAI, OpenRouter, Anthropic, Groq</li>
+          <li>Or run it locally with Ollama or LM Studio</li>
+          <li>API keys stay in the backend, encrypted with Windows DPAPI</li>
+          <li>Voice dictation with local Whisper speech-to-text</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="feat__media reveal-clip">
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Create Instance</span></div>
+          <pk-shot name="create" alt="Create Instance dialog with update artwork as the background and Performance, Vanilla, Modded and Rust Edition starting choices"></pk-shot></div>
+      </div>
+      <div class="feat__copy">
+        <p class="feat__num">03 — Instances</p>
+        <h3 class="reveal">New worlds in <span class="red">two clicks.</span></h3>
+        <p class="reveal">Pick a version and how you want to start: <b>Performance</b> (Fabric + FPS mods), <b>Vanilla</b>, <b>Modded</b> (NeoForge) or <b>Rust Edition</b>. Each version's update artwork sets the scene.</p>
+        <ul class="ticks reveal">
+          <li>Fabric, Forge, NeoForge, Quilt and Vanilla</li>
+          <li>Detects installs from the vanilla launcher, TLauncher, Prism, MultiMC, CurseForge, Modrinth App, ATLauncher and GDLauncher</li>
+          <li>Import &amp; play in one click, or recreate with the same setup</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat feat--flip">
+      <div class="feat__media reveal-clip">
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Multiplayer</span></div>
+          <pk-shot name="multiplayer" alt="Multiplayer page with featured servers, live player counts, tags and Join buttons"></pk-shot></div>
+      </div>
+      <div class="feat__copy">
+        <p class="feat__num">04 — Play together</p>
+        <h3 class="reveal">Servers, friends <span class="red">&amp; quests.</span></h3>
+        <p class="reveal">My servers, Featured and Recent in one place with live player counts. Squad up with friends, earn PK coins on the quest board, and keep notifications in one history.</p>
+        <ul class="ticks reveal">
+          <li>Quick Join from the home screen</li>
+          <li>Quest board with rewards</li>
+          <li>Your stats: playtime, 7-day chart, last played</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- bento -->
+    <div class="bento">
+      <div class="tile tile--wide reveal">
+        <div class="tile__art tile__art--skins"><pk-shot name="skins" alt="PK Skin Studio with a 3D skin preview and a wardrobe of skins" sizes="(max-width: 800px) 100vw, 50vw"></pk-shot></div>
+        <h4>3D Skin Studio</h4><p>Preview skins and capes in 3D, switch classic or slim models, and wear the original PK Herobrine skin.</p>
+      </div>
+      <div class="tile reveal">
+        <svg class="tile__ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>
+        <h4>Self-updating</h4><p>Checks, downloads and verifies updates in the background, then restarts on your word.</p>
+      </div>
+      <div class="tile reveal">
+        <svg class="tile__ico" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2"/><circle cx="12" cy="12" r="3"/></svg>
+        <h4>Sleeps while you play</h4><p>Animations, music and polling pause while a game runs, so your CPU and GPU go to Minecraft.</p>
+      </div>
+      <div class="tile reveal">
+        <svg class="tile__ico" viewBox="0 0 24 24"><path d="M4 12h3l2-5 4 10 2-5h5"/></svg>
+        <h4>Reduce motion</h4><p>One switch stops decorative animation and blur. It follows your system setting too.</p>
+      </div>
+      <div class="tile reveal">
+        <svg class="tile__ico" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+        <h4>Quiet, premium sounds</h4><p>Subtle synthesized UI sounds, silent while a game is running.</p>
+      </div>
+      <div class="tile tile--red reveal">
+        <svg class="tile__ico" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h4>Built honest</h4><p>No fake FPS counters, no confetti, no browser menus in release builds. Just a calm desktop app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUST EDITION ============ -->
+<section class="rust" id="rust" data-edition="java">
+  <div class="container rust__inner">
+    <div class="rust__copy">
+      <p class="eyebrow">Rust Edition <span class="pill pill--line">Experimental</span></p>
+      <h2 class="split">Flip one switch. <span class="rust-accent">Play Minecraft rewritten in Rust.</span></h2>
+      <div class="seg" role="radiogroup" aria-label="Edition">
+        <button role="radio" aria-checked="true" data-ed="java">Java Edition</button>
+        <button role="radio" aria-checked="false" data-ed="rust">Rust Edition</button>
+        <i class="seg__thumb"></i>
+      </div>
+      <p>The edition switcher swaps the whole launcher into an obsidian-and-copper “engine mode”. In Rust Edition, Launch plays <b>Horizon</b>, a Rust rewrite of Minecraft: Java Edition 26.3 by the Horizon Team.</p>
+      <ul class="ticks">
+        <li>Installs Horizon's official builds and checks their SHA256SUMS</li>
+        <li>Prepares from your own game files. PK bundles no Horizon code, art or Mojang files</li>
+        <li>Needs a Microsoft account that owns Minecraft: Java Edition</li>
+        <li>Readable errors with the log path, plus Copy log and Open logs buttons</li>
+      </ul>
+      <p class="fine">Horizon is made by the Horizon Team and licensed LGPL-3.0-or-later (earlier code MIT). PK Launcher is not affiliated with the Horizon Team.</p>
+    </div>
+    <div class="rust__stage">
+      <div class="window rust__window">
+        <div class="window__bar"><i></i><i></i><i></i><span class="rust__title">PK Launcher · Java Edition</span></div>
+        <div class="swap">
+          <pk-shot name="home" class="swap__java" alt="PK Launcher in Java Edition look" sizes="(max-width: 900px) 94vw, 50vw"></pk-shot>
+          <pk-shot name="rust-home" class="swap__rust" alt="PK Launcher in Rust Edition look with obsidian and copper panels and a steel Herobrine" sizes="(max-width: 900px) 94vw, 50vw"></pk-shot>
+        </div>
+      </div>
+      <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THEMES ============ -->
+<section class="themes" id="themes">
+  <div class="themes__pin">
+    <div class="container themes__head">
+      <p class="eyebrow">Themes</p>
+      <h2 class="split">Make it yours. <span class="red">Make it move.</span></h2>
+      <p class="themes__lede">11 built-in UI packs. The animated ones are drawn by one tiny pixel canvas that pauses when you're idle, in game, or have Reduce motion on.</p>
+    </div>
+    <div class="themes__viewport">
+      <div class="themes__track" id="themesTrack">
+        <figure class="theme" style="--t:#F2333F">
+          <pk-shot name="home" alt="PK Default theme" sizes="(max-width: 800px) 86vw, 46vw"></pk-shot>
+          <figcaption><b>PK Default</b><span>Soft graphite, PK red, solid hero</span></figcaption>
+        </figure>
+        <figure class="theme theme--halloween" style="--t:#F28C28">
+          <pk-shot name="halloween" alt="Halloween Night animated theme with a pixel moon, bats and a jack-o'-lantern Herobrine" sizes="(max-width: 800px) 86vw, 46vw"></pk-shot>
+          <img class="theme__peek" src="img/herobrine-halloween.webp" alt="" width="600" height="600" loading="lazy">
+          <figcaption><b>Halloween Night</b><span class="tag">Animated</span><span>Bats, fog and flickering lanterns</span></figcaption>
+        </figure>
+        <figure class="theme" style="--t:#E04BFF">
+          <pk-shot name="neon-rain" alt="Neon Rain animated theme" sizes="(max-width: 800px) 86vw, 46vw"></pk-shot>
+          <figcaption><b>Neon Rain</b><span class="tag">Animated</span><span>A night city in the rain</span></figcaption>
+        </figure>
+        <figure class="theme" style="--t:#FF8A3D">
+          <pk-shot name="pixel-dusk" alt="Pixel Dusk animated theme" sizes="(max-width: 800px) 86vw, 46vw"></pk-shot>
+          <figcaption><b>Pixel Dusk</b><span class="tag">Animated</span><span>Warm pixel sunset, stepping stars</span></figcaption>
+        </figure>
+        <figure class="theme" style="--t:#F5B800">
+          <pk-shot name="lush-caves" alt="Lush Caves animated theme" sizes="(max-width: 800px) 86vw, 46vw"></pk-shot>
+          <figcaption><b>Lush Caves</b><span class="tag">Animated</span><span>Glow berries and dripping water</span></figcaption>
+        </figure>
+        <figure class="theme" style="--t:#38BDF8">
+          <pk-shot name="deep-ocean" alt="Deep Ocean animated theme on the quest board" sizes="(max-width: 800px) 86vw, 46vw"></pk-shot>
+          <figcaption><b>Deep Ocean</b><span class="tag">Animated</span><span>Light rays and rising bubbles</span></figcaption>
+        </figure>
+        <figure class="theme" style="--t:#F0712C">
+          <pk-shot name="rust-home" alt="Forge scene in Rust Edition" sizes="(max-width: 800px) 86vw, 46vw"></pk-shot>
+          <figcaption><b>Forge</b><span class="tag">Rust Edition</span><span>Heat shimmer and rising embers</span></figcaption>
+        </figure>
+        <div class="theme theme--more">
+          <p>Also built in</p>
+          <ul><li>Aurora</li><li>Sakura Evening</li><li>Taiga Snow</li><li>Horizon layout</li><li>Blocky</li></ul>
+          <div class="soon"><span class="pill pill--line">Coming soon</span><b>Theme Store &amp; PK Pro</b><small>Premium packs made by the PK team.</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="container themes__progress"><i id="themesBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery container" id="gallery">
+  <header class="sec-head">
+    <p class="eyebrow reveal">Gallery</p>
+    <h2 class="split">Real screenshots. No mockups.</h2>
+  </header>
+  <div class="gallery__grid">
+    <button class="shot shot--big reveal" data-full="home" aria-label="Open screenshot: Home"><pk-shot name="home" alt="Home screen" sizes="(max-width: 800px) 100vw, 66vw"></pk-shot><span>Home</span></button>
+    <button class="shot reveal" data-full="halloween" aria-label="Open screenshot: Halloween Night"><pk-shot name="halloween" alt="Halloween Night theme" sizes="(max-width: 800px) 100vw, 33vw"></pk-shot><span>Halloween Night</span></button>
+    <button class="shot reveal" data-full="theme-store" aria-label="Open screenshot: Themes"><pk-shot name="theme-store" alt="Themes page with UI packs" sizes="(max-width: 800px) 100vw, 33vw"></pk-shot><span>Themes</span></button>
+    <button class="shot reveal" data-full="rust-setup" aria-label="Open screenshot: Rust Edition setup"><pk-shot name="rust-setup" alt="Play Horizon setup dialog" sizes="(max-width: 800px) 100vw, 33vw"></pk-shot><span>Rust Edition setup</span></button>
+    <button class="shot reveal" data-full="quests" aria-label="Open screenshot: Quests"><pk-shot name="quests" alt="Quest board" sizes="(max-width: 800px) 100vw, 33vw"></pk-shot><span>Quests</span></button>
+    <button class="shot reveal" data-full="ai-settings" aria-label="Open screenshot: AI settings"><pk-shot name="ai-settings" alt="AI Assistant settings with provider, key and model" sizes="(max-width: 800px) 100vw, 33vw"></pk-shot><span>AI settings</span></button>
+    <button class="shot reveal" data-full="neon-rain" aria-label="Open screenshot: Neon Rain"><pk-shot name="neon-rain" alt="Neon Rain theme" sizes="(max-width: 800px) 100vw, 33vw"></pk-shot><span>Neon Rain</span></button>
+    <button class="shot reveal" data-full="multiplayer" aria-label="Open screenshot: Multiplayer"><pk-shot name="multiplayer" alt="Multiplayer page" sizes="(max-width: 800px) 100vw, 33vw"></pk-shot><span>Multiplayer</span></button>
+    <button class="shot reveal" data-full="lush-caves" aria-label="Open screenshot: Lush Caves"><pk-shot name="lush-caves" alt="Lush Caves theme" sizes="(max-width: 800px) 100vw, 33vw"></pk-shot><span>Lush Caves</span></button>
+  </div>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button class="lightbox__close" aria-label="Close">×</button>
+  <img id="lightboxImg" alt="" width="1440" height="900">
+</dialog>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="download" id="download">
+  <div class="container">
+    <header class="sec-head sec-head--center">
+      <p class="eyebrow reveal">Download</p>
+      <h2 class="split">Get PK Launcher</h2>
+      <p class="reveal dl__detected" id="dlDetected">Free. Latest version 1.4.0.</p>
+    </header>
+    <div class="dl__grid">
+      <article class="dl reveal" data-os="windows">
+        <svg class="dl__logo" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+        <h3>Windows</h3><p>Installer for Windows 10 and 11 (64-bit)</p>
+        <a class="btn btn--red" data-dl="windows" href="#">Download .exe</a>
+        <span class="dl__status ok">Available</span>
+      </article>
+      <article class="dl dl--soon reveal" data-os="linux">
+        <svg class="dl__logo" viewBox="0 0 24 24"><path d="M12 3c-2 0-3 1.8-3 4 0 1.5-.4 2.6-1.4 4C6.5 12.6 5 14.6 5 17c0 1 .4 1.7 1 2.2M12 3c2 0 3 1.8 3 4 0 1.5.4 2.6 1.4 4 1.1 1.6 2.6 3.6 2.6 6 0 1-.4 1.7-1 2.2M8 20.5c1 .5 2.4.5 4 .5s3-.1 4-.5"/><circle cx="10.5" cy="7.5" r=".6"/><circle cx="13.5" cy="7.5" r=".6"/></svg>
+        <h3>Linux</h3><p>AppImage build in progress</p>
+        <span class="btn btn--off" aria-disabled="true">Coming soon</span>
+        <span class="dl__status">In progress</span>
+      </article>
+      <article class="dl dl--soon reveal" data-os="mac">
+        <svg class="dl__logo" viewBox="0 0 24 24"><path d="M16.5 3.5c0 1.3-1 2.8-2.5 3-.2-1.4 1-2.9 2.5-3zM12.2 7.6c.9 0 2-.8 3.3-.8 2 0 3 1.3 3.5 2-1.6.9-2.4 2.3-2.2 4 .2 1.9 1.5 2.9 2.4 3.3-.5 1.6-1.8 4.3-3.6 4.4-1.2 0-1.6-.8-3.1-.8s-2 .8-3.1.8c-1.9 0-4.6-4-4.6-8 0-3.1 2-4.9 4-4.9 1.2 0 2.4.8 3.4.8z"/></svg>
+        <h3>macOS</h3><p>Apple Silicon and Intel build in progress</p>
+        <span class="btn btn--off" aria-disabled="true">Coming soon</span>
+        <span class="dl__status">In progress</span>
+      </article>
+      <article class="dl dl--soon reveal" data-os="android">
+        <svg class="dl__logo" viewBox="0 0 24 24"><path d="M5 10v6M19 10v6M7 9h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM7 8a5 5 0 0 1 10 0zM9 18v3M15 18v3M8 3l1.5 2.5M16 3l-1.5 2.5"/></svg>
+        <h3>Android</h3><p>Companion app: friends, servers and news on your phone</p>
+        <span class="btn btn--off" aria-disabled="true">Coming soon</span>
+        <span class="dl__status">In progress</span>
+      </article>
+    </div>
+    <p class="dl__foot reveal">All builds are published on <a data-releases href="#">GitHub Releases</a>. Found a bug? <a data-issues href="#">Report it on GitHub</a>.</p>
+  </div>
+</section>
+
+<!-- ============ CHANGELOG ============ -->
+<section class="changelog container" id="changelog">
+  <header class="sec-head">
+    <p class="eyebrow reveal">Changelog</p>
+    <h2 class="split">Shipping, round after round.</h2>
+  </header>
+  <ol class="timeline">
+    <li class="rel reveal">
+      <div class="rel__ver"><b>1.4.0</b><span class="pill pill--red">Latest</span></div>
+      <div class="rel__body">
+        <h3>More FPS, Rust Edition v2, new icons and stats</h3>
+        <ul>
+          <li>Bigger Boost FPS: 13 performance mods, each checked on Modrinth for your version and loader, with clashes skipped</li>
+          <li>Optimised first-launch video settings and an explicit “Apply optimised settings” button</li>
+          <li>Frame pacing, Graphics engine (OpenGL / Vulkan), Above-normal CPU priority, Java runtime choice</li>
+          <li>Rust Edition v2: an obsidian and molten-copper “engine mode” with a rebuilt Forge scene</li>
+          <li>New rail icon set and a rebuilt Your stats card</li>
+        </ul>
+      </div>
+    </li>
+    <li class="rel reveal">
+      <div class="rel__ver"><b>1.3.0</b></div>
+      <div class="rel__body">
+        <h3>Rust Edition, animated themes, smoother and faster</h3>
+        <ul>
+          <li>Java / Rust Edition switcher; Rust Edition plays Horizon</li>
+          <li>Six animated UI packs: Pixel Dusk, Neon Rain, Aurora, Sakura Evening, Taiga Snow, Deep Ocean</li>
+          <li>Motion governor and Reduce motion; Settings › Performance; first Boost FPS</li>
+          <li>Removed: a fake FPS multiplier, background particles and confetti</li>
+        </ul>
+      </div>
+    </li>
+    <li class="rel reveal">
+      <div class="rel__ver"><b>1.2.0</b></div>
+      <div class="rel__body">
+        <h3>New UI, UI packs, new icon</h3>
+        <ul>
+          <li>Rebuilt UI on design tokens with a UI pack engine (PK Default, Horizon, Blocky)</li>
+          <li>PK Assistant rebuilt as an agent with a live step timeline and mod install tools</li>
+          <li>“Detected on this PC”: import instances from 8 other launchers</li>
+          <li>New lightning-P logo, version artwork, real loader logos</li>
+        </ul>
+      </div>
+    </li>
+    <li class="rel reveal">
+      <div class="rel__ver"><b>1.1.0</b></div>
+      <div class="rel__body">
+        <h3>UX overhaul</h3>
+        <ul>
+          <li>Fixed the “can't click anywhere” bug in Windows builds</li>
+          <li>Theme engine v2 with safe mode</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+  <p class="changelog__more reveal">Full notes for every build are on <a data-releases href="#">GitHub Releases</a>.</p>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq container" id="faq">
+  <header class="sec-head">
+    <p class="eyebrow reveal">FAQ</p>
+    <h2 class="split">Questions, answered.</h2>
+  </header>
+  <div class="faq__list">
+    <details class="reveal"><summary>Is PK Launcher free?</summary><p>Yes, the launcher is free to download and use. A Theme Store with premium packs and PK Pro are coming later; everything on this page that isn't marked “Coming soon” is in the free launcher.</p></details>
+    <details class="reveal"><summary>Do I need to own Minecraft?</summary><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition. Rust Edition checks this too before it prepares or starts Horizon.</p></details>
+    <details class="reveal"><summary>Does Boost FPS really add FPS?</summary><p>It installs well-known performance mods (Sodium, Lithium, FerriteCore, ModernFix and others) that fit your exact version and loader, plus sensible first-launch video settings. How much you gain depends on your PC and world. PK Launcher never shows made-up FPS numbers: the real counter comes from the game or from Sodium Extra.</p></details>
+    <details class="reveal"><summary>What is Rust Edition?</summary><p>An experimental play mode that launches Horizon, a Rust rewrite of Minecraft: Java Edition 26.3 made by the Horizon Team (LGPL-3.0-or-later). PK Launcher downloads Horizon's official builds and prepares them from your own game files. It is separate from Mojang and from the Horizon Team.</p></details>
+    <details class="reveal"><summary>Can I bring my worlds and modpacks from another launcher?</summary><p>Yes. “Detected on this PC” finds installs from the vanilla launcher, TLauncher, Prism, MultiMC, CurseForge, Modrinth App, ATLauncher and GDLauncher. Import &amp; play, or recreate the same setup. The scan is read-only.</p></details>
+    <details class="reveal"><summary>Will the launcher slow my game down?</summary><p>No. While a game runs, the launcher pauses its animations, music and background polling, and it can minimise itself. Animated themes also stop when the window is hidden or idle.</p></details>
+    <details class="reveal"><summary>Where are my AI keys stored?</summary><p>Only in the launcher's backend, never in the page. On Windows they're encrypted with DPAPI for your user account. You can also skip keys entirely and use a local model through Ollama or LM Studio.</p></details>
+    <details class="reveal"><summary>When are macOS, Linux and Android coming?</summary><p>They're in progress. Builds will appear on GitHub Releases as soon as they're ready, and this page will switch the buttons on automatically.</p></details>
+    <details class="reveal"><summary>I found a bug. Where do I report it?</summary><p><a data-issues href="#">Open an issue on GitHub</a> with what happened, your Windows version and, if you can, the log file. Rust Edition errors include the log path for you.</p></details>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="container cta__inner">
+    <img class="cta__mark" src="img/mark.webp" alt="" width="224" height="256" loading="lazy">
+    <h2 class="split">Ready to play?</h2>
+    <a class="btn btn--white btn--lg magnetic" href="#download"><span data-os-label>Download for Windows</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a class="nav__brand" href="#top"><img src="img/mark.webp" alt="" width="28" height="32" loading="lazy"><span>PK <b>LAUNCHER</b></span></a>
+      <p class="footer__tag">The fast, beautiful Minecraft launcher.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a><a href="#themes">Themes</a><a href="#download">Download</a><a href="#faq">FAQ</a>
+      <a data-releases href="#">Releases</a><a data-issues href="#">Report a bug</a>
+    </nav>
+  </div>
+  <div class="container footer__legal">
+    <p><b>Not an official Minecraft product.</b> PK Launcher is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang AB. Minecraft artwork shown inside the launcher is © Mojang.</p>
+    <p>Rust Edition is powered by <a href="https://playhorizon.dev" rel="noopener" target="_blank">Horizon</a> by the Horizon Team, licensed LGPL-3.0-or-later. PK Launcher bundles no Horizon code and is not affiliated with the Horizon Team.</p>
+    <p>Built on open source: Modrinth App and AstralRinth (GPL-3.0), Prism Launcher components (GPL-3.0), eSpeak NG (GPL-3.0), whisper.cpp (MIT), skinview3d (MIT). Loader and mod logos belong to their projects. Fonts: Inter, Space Grotesk and Pixelify Sans (SIL Open Font License).</p>
+    <p>© 2026 PK Launcher</p>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
