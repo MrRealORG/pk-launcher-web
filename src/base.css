@@ -29,7 +29,7 @@
 
 /* ---- base ---- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--bg); color: var(--ink); scroll-padding-top: 80px; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; background: var(--bg); color: var(--ink); scroll-padding-top: 80px; }
 body { margin: 0; font: 400 17px/1.6 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
   -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: 96px; }
 img, picture, svg, canvas { display: block; max-width: 100%; height: auto; }
@@ -170,6 +170,7 @@ b, strong { font-weight: 650; }
   .hotbar__menu i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: currentColor; transition: transform .2s; }
   .hotbar__menu[aria-expanded='true'] i::after { transform: scaleX(.4); }
   .brandbar { padding: 16px 18px; }
+  .brandbar__where { display: none; }
 }
 
 /* ---- footer ---- */

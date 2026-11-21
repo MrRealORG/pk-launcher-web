@@ -1,4 +1,4 @@
-.dhero { padding: 140px 0 40px; position: relative; }
+.dhero { padding: 140px 0 40px; position: relative; overflow-x: clip; }
 .dhero__t { display: grid; font-size: clamp(54px, 11vw, 176px); line-height: .95; }
 .dhero__you { font-size: .36em; color: var(--mute); margin-bottom: .12em; }
 .dhero__os { color: var(--acc); text-shadow: .08em .08em 0 var(--t3); }

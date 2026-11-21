@@ -29,7 +29,7 @@ def step_mask(w, h, n):
     for (x, y) in [(0, 0), (w - n, 0), (0, h - n), (w - n, h - n)]: d.rectangle([x, y, x + n - 1, y + n - 1], fill=0)
     return m
 mark = Image.open(os.path.join(IMG, 'mark.webp')).convert('RGBA'); mark = mark.resize((int(mark.width * 34 / mark.height), 34))
-island = Image.open(os.path.join(IMG, 'island.png')).convert('RGBA')
+island = Image.open(os.path.join(R, 'scripts', 'assets', 'island.png')).convert('RGBA')
 for k, (title, sub, bg, acc, ink, shot) in CARDS.items():
     im = Image.new('RGB', (1200, 630), bg); d = ImageDraw.Draw(im)
     if shot:

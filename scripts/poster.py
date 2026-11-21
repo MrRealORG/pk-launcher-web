@@ -25,7 +25,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(300)
             pg.locator('#gl').screenshot(path=out, omit_background=True)
             im = Image.open(out).convert('RGBA'); im = im.crop(im.getbbox())
-            im.save(f'{IMG}/island.webp', quality=88, method=6); im.save(f'{IMG}/island.png')
+            im.save(f'{IMG}/island.webp', quality=88, method=6); im.save(os.path.join(ROOT, 'scripts', 'assets', 'island.png'))
         else:
             pg.screenshot(path=out)
             Image.open(out).convert('RGB').save(f'{IMG}/{name}.webp', quality=78, method=6)
