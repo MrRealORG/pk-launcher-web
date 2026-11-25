@@ -51,6 +51,27 @@
 .wp__srv small { color: #9EA2AA; font-size: 11px; }
 .wp__srv em { font-style: normal; margin-left: auto; padding: 8px 10px; background: #F2333F; color: #fff; font-size: 12px; }
 
+/* trailer screen in the world: an invisible hit area over the picture + a pixel tag under it */
+.world__vid { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; left: 0; top: 0; }
+.world__tv { position: absolute; left: 0; top: 0; z-index: 4; padding: 0; border: 0; background: transparent; cursor: pointer; opacity: 0; visibility: hidden;
+  transition: opacity .35s ease, visibility 0s .35s; }
+.world__tv.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.world__tv:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.world__tvtag { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  padding: 7px 10px; background: #0B0C10; color: #fff; font-size: 11px; box-shadow: 0 0 0 3px #0B0C10; transition: background-color .15s, transform .15s; }
+.world__tvtag svg { width: 11px; height: 11px; color: var(--acc); }
+.world__tv:hover .world__tvtag, .world__tv:focus-visible .world__tvtag { background: var(--acc); transform: translate(-50%, calc(-50% - 3px)); }
+.world__tv:hover .world__tvtag svg { color: #fff; }
+.no-gl .world__tv, .world-still .world__tv:not(.on) { position: absolute; left: auto; right: max(24px, calc((100vw - 1320px) / 2)); top: auto; bottom: 170px; width: auto !important; height: auto !important; transform: none !important; opacity: 1; visibility: visible; }
+.no-gl .world__tvtag, .world-still .world__tv:not(.on) .world__tvtag { position: static; transform: none; padding: 10px 14px; font-size: 12px; }
+.poster-cap .world__tv { display: none !important; }
+.tvd { width: min(1100px, 94vw); max-width: none; padding: 46px 0 0; overflow: visible; border: 0; background: transparent; color: #fff; }
+.tvd::backdrop { background: rgba(6,7,9,.86); }
+.tvd__box { position: relative; background: #0B0C10; box-shadow: 0 0 0 4px #0B0C10, 0 0 0 6px #2A2C32; }
+.tvd video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.tvd__x { position: absolute; right: 0; top: -46px; height: 36px; padding: 0 12px; border: 0; background: #0B0C10; color: #fff; font-size: 12px; cursor: pointer; }
+.tvd__x:hover { background: var(--acc); }
+
 /* beats: one caption per camera stop */
 .beats { position: absolute; left: max(24px, calc((100vw - 1320px) / 2)); bottom: 196px; z-index: 3; width: min(440px, calc(100vw - 48px)); margin: 0; padding: 0; list-style: none; }
 .beat { --n: 6px; position: absolute; left: 0; bottom: 0; width: 100%; padding: 18px 20px 16px; background: rgba(12,13,16,.9); color: #E4E5E8;
@@ -111,6 +132,8 @@ html:not(.js) .beats { display: none; }
   .wp__card { min-width: 0; padding: 9px 10px; font-size: 12px; }
   .wp__stem { height: 18px; } .wp__stem::after { margin-top: 18px; }
   .wp__list li:nth-child(n+4):not(.wp__skip) { display: none; }
+  .world__tvtag { font-size: 10px; padding: 5px 8px; }
+  .no-gl .world__tv, .world-still .world__tv:not(.on) { right: 16px; bottom: 232px; }
 }
 @media (max-height: 640px) and (min-width: 761px) { .world__lede { display: none; } .beats { bottom: 170px; } }
 

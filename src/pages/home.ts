@@ -71,14 +71,55 @@ function placePanels(project: (p: [number, number, number]) => [number, number, 
   }
 }
 
+/* the trailer screen in the world: a button laid over it, opens the full trailer */
+const tv = $<HTMLButtonElement>('#worldTv')!;
+let tvCorners: () => [number, number, number][] = () => [];
+let tvKey = '';
+function placeTv(project: (p: [number, number, number]) => [number, number, number]) {
+  const cs = tvCorners(); if (!cs.length) return;
+  const q = cs.map(project);
+  const front = q.every((p) => p[2] > 0) && ((q[1][0] - q[0][0]) * (q[3][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[3][0] - q[0][0])) < 0;
+  const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const on = front && progress < 0.12 && x1 - x0 > 40 && x0 > -20 && x1 < innerWidth + 20 && y0 > 40;
+  const key = on ? `${x0.toFixed(0)}|${y0.toFixed(0)}|${(x1 - x0).toFixed(0)}|${(y1 - y0).toFixed(0)}` : 'off';
+  if (key === tvKey) return; tvKey = key;
+  tv.classList.toggle('on', on);
+  if (on) Object.assign(tv.style, { transform: `translate3d(${x0.toFixed(0)}px, ${y0.toFixed(0)}px, 0)`, width: `${(x1 - x0).toFixed(0)}px`, height: `${(y1 - y0).toFixed(0)}px` });
+}
+const tvd = $<HTMLDialogElement>('#tvDialog')!;
+const tvv = $<HTMLVideoElement>('video', tvd)!;
+tv.addEventListener('click', () => {
+  if (!tvv.src) tvv.src = `${B}video/trailer-720.mp4`;
+  if (typeof tvd.showModal === 'function') tvd.showModal(); else tvd.setAttribute('open', '');
+  tvv.currentTime = 0; tvv.play().catch(() => {});
+});
+tvd.addEventListener('close', () => tvv.pause());
+tvd.addEventListener('click', (e) => { if (e.target === tvd) tvd.close(); });
+$('.tvd__x', tvd)!.addEventListener('click', () => tvd.close());
+
 async function bootWorld() {
   if (!hasGL()) { html.classList.add('no-gl'); return; }
   try {
     const mod = await import('../world/voxel');
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    let video: HTMLVideoElement | undefined;
+    if (!still && !saveData) {
+      // muted, looping, inline; only fetched once the world boots, paused whenever the world is off screen
+      video = document.createElement('video');
+      video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'none';
+      video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
+      video.className = 'world__vid';
+      for (const [src, type] of [[`${B}video/trailer-360.webm`, 'video/webm'], [`${B}video/trailer-360.mp4`, 'video/mp4']]) {
+        const s = document.createElement('source'); s.src = src; s.type = type; video.appendChild(s);
+      }
+      world.querySelector('.world__stick')!.appendChild(video);
+    }
     api = mod.createWorld({
-      canvas, still,
-      onFrame: (project) => placePanels(project),
+      canvas, still, video, poster: `${B}video/trailer-poster.jpg`,
+      onFrame: (project) => { placePanels(project); placeTv(project); },
     });
+    tvCorners = mod.screenCorners;
     anchors = mod.ANCHORS as typeof anchors;
     if (posterMode) api.setDay(1);
     requestAnimationFrame(() => html.classList.add('gl-on'));
