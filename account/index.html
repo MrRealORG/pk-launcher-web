@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Log in or sign up — PK Launcher" desc="One PK account for the launcher and this website: a unique PK name, your Minecraft profile linked from the launcher, friends and chat." og="home" path="account/" mood="pk" noindex></pk-head>
+</head>
+<body class="p-account">
+<pk-nav active="account"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>PK</i> / Account</span><span class="tag tag--soon" data-acc-soon>Opening soon</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">One PK <em>name.</em></h1>
+    <p class="lede rv" style="--i:1">A PK account gives you one unique name for the launcher and this site. Link your Minecraft profile from the launcher with a short code. Friends, chat and the web app use it.</p>
+  </div>
+</header>
+
+<section class="wrap acc" aria-label="Log in or sign up">
+  <p class="note acc__gate" data-acc-gate hidden><span><b>PK accounts are not open yet.</b> This page is ready and switches on when the PK servers go live. Nothing you type here is sent anywhere until then.</span></p>
+  <div class="acc__box step">
+    <div class="acc__tabs" role="tablist" aria-label="Account">
+      <button role="tab" id="t-login" aria-controls="p-login" aria-selected="true">Log in</button>
+      <button role="tab" id="t-signup" aria-controls="p-signup" aria-selected="false" tabindex="-1">Sign up</button>
+      <button role="tab" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1">Email code</button>
+      <button role="tab" id="t-pair" aria-controls="p-pair" aria-selected="false" tabindex="-1">Launcher</button>
+    </div>
+
+    <form class="acc__p" id="p-login" role="tabpanel" aria-labelledby="t-login" novalidate>
+      <fieldset data-acc-fs>
+        <div class="fld"><label for="lLogin">Email or PK name</label><input id="lLogin" autocomplete="username" required spellcheck="false"></div>
+        <div class="fld"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required minlength="8"></div>
+        <div class="set__row"><button class="btn" type="submit">Log in</button><button class="linkbtn" type="button" id="forgotBtn">Forgot password?</button></div>
+        <div class="acc__more" id="resetBox" hidden>
+          <p class="hint">We email a 6-digit code to the address above (type your email, not your PK name). Then set a new password.</p>
+          <div class="fld"><label for="rCode">Code from the email</label><input id="rCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+          <div class="fld"><label for="rPass">New password</label><input id="rPass" type="password" autocomplete="new-password" minlength="8"></div>
+          <button class="btn btn--sm" type="button" id="resetBtn">Set new password</button>
+        </div>
+        <p class="acc__msg" role="status"></p>
+      </fieldset>
+    </form>
+
+    <form class="acc__p" id="p-signup" role="tabpanel" aria-labelledby="t-signup" novalidate hidden>
+      <fieldset data-acc-fs>
+        <div class="fld"><label for="sName">PK name</label><input id="sName" autocomplete="username" required minlength="3" maxlength="16" spellcheck="false" aria-describedby="sNameHint">
+          <p class="hint" id="sNameHint">3 to 16 characters. Starts with a letter; letters, numbers and _ after that. It has to be unique.</p></div>
+        <div class="fld"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email" required></div>
+        <div class="fld"><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="new-password" required minlength="8" aria-describedby="sPassHint"><p class="hint" id="sPassHint">At least 8 characters.</p></div>
+        <button class="btn" type="submit">Create account</button>
+        <div class="acc__more" id="verifyBox" hidden>
+          <div class="fld"><label for="vCode">6-digit code we emailed you</label><input id="vCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+          <div class="set__row"><button class="btn btn--sm" type="button" id="verifyBtn">Verify email</button><button class="linkbtn" type="button" id="resendBtn">Send it again</button></div>
+        </div>
+        <p class="acc__msg" role="status"></p>
+      </fieldset>
+    </form>
+
+    <form class="acc__p" id="p-code" role="tabpanel" aria-labelledby="t-code" novalidate hidden>
+      <fieldset data-acc-fs>
+        <div class="fld"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email" required></div>
+        <div class="fld" id="cCodeRow" hidden><label for="cCode">6-digit code from your email</label><input id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
+        <button class="btn" type="submit" id="cBtn">Email me a code</button>
+        <p class="acc__msg" role="status"></p>
+      </fieldset>
+    </form>
+
+    <form class="acc__p" id="p-pair" role="tabpanel" aria-labelledby="t-pair" novalidate hidden>
+      <fieldset data-acc-fs>
+        <div class="fld"><label for="pCode">Code from the launcher</label><input id="pCode" maxlength="9" spellcheck="false" autocomplete="off" placeholder="ABCD-2345" aria-describedby="pHint">
+          <p class="hint" id="pHint">Already signed in on PK Launcher? Open Settings › PK account › Sign in on the web. The code works once, for 5 minutes, and logs this browser into the same account, with your linked Minecraft profile.</p></div>
+        <button class="btn" type="submit">Log in with code</button>
+        <p class="acc__msg" role="status"></p>
+      </fieldset>
+    </form>
+  </div>
+  <p class="mute acc__fine">PK accounts are separate from your Microsoft account. To play you still sign in with Microsoft in the launcher. Your Microsoft password never comes here.</p>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/account.ts"></script>
+</body>
+</html>

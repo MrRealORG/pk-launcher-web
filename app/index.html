@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="PK Web — chat with your friends — PK Launcher" desc="The PK Launcher web app: the same friends and chat as the launcher, in your browser. Log in with a code from the launcher." og="home" path="app/" mood="pk" noindex></pk-head>
+</head>
+<body class="p-app">
+<pk-nav active="app"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>PK</i> / Web app</span><span class="tag tag--soon">Coming soon</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Your friends, <em>in a tab.</em></h1>
+    <p class="lede rv" style="--i:1">PK Web will carry the same friends list and chat as the launcher, so you can answer from any browser. Log in with the short code your launcher shows.</p>
+  </div>
+</header>
+<section class="wrap acc" aria-label="Log in to PK Web">
+  <form class="acc__box step" id="appForm" novalidate>
+    <fieldset data-acc-fs>
+      <div class="fld"><label for="aCode">Code from the launcher</label><input id="aCode" maxlength="9" spellcheck="false" autocomplete="off" placeholder="ABCD-2345"><p class="hint">In PK Launcher: Settings › PK account › Sign in on the web. The code works once, for 5 minutes.</p></div>
+      <button class="btn" type="submit">Open chat</button>
+      <p class="acc__msg" role="status"></p>
+    </fieldset>
+  </form>
+  <div class="app__mock step" aria-hidden="true">
+    <div class="app__side"><p class="label">Friends</p><span></span><span></span><span></span><span></span></div>
+    <div class="app__chat"><i></i><i class="me"></i><i></i><i class="me"></i><b></b></div>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/account.ts"></script>
+</body>
+</html>

@@ -218,3 +218,5 @@ b, strong { font-weight: 650; }
   .js .rv, .js .rv-l { opacity: 1; transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+.foot__big::before { content: attr(data-t); }
+.foot__legal a { color: var(--acc2); }

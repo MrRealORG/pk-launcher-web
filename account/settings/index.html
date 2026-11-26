@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Account settings — PK Launcher" desc="Your PK name, linked Minecraft profile, password and sessions." og="home" path="account/settings/" mood="pk" noindex></pk-head>
+</head>
+<body class="p-settings">
+<pk-nav active="settings"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>PK</i> / Settings</span><span class="tag tag--soon" data-acc-soon>Opening soon</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Your <em>account.</em></h1>
+    <p class="lede rv" style="--i:1" id="whoami">Not logged in. <a href="{{B}}account/">Log in</a> to change these.</p>
+  </div>
+</header>
+<section class="wrap acc acc--set" aria-label="Account settings">
+  <p class="note acc__gate" data-acc-gate hidden><span><b>PK accounts are not open yet.</b> These settings switch on when the PK servers go live.</span></p>
+
+  <form class="set step" id="fProfile" novalidate><fieldset data-acc-fs>
+    <h2 class="px d4">PK name</h2>
+    <div class="fld"><label for="pName">PK name</label><input id="pName" minlength="3" maxlength="16" spellcheck="false" autocomplete="username"><p class="hint" id="pNameHint">Unique. You can change it once every 30 days; changing only capital letters is free.</p></div>
+    <button class="btn btn--sm" type="submit">Save name</button><p class="acc__msg" role="status"></p>
+  </fieldset></form>
+
+  <form class="set step" id="fEmail" novalidate><fieldset data-acc-fs>
+    <h2 class="px d4">Email</h2>
+    <p class="mute" id="emailState">Your email address shows here once you log in.</p>
+    <div class="fld" id="evRow"><label for="evCode">Verify with the 6-digit code we emailed</label><input id="evCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <div class="set__row"><button class="btn btn--sm" type="submit">Verify</button><button class="btn btn--sm btn--line" type="button" id="evResend">Send a new code</button></div>
+    <p class="acc__msg" role="status"></p>
+  </fieldset></form>
+
+  <div class="set step" id="fMc"><fieldset data-acc-fs>
+    <h2 class="px d4">Minecraft</h2>
+    <p class="mute">Minecraft profiles are linked from PK Launcher, which proves you own Java Edition. Your Microsoft password never comes to this site. You can link up to 3.</p>
+    <ul class="mclist" id="mcList"><li class="mute">No Minecraft profile linked.</li></ul>
+    <p class="acc__msg" role="status"></p>
+  </fieldset></div>
+
+  <form class="set step" id="fPass" novalidate><fieldset data-acc-fs>
+    <h2 class="px d4">Password</h2>
+    <div class="fld"><label for="wCur">Current password</label><input id="wCur" type="password" autocomplete="current-password"></div>
+    <div class="fld"><label for="wNew">New password</label><input id="wNew" type="password" autocomplete="new-password" minlength="8"></div>
+    <button class="btn btn--sm" type="submit">Change password</button>
+    <p class="hint">Changing it signs out your other devices.</p>
+    <p class="acc__msg" role="status"></p>
+  </fieldset></form>
+
+  <div class="set step" id="fSess"><fieldset data-acc-fs>
+    <h2 class="px d4">Sessions</h2>
+    <div class="set__row"><button class="btn btn--sm btn--line" type="button" id="logout">Log out here</button><button class="btn btn--sm btn--line" type="button" id="logoutAll">Log out everywhere</button></div>
+    <p class="acc__msg" role="status"></p>
+  </fieldset></div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/account.ts"></script>
+</body>
+</html>

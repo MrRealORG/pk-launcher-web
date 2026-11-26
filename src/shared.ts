@@ -7,7 +7,13 @@ export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matc
 export const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // outside links from config
-$$<HTMLAnchorElement>('[data-releases]').forEach((a) => (a.href = LINKS.releases));
+// No public release yet: hide "GitHub Releases" links instead of sending visitors to a 404.
+$$<HTMLAnchorElement>('[data-releases]').forEach((a) => {
+  if (LINKS.releases) { a.href = LINKS.releases; return; }
+  if (a.closest('.foot')) { a.remove(); return; }
+  const s = document.createElement('span'); s.className = `${a.className} is-soon`; s.setAttribute('aria-disabled', 'true');
+  s.innerHTML = a.innerHTML; a.replaceWith(s);
+});
 $$<HTMLAnchorElement>('[data-issues]').forEach((a) => (a.href = `${LINKS.issues}?template=${LINKS.issueTemplate}`));
 
 /* ---- hotbar ---- */

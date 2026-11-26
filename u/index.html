@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Player profile — PK Launcher" desc="A PK Launcher player profile." og="home" path="u/" mood="pk" noindex></pk-head>
+</head>
+<body class="p-profile">
+<pk-nav active="profile"></pk-nav>
+<main id="main">
+<section class="wrap prof" aria-labelledby="profName">
+  <div class="prof__stage"><canvas id="profGl" aria-hidden="true"></canvas><img id="profPoster" src="{{B}}img/player-poster.webp" alt="" width="560" height="700" decoding="async"></div>
+  <div class="prof__info">
+    <p class="label"><i>PK</i> / Player <span class="tag tag--soon" data-acc-soon>Profiles opening soon</span></p>
+    <h1 class="px d2 shade" id="profName">Player</h1>
+    <p class="lede" id="profLine">Profiles go live with PK accounts. Add <b>?name=</b> and a Minecraft name to this address to preview that skin in 3D.</p>
+    <a class="btn btn--sm" href="{{B}}account/" id="profCta">Get a PK name</a>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/account.ts"></script>
+</body>
+</html>

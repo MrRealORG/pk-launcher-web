@@ -1,5 +1,5 @@
 import { $, $$ } from '../shared';
-import { os, osName, available, assets, loadRelease, paintCTAs, version } from '../downloads';
+import { os, osName, available, assets, loadRelease, paintCTAs, version, hasDownload } from '../downloads';
 import { LINKS } from '../config';
 import '../inner.css';
 import './download.css';
@@ -13,6 +13,12 @@ function paint() {
   if (os === 'unknown') name.textContent = 'a computer.';
   else name.textContent = `${osName[os]}.`;
   const has = available.has(os);
+  if (!hasDownload()) {
+    label.textContent = 'Coming soon'; meta.textContent = `v${v} · public build on the way`;
+    btn.href = '#platT'; btn.setAttribute('aria-disabled', 'true'); btn.classList.add('is-soon');
+    note.textContent = 'The first public download is being prepared. This button switches on by itself when it is out.';
+    return;
+  }
   if (os === 'windows' || os === 'unknown' || has) {
     const k = has ? os : 'windows';
     label.textContent = `Download for ${osName[k]}`;

@@ -14,7 +14,7 @@
   <div class="world__stick">
     <picture><source media="(max-aspect-ratio: 9/10)" srcset="{{B}}img/world-poster-m.webp"><img class="world__poster" src="{{B}}img/world-poster.webp" alt="" width="1600" height="1000" fetchpriority="high"></picture>
     <canvas class="world__gl" id="gl" aria-hidden="true"></canvas>
-    <button class="world__tv" id="worldTv" type="button" aria-label="Watch the PK Launcher trailer"><span class="world__tvtag px"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z" fill="currentColor"/></svg>Watch trailer</span></button>
+    <button class="world__tv" id="worldTv" type="button" aria-label="Watch trailer: PK Launcher"><span class="world__tvtag px"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z" fill="currentColor"/></svg>Watch trailer</span></button>
 
     <!-- launcher panels that live in the world (decorative copies of real launcher UI) -->
     <div class="wp" data-anchor="house" aria-hidden="true">
@@ -56,8 +56,8 @@
 
     <div class="world__bar">
       <div class="launchrow">
-        <a class="btn btn--lg launchrow__go" href="{{B}}download/" data-os-cta><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z" fill="currentColor"/></svg><span data-os-label>Download for Windows</span></a>
-        <span class="launchrow__meta px" data-os-meta>v1.4.0 · Free · Windows 10/11</span>
+        <a class="btn btn--lg launchrow__go" href="{{B}}download/" data-os-cta><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z" fill="currentColor"/></svg><span data-os-label>Coming soon</span></a>
+        <span class="launchrow__meta px" data-os-meta>Public download coming soon</span>
       </div>
       <div class="world__tools">
         <button class="daynight px" id="dayNight" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="sun" d="M6 2h4v2h2v2h2v4h-2v2h-2v2H6v-2H4v-2H2V6h2V4h2z"/><path class="moon" d="M6 2h5v2H9v2H8v4h1v2h2v2H6v-2H4v-2H3V6h1V4h2z"/></svg><span>Day</span></button>
@@ -69,6 +69,59 @@
 <dialog class="tvd" id="tvDialog" aria-label="PK Launcher trailer">
   <div class="tvd__box"><video controls playsinline preload="none" poster="{{B}}video/trailer-poster.jpg"></video><button class="tvd__x px" type="button" aria-label="Close trailer">Close ✕</button></div>
 </dialog>
+
+<!-- ======== YOUR PLAYER (v3) ======== -->
+<section class="me sec" id="player" aria-labelledby="meTitle">
+  <div class="wrap me__grid">
+    <div class="me__copy">
+      <p class="label rv"><i>01</i> / Your player</p>
+      <h2 class="px d2 rv" id="meTitle" style="--i:1">Bring your <em>own skin.</em></h2>
+      <p class="lede rv" style="--i:2">Type your Minecraft name and your player steps in, in 3D. It watches your cursor, waves, and does the <b>6 7</b>. This is a preview of the lobby coming to the launcher.</p>
+      <form class="me__form rv" id="skinForm" style="--i:3" autocomplete="off">
+        <label class="sr" for="skinName">Minecraft name</label>
+        <input id="skinName" name="name" inputmode="text" spellcheck="false" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Your Minecraft name" aria-describedby="skinMsg">
+        <button class="btn btn--sm" type="submit">Load skin</button>
+      </form>
+      <p class="me__msg mute" id="skinMsg" aria-live="polite">Skins load from minotar.net. Nothing is saved on our side.</p>
+      <div class="me__moves rv" style="--i:4" role="group" aria-label="Make your player move">
+        <button class="chip" data-move="wave" type="button">Wave</button>
+        <button class="chip" data-move="sixseven" type="button">6 7</button>
+        <button class="chip" data-move="jump" type="button">Jump</button>
+        <button class="chip" data-move="emote" type="button">Emote</button>
+      </div>
+    </div>
+    <div class="me__stage">
+      <div class="me__floor" aria-hidden="true"></div>
+      <img class="me__poster" id="mePoster" src="{{B}}img/player-poster.webp" alt="A blocky player character in a charcoal hoodie with a red PK stripe" width="560" height="700" loading="lazy" decoding="async">
+      <canvas class="me__gl" id="meGl" aria-hidden="true"></canvas>
+      <p class="me__bubble px" id="meBubble" aria-hidden="true"></p>
+    </div>
+    <aside class="card step rv" aria-labelledby="cardTitle" style="--i:2">
+      <div class="card__top"><span class="tag tag--soon">Coming soon</span><span class="label">PK Card</span></div>
+      <div class="card__id">
+        <canvas class="card__face" id="cardFace" width="8" height="8" aria-hidden="true"></canvas>
+        <div><h3 class="px card__name" id="cardTitle">Your name</h3><p class="card__sub mute">Share your profile as one image</p></div>
+      </div>
+      <dl class="card__stats">
+        <div><dt>Playtime</dt><dd>—</dd></div>
+        <div><dt>Main</dt><dd>—</dd></div>
+        <div><dt>Theme</dt><dd>—</dd></div>
+      </dl>
+      <p class="card__fine">A preview. Real cards will show stats the launcher records on your PC.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ======== IN NUMBERS ======== -->
+<section class="nums" aria-label="PK Launcher in numbers">
+  <ul class="wrap nums__list">
+    <li><b class="px">5</b><span>loaders: Fabric, Forge, NeoForge, Quilt, Vanilla</span></li>
+    <li><b class="px">13</b><span>performance mods, checked before install</span></li>
+    <li><b class="px">11</b><span>UI themes, 8 of them animated</span></li>
+    <li><b class="px">8</b><span>launchers you can import from</span></li>
+    <li><b class="px">0</b><span>made-up FPS numbers</span></li>
+  </ul>
+</section>
 
 <!-- ======== THE INDEX ======== -->
 <section class="index sec" aria-labelledby="indexTitle">
@@ -84,10 +137,58 @@
       <li class="row rv" data-peek="servers"><a href="{{B}}multiplayer/"><kbd class="px">5</kbd><span class="row__name px">Multiplayer</span><span class="row__line">Real server pings, LAN worlds, servers.dat import and one-click join.</span><span class="row__tags"><span class="tag tag--soon">Coming soon</span></span></a></li>
       <li class="row rv" data-peek="mcp-tools"><a href="{{B}}ai/"><kbd class="px">6</kbd><span class="row__name px">AI &amp; MCP</span><span class="row__line">PK Assistant with your own provider or a local model. Control the launcher from Claude or Cursor next.</span><span class="row__tags"><span class="tag">Assistant</span><span class="tag tag--soon">MCP soon</span></span></a></li>
       <li class="row rv" data-peek="m-themes" data-phone><a href="{{B}}mobile/"><kbd class="px">7</kbd><span class="row__name px">Mobile</span><span class="row__line">An Android companion for news, skins, themes and servers.</span><span class="row__tags"><span class="tag tag--soon">Coming soon</span></span></a></li>
-      <li class="row rv" data-peek="home"><a href="{{B}}download/"><kbd class="px">8</kbd><span class="row__name px">Download</span><span class="row__line">Free for Windows 10 and 11. Linux, macOS and Android are on the way.</span><span class="row__tags"><span class="tag">Windows</span></span></a></li>
+      <li class="row rv" data-peek="home"><a href="{{B}}download/"><kbd class="px">8</kbd><span class="row__name px">Download</span><span class="row__line">Free for Windows 10 and 11 once the public build is out. Linux, macOS and Android are on the way.</span><span class="row__tags"><span class="tag tag--soon">Coming soon</span></span></a></li>
     </ol>
   </div>
   <div class="peek step" id="peek" aria-hidden="true"><img alt="" width="1440" height="900" decoding="async"></div>
+</section>
+
+<!-- ======== COMING NEXT ======== -->
+<section class="soon sec" aria-labelledby="nextTitle">
+  <div class="wrap">
+    <header class="index__head">
+      <h2 class="px d2 rv" id="nextTitle">Being built<br><em>right now.</em></h2>
+      <p class="lede rv" style="--i:1">None of this is in the launcher yet. It is listed so you know where PK is going. Each one is marked until it ships.</p>
+    </header>
+    <ul class="soon__grid">
+      <li class="nx rv"><span class="tag tag--soon">Coming soon</span><h3 class="px">Lobby</h3><p>Your own 3D player in the middle of Home, with skins and your profile on the sides.</p></li>
+      <li class="nx rv" style="--i:1"><span class="tag tag--soon">Coming soon</span><h3 class="px">Voice &amp; chat</h3><p>Friends, chat and voice inside the launcher, so they work on any server and version.</p></li>
+      <li class="nx rv" style="--i:2"><span class="tag tag--soon">Coming soon</span><h3 class="px">Play Together</h3><p>Open your world to up to four friends without port forwarding.</p></li>
+      <li class="nx rv"><span class="tag tag--soon">Coming soon</span><h3 class="px">Studio</h3><p>Record clips and cut them for Shorts in a timeline editor, without leaving the launcher.</p></li>
+      <li class="nx rv" style="--i:1"><span class="tag tag--soon">Coming soon</span><h3 class="px">Coin store</h3><p>Earn and spend PK coins on themes and extras. The quest board already pays coins.</p></li>
+      <li class="nx rv" style="--i:2"><span class="tag tag--soon">Coming soon</span><h3 class="px">Community shop</h3><p>Themes, packs and skins made by players, sold by the people who made them.</p></li>
+      <li class="nx rv"><span class="tag tag--soon">Coming soon</span><h3 class="px">Web chat</h3><p>The same friends and chat in your browser. Log in with a code from the launcher.</p></li>
+      <li class="nx rv" style="--i:1"><span class="tag tag--soon">Coming soon</span><h3 class="px">PK accounts</h3><p>One PK name for the launcher and this site, linked to your Minecraft profile.</p></li>
+      <li class="nx rv" style="--i:2"><span class="tag tag--soon">Coming soon</span><h3 class="px">Linux &amp; macOS</h3><p>Builds already pass on our build servers. They ship once they are tested on real machines.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======== HOW IT COMPARES ======== -->
+<section class="cmp sec" aria-labelledby="cmpTitle">
+  <div class="wrap">
+    <header class="index__head">
+      <h2 class="px d2 rv" id="cmpTitle">How it<br><em>compares.</em></h2>
+      <p class="lede rv" style="--i:1">Plain yes and no, including where PK is behind. Checked against each launcher's own public pages in November 2026. If a row is wrong, <a data-issues href="https://github.com/MrRealORG/pk-launcher-web/issues/new">tell us</a>.</p>
+    </header>
+    <div class="cmp__scroll" tabindex="0" role="region" aria-labelledby="cmpTitle">
+      <table class="cmp__t">
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="cmp__pk">PK Launcher</th><th scope="col">Official launcher</th><th scope="col">Prism Launcher</th><th scope="col">Modrinth App</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Free launcher</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><th scope="row">Fabric, Forge, NeoForge, Quilt in one click</th><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><th scope="row">Built-in mod browser</th><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><th scope="row">One-click FPS mod set, clash-checked</th><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+          <tr><th scope="row">Animated UI themes</th><td class="y">8</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+          <tr><th scope="row">Assistant that installs mods</th><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+          <tr><th scope="row">Rust Edition (Horizon)</th><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+          <tr><th scope="row">Bedrock Edition</th><td class="n">No</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
+          <tr><th scope="row">Linux &amp; macOS</th><td class="s">Soon</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><th scope="row">Open source</th><td class="s">Not yet</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <pk-terrain seed="rules" kind="deep"></pk-terrain>
@@ -100,6 +201,7 @@
       <li class="rule"><span class="px rule__big">Sleeps while you play.</span><span class="rule__fine">Animations, music and polling pause while a game runs, so your CPU and GPU go to Minecraft.</span></li>
       <li class="rule"><span class="px rule__big">No confetti.</span><span class="rule__fine">No particle storms, no celebration popups. Motion is there to explain, and Reduce motion turns it off.</span></li>
       <li class="rule"><span class="px rule__big">An app, not a browser.</span><span class="rule__fine">Release builds hide the webview's Back, Refresh and Inspect menus. Devtools exist only in debug builds.</span></li>
+      <li class="rule"><span class="px rule__big">Microsoft sign-in only.</span><span class="rule__fine">You sign in on Microsoft's own page and the launcher checks you own Minecraft: Java Edition. No cracked accounts, your password goes only to Microsoft.</span></li>
       <li class="rule"><span class="px rule__big">Your keys stay yours.</span><span class="rule__fine">AI keys live only in the backend, encrypted with Windows DPAPI. Or skip keys and run a local model.</span></li>
     </ol>
   </div>
@@ -121,15 +223,33 @@
   </div>
 </section>
 
+<!-- ======== FAQ ======== -->
+<section class="faq sec" aria-labelledby="faqTitle">
+  <div class="wrap faq__grid">
+    <header>
+      <h2 class="px d2 rv" id="faqTitle">Quick<br><em>answers.</em></h2>
+      <p class="lede rv" style="--i:1">More in <a href="{{B}}docs/">Docs &amp; FAQ</a>.</p>
+    </header>
+    <div class="faq__list">
+      <details class="qa"><summary class="px">Is it free?</summary><p>Yes. The launcher is free to download and use. Paid extras like Pro themes may come later; everything not marked Coming soon is in the free launcher.</p></details>
+      <details class="qa"><summary class="px">Do I need to own Minecraft?</summary><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition. PK Launcher has no way to play without owning the game.</p></details>
+      <details class="qa"><summary class="px">Is it safe?</summary><p>Sign-in goes through Microsoft. AI keys are encrypted on your PC with Windows DPAPI and never sit in the page. The import scan only reads other launchers' folders. Release builds have no devtools.</p></details>
+      <details class="qa"><summary class="px">Where is the download?</summary><p>The first public build is being prepared. The Download button switches on by itself the moment it is out.</p></details>
+      <details class="qa"><summary class="px">Is this an official Minecraft product?</summary><p>No. PK Launcher is not approved by or associated with Mojang or Microsoft.</p></details>
+      <details class="qa"><summary class="px">Does it slow my game down?</summary><p>No. While a game runs, the launcher pauses its animations, music and background polling, and it can minimise itself.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- ======== PRESS PLAY ======== -->
 <section class="press" aria-labelledby="pressTitle">
   <pk-terrain seed="press-top"></pk-terrain>
   <div class="press__in">
     <div class="wrap press__grid">
-      <h2 class="px d1" id="pressTitle">Press <span class="press__key" aria-label="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1H8v1H6v1H4z" fill="currentColor"/></svg></span><br>to play.</h2>
+      <h2 class="px d1" id="pressTitle">Press <span class="press__key" role="img" aria-label="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1H8v1H6v1H4z" fill="currentColor"/></svg></span><br>to play.</h2>
       <div class="press__side">
-        <a class="btn btn--lg btn--ink" href="{{B}}download/"><span data-os-label>Download for Windows</span></a>
-        <p class="press__fine">Free. You sign in with the Microsoft account that owns Minecraft: Java Edition. Linux, macOS and Android builds are coming soon.</p>
+        <a class="btn btn--lg btn--ink" href="{{B}}download/" data-os-cta><span data-os-label>Coming soon</span></a>
+        <p class="press__fine"><span data-os-meta>Public download coming soon</span>. You sign in with the Microsoft account that owns Minecraft: Java Edition. Linux, macOS and Android builds are coming soon.</p>
       </div>
     </div>
   </div>

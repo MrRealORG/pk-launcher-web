@@ -1,5 +1,6 @@
 import { $, $$, reduced, finePointer } from '../shared';
 import { paintCTAs, loadRelease } from '../downloads';
+import { SKIN_API } from '../config';
 import './home.css';
 
 paintCTAs();
@@ -202,3 +203,126 @@ addEventListener('pointermove', (e) => { if (!down) return; const d = e.clientX 
 addEventListener('pointerup', () => { if (!down) return; down = false; reel.classList.remove('drag'); });
 reel.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 reel.addEventListener('dragstart', (e) => e.preventDefault());
+
+/* ================= your player (v3): lazy 3D character ================= */
+const meStage = $('.me__stage');
+const meGl = $<HTMLCanvasElement>('#meGl');
+const bubble = $('#meBubble');
+const cardName = $('#cardTitle');
+const cardFace = $<HTMLCanvasElement>('#cardFace');
+const skinForm = $<HTMLFormElement>('#skinForm');
+const skinInput = $<HTMLInputElement>('#skinName');
+const skinMsg = $('#skinMsg');
+type PlayerApi = import('../hero/player').PlayerApi;
+let player: PlayerApi | null = null;
+let booting: Promise<PlayerApi | null> | null = null;
+const DEFAULT_SKIN = `${B}img/pk-skin.png`;
+const EMOJI = ['👋', '🔥', '😂', '💎', '❤️', 'GG', '⛏️', '😎'];
+let bubbleT = 0;
+
+function say(text: string, ms = 1800) {
+  if (!bubble || !player || !meStage) return;
+  const place = () => {
+    const [x, y] = player!.headScreen();
+    bubble.style.transform = `translate3d(${x.toFixed(0)}px, ${y.toFixed(0)}px, 0) translate(-50%, -100%)`;
+  };
+  bubble.textContent = text; place(); bubble.classList.add('on');
+  clearTimeout(bubbleT);
+  const follow = setInterval(place, 50);
+  bubbleT = window.setTimeout(() => { bubble.classList.remove('on'); clearInterval(follow); }, ms);
+}
+
+function paintCard(img: HTMLImageElement | null, name: string) {
+  if (cardName) cardName.textContent = name || 'Your name';
+  if (!cardFace) return;
+  const x = cardFace.getContext('2d')!;
+  x.clearRect(0, 0, 8, 8);
+  if (!img) return;
+  x.imageSmoothingEnabled = false;
+  x.drawImage(img, 8, 8, 8, 8, 0, 0, 8, 8);
+  // hat layer only if it has transparency (old skins fill it with solid black)
+  const t = document.createElement('canvas'); t.width = 32; t.height = 16;
+  const tx = t.getContext('2d', { willReadFrequently: true })!; tx.drawImage(img, 32, 0, 32, 16, 0, 0, 32, 16);
+  const a = tx.getImageData(0, 0, 32, 16).data; let clear = false;
+  for (let i = 3; i < a.length; i += 4) if (a[i] < 128) { clear = true; break; }
+  if (clear) x.drawImage(img, 40, 8, 8, 8, 0, 0, 8, 8);
+}
+function loadImg(src: string) {
+  return new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+
+function bootPlayer(): Promise<PlayerApi | null> {
+  if (booting) return booting;
+  booting = (async () => {
+    if (!meGl || !hasGL()) return null;
+    try {
+      const { createPlayer } = await import('../hero/player');
+      const saved = (() => { try { return localStorage.getItem('pk.skinName') || ''; } catch { return ''; } })();
+      const p = await createPlayer(meGl, { skin: DEFAULT_SKIN, still: reduced() || posterMode, dprCap: innerWidth < 700 ? 1.25 : 1.5 });
+      if (!p) return null;
+      player = p;
+      meStage!.classList.add('gl-on');
+      if (posterMode) html.classList.add('player-ready');
+      loadImg(DEFAULT_SKIN).then((i) => paintCard(i, '')).catch(() => {});
+      if (saved) { skinInput!.value = saved; applySkin(saved, true); }
+      if (!reduced() && !posterMode) scheduleIdle();
+      return p;
+    } catch (e) { console.warn('player: static poster', e); return null; }
+  })();
+  return booting;
+}
+
+async function applySkin(name: string, quiet = false) {
+  const clean = name.trim();
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(clean)) { if (skinMsg) skinMsg.textContent = 'Minecraft names are 3 to 16 letters, numbers or _.'; return; }
+  if (skinMsg && !quiet) skinMsg.textContent = 'Loading skin…';
+  const p = await bootPlayer();
+  try {
+    const img = await loadImg(SKIN_API.replace('{name}', encodeURIComponent(clean)));
+    await p?.setSkin(img);
+    paintCard(img, clean);
+    try { localStorage.setItem('pk.skinName', clean); } catch { /* private mode */ }
+    if (skinMsg) skinMsg.textContent = `Hi ${clean}. Move your cursor, or try the buttons.`;
+    if (!quiet) { p?.gesture('wave'); say('👋'); }
+  } catch {
+    if (skinMsg) skinMsg.textContent = `Couldn't load a skin for “${clean}”. Check the spelling, or try again later.`;
+  }
+}
+
+function move(m: string) {
+  if (!player) return;
+  if (m === 'emote') { player.gesture('nod'); say(EMOJI[Math.floor(Math.random() * EMOJI.length)]); return; }
+  player.gesture(m as 'wave' | 'sixseven' | 'jump');
+  if (m === 'sixseven') say('6 7', 2600); else if (m === 'wave') say('👋');
+}
+function scheduleIdle() {
+  const acts = ['look', 'wave', 'sixseven', 'emote', 'look', 'jump'];
+  const next = () => setTimeout(() => {
+    if (document.visibilityState === 'visible' && meStage && meStage.getBoundingClientRect().top < innerHeight) {
+      const a = acts[Math.floor(Math.random() * acts.length)];
+      if (a === 'look') player?.gesture('look'); else move(a);
+    }
+    next();
+  }, 6000 + Math.random() * 5000);
+  next();
+}
+
+skinForm?.addEventListener('submit', (e) => {
+  e.preventDefault(); applySkin(skinInput!.value);
+  if (meStage && meStage.getBoundingClientRect().bottom < 80) meStage.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+});
+$$<HTMLButtonElement>('[data-move]').forEach((b) => b.addEventListener('click', async () => {
+  await bootPlayer(); move(b.dataset.move!);
+  if (meStage && meStage.getBoundingClientRect().bottom < 80) meStage.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+}));
+meGl?.addEventListener('click', () => move(['wave', 'sixseven', 'emote', 'jump'][Math.floor(Math.random() * 4)]));
+
+// Boot only when the section comes near the screen, after the page has loaded.
+if (meStage) {
+  const start = () => {
+    if (posterMode || !('IntersectionObserver' in window)) { idle(bootPlayer); return; }
+    const io = new IntersectionObserver((ents) => { if (ents.some((e) => e.isIntersecting)) { io.disconnect(); idle(bootPlayer); } }, { rootMargin: '400px 0px' });
+    io.observe(meStage);
+  };
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+}

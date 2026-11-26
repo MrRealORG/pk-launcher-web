@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
+import { ACCOUNTS_ENABLED } from './src/config';
 
 // Site lives at https://mrrealorg.github.io/pk-launcher-web/
 const BASE = '/pk-launcher-web/';
@@ -18,6 +19,14 @@ export const PAGES = [
   { id: 'changelog', path: 'changelog/', label: 'Changelog', short: 'Changelog', slot: 9 },
   { id: 'docs', path: 'docs/', label: 'Docs & FAQ', short: 'Docs', slot: 9 },
   { id: 'bug', path: 'report-a-bug/', label: 'Report a bug', short: 'Bug', slot: 9 },
+];
+
+// Account pages (v3): built always, out of the hotbar. noindex until ACCOUNTS_ENABLED.
+export const EXTRA = [
+  { id: 'account', path: 'account/', label: 'Account' },
+  { id: 'settings', path: 'account/settings/', label: 'Settings' },
+  { id: 'profile', path: 'u/', label: 'Profile' },
+  { id: 'app', path: 'app/', label: 'Web app' },
 ];
 
 const attr = (s: string, k: string) => (s.match(new RegExp(`${k}="([^"]*)"`)) || [])[1];
@@ -49,7 +58,7 @@ function head(a: string) {
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
-${path === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${path === '404' || (/\bnoindex\b/.test(a) && !ACCOUNTS_ENABLED) ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${BASE}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${BASE}img/apple-touch-icon.png">
@@ -60,6 +69,7 @@ ${path === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canoni
 function nav(a: string) {
   const active = attr(a, 'active');
   const cur = PAGES.find((p) => p.id === active);
+  const extra = EXTRA.find((p) => p.id === active);
   const slot = (n: number) => {
     const p = PAGES.find((q) => q.slot === n)!;
     const on = cur && cur.slot === n && n !== 9;
@@ -75,7 +85,7 @@ function nav(a: string) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="brandbar">
   <a class="brand" href="${BASE}" aria-label="PK Launcher home"><img src="${BASE}img/mark.webp" alt="" width="28" height="32"><span class="px">PK LAUNCHER</span></a>
-  <p class="brandbar__where px" aria-hidden="true">${cur ? String(PAGES.indexOf(cur) + 1).padStart(2, '0') + ' / ' + cur.label : '?? / LOST'}</p>
+  <p class="brandbar__where px" aria-hidden="true">${cur ? String(PAGES.indexOf(cur) + 1).padStart(2, '0') + ' / ' + cur.label : extra ? 'PK / ' + extra.label : '?? / LOST'}</p>
 </header>
 <nav class="hotbar" aria-label="Main">
   <ol class="hotbar__slots">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(slot).join('')}</ol>
@@ -90,7 +100,7 @@ function footer() {
   return `<footer class="foot">
 ${terrain('foot', 'bedrock')}
 <div class="foot__in">
-  <div class="foot__big px" aria-hidden="true">PK</div>
+  <div class="foot__big px" aria-hidden="true" data-t="PK"></div>
   <div class="foot__cols">
     <nav aria-label="Footer: product">${['features', 'rust', 'themes', 'multiplayer', 'ai', 'mobile'].map(link).join('')}</nav>
     <nav aria-label="Footer: help">${['download', 'changelog', 'docs', 'bug'].map(link).join('')}<a data-releases href="https://github.com/MrRealORG/PK-Launcher/releases/latest" rel="noopener">GitHub Releases</a></nav>
@@ -161,7 +171,7 @@ function pkHtml(): Plugin {
 }
 
 const input: Record<string, string> = { '404': resolve(__dirname, '404.html') };
-for (const p of PAGES) input[p.id] = resolve(__dirname, p.path, 'index.html');
+for (const p of [...PAGES, ...EXTRA]) input[p.id] = resolve(__dirname, p.path, 'index.html');
 
 export default defineConfig({
   base: BASE,
