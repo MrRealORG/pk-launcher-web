@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Sign up — PK Launcher" desc="Claim your PK name: a profile with your skin, a spot on the leaderboard and one name for PK Launcher and this site." og="home" path="signup/" mood="pk" noindex></pk-head>
+</head>
+<body class="p-auth p-signup">
+<pk-nav active="signup"></pk-nav>
+<main id="main">
+<section class="wrap au" aria-labelledby="auTitle">
+  <div class="au__copy">
+    <p class="label"><i>PK</i> / New player</p>
+    <h1 class="px d1 shade" id="auTitle">Claim your <em>name.</em></h1>
+  </div>
+  <form class="au__box step" id="fSignup" novalidate>
+    <div class="au__tabs"><a class="is-on px" href="{{B}}signup/" aria-current="page">Sign up</a><a class="px" href="{{B}}signin/" data-keep-next>Sign in</a></div>
+    <p class="note au__off" data-acc-off hidden><span><b>PK accounts are closed right now.</b> Try again later.</span></p>
+    <fieldset data-acc-fs>
+      <div class="fld"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email" required inputmode="email" spellcheck="false"></div>
+      <div class="fld"><label for="sName">PK name</label><input id="sName" autocomplete="username" required minlength="3" maxlength="16" spellcheck="false" aria-describedby="sNameHint">
+        <p class="hint" id="sNameHint">3 to 16 characters. Starts with a letter; letters, numbers and _ after that.</p></div>
+      <div class="fld"><label for="sPass">Password</label>
+        <div class="pw"><input id="sPass" type="password" autocomplete="new-password" required minlength="8" aria-describedby="sPassHint"><button type="button" class="pw__eye px" data-eye="sPass" aria-pressed="false">Show</button></div>
+        <p class="hint" id="sPassHint">At least 8 characters.</p></div>
+      <button class="btn btn--lg au__go" type="submit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z" fill="currentColor"/></svg>Create account</button>
+      <p class="acc__msg" role="status" aria-live="polite"></p>
+      <p class="au__fine"><span class="au__dot" aria-hidden="true"></span>Email verification is coming soon. You can use your account right away.</p>
+    </fieldset>
+  </form>
+  <ul class="au__perks">
+      <li><b class="px">01</b><span><b>Your own page.</b> Your skin in 3D, your level and your badges at one link.</span></li>
+      <li><b class="px">02</b><span><b>A spot on the board.</b> Level, playtime and creator rankings.</span></li>
+      <li><b class="px">03</b><span><b>One name everywhere.</b> The same PK name on this site and, soon, in the launcher.</span></li>
+    </ul>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/auth.ts"></script>
+</body>
+</html>

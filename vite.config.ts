@@ -8,24 +8,31 @@ const SITE = 'https://mrrealorg.github.io' + BASE;
 
 // Pages: slot = hotbar key. `more` pages live in slot 9's drawer.
 export const PAGES = [
-  { id: 'home', path: '', label: 'Home', short: 'Home', slot: 1 },
-  { id: 'features', path: 'features/', label: 'Features', short: 'Features', slot: 2 },
-  { id: 'rust', path: 'rust-edition/', label: 'Rust Edition', short: 'Rust', slot: 3 },
-  { id: 'themes', path: 'themes/', label: 'Themes', short: 'Themes', slot: 4 },
-  { id: 'multiplayer', path: 'multiplayer/', label: 'Multiplayer', short: 'Servers', slot: 5 },
-  { id: 'ai', path: 'ai/', label: 'AI & MCP', short: 'AI', slot: 6 },
-  { id: 'mobile', path: 'mobile/', label: 'Mobile', short: 'Mobile', slot: 7 },
-  { id: 'download', path: 'download/', label: 'Download', short: 'Get it', slot: 8 },
-  { id: 'changelog', path: 'changelog/', label: 'Changelog', short: 'Changelog', slot: 9 },
-  { id: 'docs', path: 'docs/', label: 'Docs & FAQ', short: 'Docs', slot: 9 },
-  { id: 'bug', path: 'report-a-bug/', label: 'Report a bug', short: 'Bug', slot: 9 },
+  { id: 'home', path: '', label: 'Home', short: 'Home', slot: 1, desc: '' },
+  { id: 'play', path: 'play/', label: 'Play', short: 'Play', slot: 2, desc: '' },
+  { id: 'about', path: 'about/', label: 'About PK', short: 'About', slot: 3, desc: '' },
+  { id: 'leaderboard', path: 'leaderboard/', label: 'Leaderboard', short: 'Ranks', slot: 4, desc: '' },
+  { id: 'features', path: 'features/', label: 'Features', short: 'Features', slot: 5, desc: '' },
+  { id: 'rust', path: 'rust-edition/', label: 'Rust Edition', short: 'Rust', slot: 6, desc: '' },
+  { id: 'themes', path: 'themes/', label: 'Themes', short: 'Themes', slot: 7, desc: '' },
+  { id: 'download', path: 'download/', label: 'Download', short: 'Get it', slot: 8, desc: '' },
+  { id: 'multiplayer', path: 'multiplayer/', label: 'Multiplayer', short: 'Servers', slot: 9, desc: 'Servers, LAN and quick join' },
+  { id: 'ai', path: 'ai/', label: 'AI & MCP', short: 'AI', slot: 9, desc: 'PK Assistant and MCP' },
+  { id: 'mobile', path: 'mobile/', label: 'Mobile', short: 'Mobile', slot: 9, desc: 'The Android companion' },
+  { id: 'changelog', path: 'changelog/', label: 'Changelog', short: 'Changelog', slot: 9, desc: 'Every release, newest first' },
+  { id: 'docs', path: 'docs/', label: 'Docs & FAQ', short: 'Docs', slot: 9, desc: 'Answers, logs and how-tos' },
+  { id: 'bug', path: 'report-a-bug/', label: 'Report a bug', short: 'Bug', slot: 9, desc: 'Tell us what broke' },
 ];
 
-// Account pages (v3): built always, out of the hotbar. noindex until ACCOUNTS_ENABLED.
+// Account pages (v4): out of the hotbar, reached from the account chip. noindex only while ACCOUNTS_ENABLED is false.
+// `private` pages (your own account) stay noindex always: they show nothing useful to a search engine.
 export const EXTRA = [
+  { id: 'signin', path: 'signin/', label: 'Sign in' },
+  { id: 'signup', path: 'signup/', label: 'Sign up' },
+  { id: 'me', path: 'me/', label: 'Your profile' },
+  { id: 'profile', path: 'u/', label: 'Player' },
   { id: 'account', path: 'account/', label: 'Account' },
   { id: 'settings', path: 'account/settings/', label: 'Settings' },
-  { id: 'profile', path: 'u/', label: 'Profile' },
   { id: 'app', path: 'app/', label: 'Web app' },
 ];
 
@@ -58,7 +65,7 @@ function head(a: string) {
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
-${path === '404' || (/\bnoindex\b/.test(a) && !ACCOUNTS_ENABLED) ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${path === '404' || /\bprivate\b/.test(a) || (/\bnoindex\b/.test(a) && !ACCOUNTS_ENABLED) ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${BASE}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${BASE}img/apple-touch-icon.png">
@@ -80,12 +87,15 @@ function nav(a: string) {
     return `<li class="slot${on ? ' is-on' : ''}"><a class="slot__btn" href="${BASE}${p.path}" data-key="${n}"${on ? ' aria-current="page"' : ''}><kbd>${n}</kbd><span>${p.short}</span>${on ? '<i class="slot__sel" aria-hidden="true"></i>' : ''}</a></li>`;
   };
   const more = PAGES.filter((p) => p.slot === 9)
-    .map((p) => `<a href="${BASE}${p.path}"${p.id === active ? ' aria-current="page"' : ''}><b>${p.label}</b><small>${p.id === 'changelog' ? 'Every release, newest first' : p.id === 'docs' ? 'Answers, logs and how-tos' : 'Tell us what broke'}</small></a>`).join('');
+    .map((p) => `<a href="${BASE}${p.path}"${p.id === active ? ' aria-current="page"' : ''}><b>${p.label}</b><small>${p.desc}</small></a>`).join('');
   const all = PAGES.map((p, i) => `<a href="${BASE}${p.path}"${p.id === active ? ' aria-current="page"' : ''}><kbd>${String(i + 1).padStart(2, '0')}</kbd><b>${p.label}</b></a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="brandbar">
   <a class="brand" href="${BASE}" aria-label="PK Launcher home"><img src="${BASE}img/mark.webp" alt="" width="28" height="32"><span class="px">PK LAUNCHER</span></a>
-  <p class="brandbar__where px" aria-hidden="true">${cur ? String(PAGES.indexOf(cur) + 1).padStart(2, '0') + ' / ' + cur.label : extra ? 'PK / ' + extra.label : '?? / LOST'}</p>
+  <div class="brandbar__r">
+    <p class="brandbar__where px" aria-hidden="true">${cur ? String(PAGES.indexOf(cur) + 1).padStart(2, '0') + ' / ' + cur.label : extra ? 'PK / ' + extra.label : '?? / LOST'}</p>
+    ${ACCOUNTS_ENABLED ? `<div class="who" id="who"><a class="who__in px" href="${BASE}signin/">Sign in</a><a class="who__up px" href="${BASE}signup/">Sign up</a></div>` : ''}
+  </div>
 </header>
 <nav class="hotbar" aria-label="Main">
   <ol class="hotbar__slots">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(slot).join('')}</ol>
@@ -102,7 +112,8 @@ ${terrain('foot', 'bedrock')}
 <div class="foot__in">
   <div class="foot__big px" aria-hidden="true" data-t="PK"></div>
   <div class="foot__cols">
-    <nav aria-label="Footer: product">${['features', 'rust', 'themes', 'multiplayer', 'ai', 'mobile'].map(link).join('')}</nav>
+    <nav aria-label="Footer: product">${['about', 'features', 'rust', 'themes', 'multiplayer', 'ai', 'mobile'].map(link).join('')}</nav>
+    <nav aria-label="Footer: players">${['play', 'leaderboard'].map(link).join('')}${ACCOUNTS_ENABLED ? `<a href="${BASE}signup/">Sign up</a><a href="${BASE}signin/">Sign in</a><a href="${BASE}me/">Your profile</a>` : ''}</nav>
     <nav aria-label="Footer: help">${['download', 'changelog', 'docs', 'bug'].map(link).join('')}<a data-releases href="https://github.com/MrRealORG/PK-Launcher/releases/latest" rel="noopener">GitHub Releases</a></nav>
     <div class="foot__legal">
       <p><b>Not an official Minecraft product.</b> PK Launcher is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang AB. Minecraft artwork seen inside launcher screenshots is © Mojang.</p>

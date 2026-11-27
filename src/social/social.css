@@ -1,0 +1,86 @@
+/* ============ v4 social: roles, heads, account chip, board rows ============ */
+:root { --gold: #FFD25A; --owner: #8E1219; }
+
+/* role badges */
+.role { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px 3px; font: 11px/1 'PK Blockletter', monospace; text-transform: uppercase;
+  -webkit-font-smoothing: none; white-space: nowrap; vertical-align: middle; letter-spacing: .02em; flex: none; }
+.role svg { width: 8px; height: 8px; fill: currentColor; flex: none; }
+.role--owner { background: var(--owner); color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold), 0 2px 0 #000; }
+.role--admin { background: #F2333F; color: #fff; box-shadow: 0 2px 0 #000; }
+.role--mod { background: #F3F1EE; color: #141518; box-shadow: 0 2px 0 #000; }
+.role--creator { background: #141518; color: #FFB4B8; box-shadow: inset 0 0 0 2px #F2333F; }
+.role--member { background: #25282D; color: #A3A6AD; }
+.role--big { font-size: 14px; padding: 7px 10px 6px; gap: 8px; }
+.role--big svg { width: 12px; height: 12px; }
+
+/* player heads */
+.head { display: block; width: 32px; height: 32px; image-rendering: pixelated; image-rendering: crisp-edges; background: #25282D; flex: none; }
+
+/* account chip in the brand bar */
+.brandbar__r { display: flex; align-items: center; gap: 22px; }
+.who { pointer-events: auto; display: flex; align-items: center; gap: 6px; }
+.who__in, .who__up { display: inline-flex; align-items: center; min-height: 38px; padding: 0 12px 2px; font-size: 13px; text-decoration: none; color: var(--ink); }
+.who__in { box-shadow: inset 0 0 0 2px rgba(255,255,255,.18); background: rgba(10,10,12,.5); }
+.who__in:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+.who__up { background: #F2333F; color: #fff; box-shadow: inset 0 -3px 0 rgba(0,0,0,.28); }
+.who__up:hover { transform: translateY(-1px); }
+.who__menu { position: relative; }
+.who__me { list-style: none; display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 4px 10px 4px 4px; cursor: pointer; background: rgba(10,10,12,.7);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
+.who__me::-webkit-details-marker { display: none; }
+.who__me:hover, .who__menu[open] .who__me { box-shadow: inset 0 0 0 2px var(--ink); }
+.who__me b { font-size: 13px; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who__h .head { width: 32px; height: 32px; }
+.who__pop { --n: 6px; position: absolute; right: 0; top: calc(100% + 8px); width: 210px; padding: 6px; background: #0E0F12; box-shadow: 0 0 0 2px rgba(255,255,255,.1), 0 18px 40px rgba(0,0,0,.5);
+  display: grid; animation: pop .16s cubic-bezier(.2,.8,.2,1); z-index: 60; }
+.who__pop a, .who__pop button { display: block; text-align: left; padding: 11px 12px; text-decoration: none; color: #EEE; background: none; border: 0; cursor: pointer;
+  font: 13px/1 'PK Blockletter', monospace; text-transform: uppercase; -webkit-font-smoothing: none; }
+.who__pop a:hover, .who__pop button:hover { background: rgba(255,255,255,.07); }
+.who__pop button { color: #FFB4B8; border-top: 2px solid rgba(255,255,255,.06); }
+@media (max-width: 760px) {
+  .who__me b, .who__me .role { display: none; }
+  .who__me { padding: 4px; }
+  .who__in { display: none; }
+}
+
+/* board rows (home top 5 + leaderboard list) */
+.lb { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lb__r { display: grid; grid-template-columns: 44px 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; padding: 6px 14px 6px 6px; background: var(--bg3);
+  text-decoration: none; color: var(--ink); position: relative; transition: background-color .15s, transform .15s cubic-bezier(.2,.8,.2,1); }
+a.lb__r:hover { background: #2E3137; transform: translateX(3px); }
+.lb__n { font: 18px/1 'PK Blockletter', monospace; -webkit-font-smoothing: none; text-align: center; color: var(--mute); }
+.lb__r[data-rank='1'] .lb__n { color: var(--gold); }
+.lb__r[data-rank='2'] .lb__n { color: #E6E8EC; }
+.lb__r[data-rank='3'] .lb__n { color: #E09A63; }
+.lb__r .head { width: 40px; height: 40px; }
+.lb__who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.lb__who b { font: 15px/1.1 'PK Blockletter', monospace; text-transform: uppercase; -webkit-font-smoothing: none; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb__v { font: 15px/1 'PK Blockletter', monospace; -webkit-font-smoothing: none; color: var(--ink); white-space: nowrap; text-align: right; }
+.lb__v small { display: block; font: 11px/1.4 Inter, system-ui, sans-serif; color: var(--mute); text-transform: none; }
+.lb__r.is-me { box-shadow: inset 4px 0 0 #F2333F; background: #2A1416; }
+.lb__r--ghost { opacity: .45; }
+.lb__r--ghost .head { background: #2E3137; }
+.lb__r--ghost i { display: block; height: 12px; width: 60%; background: #2E3137; }
+.lb__r--ghost .lb__v i { width: 46px; }
+@media (max-width: 520px) {
+  .lb__r { grid-template-columns: 30px 34px minmax(0, 1fr) auto; gap: 8px; padding-right: 10px; }
+  .lb__r .head { width: 34px; height: 34px; }
+  .lb__who { flex-wrap: wrap; gap: 4px 8px; }
+  .lb__who b { font-size: 13px; max-width: 100%; }
+}
+
+/* panel with a red header bar */
+.panel { --n: 8px; background: #0E0F12; box-shadow: inset 0 0 0 2px var(--line); }
+.panel__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #F2333F; color: #fff; }
+.panel__bar .px { font-size: 14px; margin: 0; }
+.live { display: inline-flex; align-items: center; gap: 7px; font: 11px/1 'PK Blockletter', monospace; text-transform: uppercase; -webkit-font-smoothing: none; }
+.live::before { content: ''; width: 8px; height: 8px; background: #fff; animation: blink 1.2s steps(2) infinite; }
+.live.is-off::before { animation: none; opacity: .5; }
+.panel__body { padding: 10px; }
+.panel__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 16px 14px; font-size: 14px; color: var(--mute); }
+.panel__foot a { color: var(--ink); font: 13px/1 'PK Blockletter', monospace; text-transform: uppercase; -webkit-font-smoothing: none; text-decoration: none; white-space: nowrap; }
+.panel__foot a:hover { color: #F2333F; }
+.empty { padding: 18px 16px 6px; margin: 0; color: var(--mute); font-size: 15px; }
+.empty b { color: var(--ink); }
+
+.note[hidden], .empty[hidden] { display: none; }

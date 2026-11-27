@@ -178,7 +178,7 @@ b, strong { font-weight: 650; }
 .foot .terrain { position: absolute; left: 0; right: 0; bottom: 100%; }
 .foot__in { width: min(1320px, 100% - 48px); margin: 0 auto; padding: 40px 0 40px; display: grid; grid-template-columns: auto 1fr; gap: 48px; }
 .foot__big { font-size: clamp(90px, 16vw, 220px); line-height: .8; color: var(--bg3); user-select: none; }
-.foot__cols { display: grid; grid-template-columns: 1fr 1fr 2.2fr; gap: 32px; font-size: 14px; }
+.foot__cols { display: grid; grid-template-columns: .8fr .8fr .8fr 2.2fr; gap: 32px; font-size: 14px; }
 .foot nav { display: flex; flex-direction: column; gap: 9px; }
 .foot nav a { text-decoration: none; color: var(--ink); width: fit-content; }
 .foot nav a:hover { color: var(--acc); }

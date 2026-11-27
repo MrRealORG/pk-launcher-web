@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Leaderboard — PK Launcher" desc="The PK Launcher leaderboard: top players by level, playtime and creators." og="home" path="leaderboard/" mood="pk"></pk-head>
+</head>
+<body class="p-board">
+<pk-nav active="leaderboard"></pk-nav>
+<main id="main">
+<header class="phero wrap bh">
+  <div class="phero__kick"><span class="label"><i>PK</i> / Leaderboard</span><span class="live is-off bh__live" id="lbLive">Live</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade">The <em>board.</em></h1>
+    <p class="lede">The top 50 PK players by level, playtime and creator points. Tap a name to open their profile.</p>
+  </div>
+</header>
+
+<section class="wrap bd" aria-label="Leaderboard">
+  <div class="bd__bar">
+    <div class="bd__tabs" role="tablist" aria-label="Board">
+      <button role="tab" id="tab-level" data-board="level" aria-selected="true" aria-controls="bdPanel">Level</button>
+      <button role="tab" id="tab-playtime" data-board="playtime" aria-selected="false" aria-controls="bdPanel" tabindex="-1">Playtime</button>
+      <button role="tab" id="tab-creators" data-board="creators" aria-selected="false" aria-controls="bdPanel" tabindex="-1">Creators</button>
+    </div>
+    <form class="bd__search" role="search" id="bdSearch" autocomplete="off">
+      <label class="sr" for="bdQ">Find a player</label>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h1v1h1v4h-1v1h-1v1h1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9V9H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h3V6h1V4H9V3z" fill="currentColor"/></svg>
+      <input id="bdQ" type="search" maxlength="16" spellcheck="false" autocapitalize="off" placeholder="Find a player">
+    </form>
+  </div>
+
+  <div id="bdPanel" role="tabpanel" aria-labelledby="tab-level">
+    <ol class="pod" id="pod" aria-label="Top three">
+      <li class="pod__c pod__c--2"><div class="pod__p"><span class="pod__a"><span class="head pod__h pod__q px" aria-hidden="true">?</span></span><b class="px">Open</b><span class="pod__v px">&nbsp;</span></div><div class="pod__b px">2</div></li>
+      <li class="pod__c pod__c--1"><div class="pod__p"><span class="pod__a"><span class="head pod__h pod__q px" aria-hidden="true">?</span></span><b class="px">Open</b><span class="pod__v px">&nbsp;</span></div><div class="pod__b px">1</div></li>
+      <li class="pod__c pod__c--3"><div class="pod__p"><span class="pod__a"><span class="head pod__h pod__q px" aria-hidden="true">?</span></span><b class="px">Open</b><span class="pod__v px">&nbsp;</span></div><div class="pod__b px">3</div></li>
+    </ol>
+    <p class="note bd__note" id="bdNote" hidden></p>
+    <ol class="lb bd__list" id="bdList" aria-live="polite"></ol>
+    <p class="bd__none mute" id="bdNone" hidden></p>
+    <div class="bd__me" id="bdMe" hidden></div>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/leaderboard.ts"></script>
+</body>
+</html>

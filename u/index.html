@@ -1,22 +1,34 @@
 <!doctype html>
 <html lang="en" data-mood="pk">
 <head>
-<pk-head title="Player profile — PK Launcher" desc="A PK Launcher player profile." og="home" path="u/" mood="pk" noindex></pk-head>
+<pk-head title="Player profile — PK Launcher" desc="A PK Launcher player profile: skin, level, season level, badges and stats." og="home" path="u/" mood="pk"></pk-head>
 </head>
 <body class="p-profile">
 <pk-nav active="profile"></pk-nav>
 <main id="main">
-<section class="wrap prof" aria-labelledby="profName">
-  <div class="prof__stage"><canvas id="profGl" aria-hidden="true"></canvas><img id="profPoster" src="{{B}}img/player-poster.webp" alt="" width="560" height="700" decoding="async"></div>
-  <div class="prof__info">
-    <p class="label"><i>PK</i> / Player <span class="tag tag--soon" data-acc-soon>Profiles opening soon</span></p>
-    <h1 class="px d2 shade" id="profName">Player</h1>
-    <p class="lede" id="profLine">Profiles go live with PK accounts. Add <b>?name=</b> and a Minecraft name to this address to preview that skin in 3D.</p>
-    <a class="btn btn--sm" href="{{B}}account/" id="profCta">Get a PK name</a>
+<section class="wrap pf" aria-labelledby="pfName">
+  <div class="pf__stage" id="pfStage"><img class="pf__poster" src="{{B}}img/player-poster.webp" alt="" width="560" height="700" decoding="async"><canvas class="pf__gl" id="pfGl" aria-hidden="true"></canvas><i class="pf__block" aria-hidden="true"></i></div>
+  <div class="pf__info">
+    <p class="label pf__k"><i>PK</i> / Player</p>
+    <h1 class="px d2 shade pf__name" id="pfName">Find a player</h1>
+    <div class="pf__tags" id="pfTags"></div>
+    <div class="pf__lv" id="pfLv" hidden>
+      <div class="lvb lvb--main"><span class="label">Level</span><b class="px" data-v="level">—</b></div>
+      <div class="lvb"><span class="label">Season</span><b class="px" data-v="season">—</b></div>
+      <div class="lvb"><span class="label">Joined</span><b class="px" data-v="joined">—</b></div>
+    </div>
+    <dl class="pf__stats" id="pfStats" hidden></dl>
+    <p class="lede pf__line" id="pfLine">Type a PK name to see that player's skin, level and badges.</p>
+    <div class="pf__act" id="pfAct"></div>
+    <form class="pf__find" id="pfFind" role="search" autocomplete="off">
+      <label class="sr" for="pfQ">PK name</label>
+      <input id="pfQ" name="name" maxlength="16" spellcheck="false" autocapitalize="off" placeholder="Look up a PK name">
+      <button class="btn btn--sm" type="submit">Find</button>
+    </form>
   </div>
 </section>
 </main>
 <pk-footer></pk-footer>
-<script type="module" src="/src/pages/account.ts"></script>
+<script type="module" src="/src/pages/profile.ts"></script>
 </body>
 </html>

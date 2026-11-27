@@ -1,4 +1,5 @@
 import './base.css';
+import './social/social';
 import { LINKS } from './config';
 
 export const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T | null;

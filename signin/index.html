@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Sign in — PK Launcher" desc="Sign in to your PK account with your email or PK name." og="home" path="signin/" mood="pk" noindex></pk-head>
+</head>
+<body class="p-auth p-signin">
+<pk-nav active="signin"></pk-nav>
+<main id="main">
+<section class="wrap au" aria-labelledby="auTitle">
+  <div class="au__copy">
+    <p class="label"><i>PK</i> / Welcome back</p>
+    <h1 class="px d1 shade" id="auTitle">Press <em>start.</em></h1>
+    <p class="lede">Sign in with your email or your PK name. Your profile, your rank and your role are waiting.</p>
+  </div>
+  <form class="au__box step" id="fSignin" novalidate>
+    <div class="au__tabs"><a class="px" href="{{B}}signup/" data-keep-next>Sign up</a><a class="is-on px" href="{{B}}signin/" aria-current="page">Sign in</a></div>
+    <p class="note au__off" data-acc-off hidden><span><b>PK accounts are closed right now.</b> Try again later.</span></p>
+    <fieldset data-acc-fs>
+      <div class="fld"><label for="lLogin">Email or PK name</label><input id="lLogin" autocomplete="username" required spellcheck="false" autocapitalize="off"></div>
+      <div class="fld"><label for="lPass">Password</label>
+        <div class="pw"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" class="pw__eye px" data-eye="lPass" aria-pressed="false">Show</button></div></div>
+      <button class="btn btn--lg au__go" type="submit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z" fill="currentColor"/></svg>Sign in</button>
+      <p class="acc__msg" role="status" aria-live="polite"></p>
+      <p class="au__fine"><span class="au__dot" aria-hidden="true"></span>Forgot your password? Reset by email is coming soon.</p>
+    </fieldset>
+  </form>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/auth.ts"></script>
+</body>
+</html>

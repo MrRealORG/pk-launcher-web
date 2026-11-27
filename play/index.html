@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Play — PK Launcher" desc="How to start playing with PK Launcher: claim a PK name, get the launcher, sign in with Microsoft and climb the leaderboard." og="home" path="play/" mood="pk"></pk-head>
+</head>
+<body class="p-play">
+<pk-nav active="play"></pk-nav>
+<main id="main">
+<header class="phero wrap">
+  <div class="phero__kick"><span class="label"><i>PK</i> / Play</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade">Press <em>play.</em></h1>
+    <p class="lede" id="plLede">Four steps from here to your first game, and your name on the board.</p>
+  </div>
+</header>
+
+<section class="wrap pl" aria-label="Steps">
+  <ol class="pl__list">
+    <li class="pl__it" id="stAccount">
+      <span class="pl__n px">01</span>
+      <div><h2 class="px d4">Claim your PK name</h2><p>Email, a PK name and a password. It's your name on this site, your profile and the leaderboard.</p></div>
+      <div class="pl__do" id="stAccountDo"><a class="btn" href="{{B}}signup/">Sign up free</a><a class="btn btn--line" href="{{B}}signin/?next=play/">Sign in</a></div>
+    </li>
+    <li class="pl__it">
+      <span class="pl__n px">02</span>
+      <div><h2 class="px d4">Get PK Launcher</h2><p>Free for Windows 10 and 11. Linux, macOS and Android are on the way.</p></div>
+      <div class="pl__do"><a class="btn" href="{{B}}download/" data-os-cta><span data-os-label>Coming soon</span></a><span class="pl__meta" data-os-meta>Public download coming soon</span></div>
+    </li>
+    <li class="pl__it">
+      <span class="pl__n px">03</span>
+      <div><h2 class="px d4">Sign in with Microsoft</h2><p>Use the Microsoft account that owns Minecraft: Java Edition. You sign in on Microsoft's own page; the launcher never sees your password.</p></div>
+      <div class="pl__do"><a class="btn btn--line" href="{{B}}docs/">Help &amp; FAQ</a></div>
+    </li>
+    <li class="pl__it">
+      <span class="pl__n px">04</span>
+      <div><h2 class="px d4">Link and climb <span class="tag tag--soon">Coming soon</span></h2><p>Linking your PK name inside the launcher is coming soon. Then your level, season level and playtime show on your profile and the board.</p></div>
+      <div class="pl__do"><a class="btn btn--line" href="{{B}}leaderboard/">See the board</a></div>
+    </li>
+  </ol>
+  <aside class="pl__side step" id="plSide">
+    <p class="label"><i>PK</i> / You</p>
+    <div class="pl__who" id="plWho"><b class="px">Not signed in</b><span class="mute">Sign up to get a profile and a spot on the board.</span></div>
+  </aside>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/play.ts"></script>
+</body>
+</html>

@@ -36,5 +36,5 @@ export const VERSION = '1.4.0';
  * ACCOUNTS_ENABLED: false keeps the account pages out of the nav, sitemap and search (noindex).
  * They still build, and ?accounts=preview shows them in their working state against the stub.
  */
-export const API_BASE: string = '';
-export const ACCOUNTS_ENABLED: boolean = false;
+export const API_BASE: string = 'https://pk-api.pklauncher.workers.dev';
+export const ACCOUNTS_ENABLED: boolean = true;

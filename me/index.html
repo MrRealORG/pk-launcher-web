@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Your profile — PK Launcher" desc="Your PK profile." og="home" path="me/" mood="pk" noindex private></pk-head>
+</head>
+<body class="p-profile p-me">
+<pk-nav active="me"></pk-nav>
+<main id="main">
+<section class="wrap pf" aria-labelledby="pfName">
+  <div class="pf__stage" id="pfStage"><img class="pf__poster" src="{{B}}img/player-poster.webp" alt="" width="560" height="700" decoding="async"><canvas class="pf__gl" id="pfGl" aria-hidden="true"></canvas><i class="pf__block" aria-hidden="true"></i>
+    <div class="pf__moves" role="group" aria-label="Make your player move"><button class="chip" data-move="wave" type="button">Wave</button><button class="chip" data-move="sixseven" type="button">6 7</button><button class="chip" data-move="jump" type="button">Jump</button></div>
+  </div>
+  <div class="pf__info">
+    <p class="label pf__k"><i>PK</i> / Your profile</p>
+    <h1 class="px d2 shade pf__name" id="pfName">You</h1>
+    <div class="pf__tags" id="pfTags"></div>
+    <div class="pf__lv" id="pfLv" hidden>
+      <div class="lvb lvb--main"><span class="label">Level</span><b class="px" data-v="level">—</b></div>
+      <div class="lvb"><span class="label">Season</span><b class="px" data-v="season">—</b></div>
+      <div class="lvb"><span class="label">Joined</span><b class="px" data-v="joined">—</b></div>
+    </div>
+    <dl class="pf__stats" id="pfStats" hidden></dl>
+    <p class="lede pf__line" id="pfLine">Loading your profile…</p>
+    <div class="pf__act" id="pfAct"></div>
+  </div>
+</section>
+
+<section class="wrap mebox" id="meBox" hidden aria-label="Your account">
+  <div class="set step">
+    <h2 class="px d4">Skin preview</h2>
+    <p class="mute">Try any Minecraft skin on your player. This is only a preview on this page. Uploading a skin to your profile comes with the launcher.</p>
+    <form class="pf__find" id="skinForm" autocomplete="off">
+      <label class="sr" for="skinName">Minecraft name</label>
+      <input id="skinName" maxlength="16" spellcheck="false" autocapitalize="off" placeholder="Minecraft name">
+      <button class="btn btn--sm" type="submit">Preview</button>
+      <button class="btn btn--sm btn--line" type="button" id="skinReset">Reset</button>
+    </form>
+    <p class="hint" id="skinMsg" aria-live="polite">Skins load from minotar.net.</p>
+  </div>
+  <div class="set step">
+    <h2 class="px d4">Account</h2>
+    <dl class="ledger mini">
+      <div><dt>Email</dt><dd id="meEmail">—</dd></div>
+      <div><dt>PK name</dt><dd id="meName">—</dd></div>
+      <div><dt>Minecraft</dt><dd id="meMc">Not linked yet. Linking happens in the launcher.</dd></div>
+    </dl>
+    <p class="au__fine" id="meVerify" hidden><span class="au__dot" aria-hidden="true"></span>Email verification is coming soon. Nothing to do for now.</p>
+    <div class="set__row"><a class="btn btn--sm btn--line" href="{{B}}account/settings/">Settings</a><button class="btn btn--sm btn--line" type="button" id="meOut">Sign out</button></div>
+  </div>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/profile.ts"></script>
+</body>
+</html>
