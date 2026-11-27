@@ -79,14 +79,14 @@ export async function skinFor(skinUrl: string | null | undefined) {
 
 /* ---- numbers ---- */
 export const nf = new Intl.NumberFormat('en');
-/** Playtime is sent in seconds (assumed; shown as hours). */
-export function hours(sec: number) { const h = sec / 3600; return h >= 100 ? `${nf.format(Math.round(h))} h` : h >= 1 ? `${h.toFixed(1)} h` : `${Math.max(0, Math.round(sec / 60))} min`; }
+/** Playtime comes from the API in MINUTES (playtimeMinutes / playtime board value). */
+export function hours(min: number) { const h = min / 60; return h >= 100 ? `${nf.format(Math.round(h))} h` : h >= 1 ? `${h.toFixed(1)} h` : `${Math.max(0, Math.round(min))} min`; }
 export function boardValue(board: Board, v: number, level?: number) {
   if (board === 'playtime') return hours(v);
   if (board === 'creators') return nf.format(v);
   return `LV ${nf.format(level ?? v)}`;
 }
-export const BOARD_UNIT: Record<Board, string> = { level: 'Level', playtime: 'Playtime', creators: 'Creator points' };
+export const BOARD_UNIT: Record<Board, string> = { level: 'Level', playtime: 'Playtime', creators: 'Supporters' };
 export function joined(t: number | string) { const ms = toMs(t); return ms ? new Date(ms).toLocaleDateString('en', { month: 'short', year: 'numeric' }) : '—'; }
 export const profileUrl = (name: string) => `${B}u/?name=${encodeURIComponent(name)}`;
 
