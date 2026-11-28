@@ -1,0 +1,1 @@
+import{$ as n}from"./shared-fLp8XVqW.js";/* empty css              */const i=n("#ymeter b"),o=n(".strata");let t=!1;const r=()=>{t=!1;const e=o.getBoundingClientRect(),a=Math.min(1,Math.max(0,(innerHeight*.5-e.top)/e.height));i.textContent=String(Math.round(64-a*128))};addEventListener("scroll",()=>{t||(t=!0,requestAnimationFrame(r))},{passive:!0});r();
