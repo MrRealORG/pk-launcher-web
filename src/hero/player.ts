@@ -82,7 +82,10 @@ type PartName = 'head' | 'body' | 'rarm' | 'larm' | 'rleg' | 'lleg';
 type Part = { name: PartName; pivot: V3; start: number; count: number };
 
 export type Gesture = 'wave' | 'sixseven' | 'nod' | 'jump' | 'look' | 'walk';
+/** Camera framing. yaw/pitch are added to the default 3/4 view; fit/fitW are how many skin pixels of height/width the view must hold; cy is the height the camera looks at. */
+export interface View { yaw: number; pitch: number; fit: number; fitW: number; cy: number }
 export interface PlayerApi {
+  setView(v: Partial<View>): void;
   setSkin(src: string | HTMLImageElement | HTMLCanvasElement): Promise<void>;
   gesture(g: Gesture): void;
   headScreen(): [number, number];
@@ -95,7 +98,7 @@ export interface PlayerApi {
 // 0-2 head x,y,z | 3 body yaw | 4-5 rarm x,z | 6-7 larm x,z | 8 rleg x | 9 lleg x | 10 lift | 11 squash
 const PN = 12;
 
-export async function createPlayer(canvas: HTMLCanvasElement, opts: { skin: string; still?: boolean; onFrame?: () => void; dprCap?: number }): Promise<PlayerApi | null> {
+export async function createPlayer(canvas: HTMLCanvasElement, opts: { skin: string; still?: boolean; onFrame?: () => void; dprCap?: number; view?: Partial<View> }): Promise<PlayerApi | null> {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, depth: true, powerPreference: 'low-power' }) as WebGLRenderingContext | null;
   if (!gl) return null;
   const mk = (vs: string, fs: string) => {
@@ -278,16 +281,17 @@ export async function createPlayer(canvas: HTMLCanvasElement, opts: { skin: stri
   }
 
   const FOV = 0.52;
+  const view: View = { yaw: 0, pitch: 0, fit: 52, fitW: 30, cy: 20, ...opts.view };
   function render(P: Float32Array, yawOff = 0, pitchOff = 0) {
     if (!inner.length) return; // skin not built yet
     resize();
     const asp = canvas.width / canvas.height, tf = Math.tan(FOV / 2);
     // fit ~52 px of height and ~30 px of width, whatever the canvas shape (no sudden jumps)
-    const dist = Math.max(52 / (2 * tf), 30 / (2 * tf * asp));
-    const proj = persp(FOV, asp, 30, dist + 60);
-    const view = chain(T(0, -20, -dist), R(0, 0.1 + pitchOff), R(1, -0.38 + yawOff));
+    const dist = Math.max(view.fit / (2 * tf), view.fitW / (2 * tf * asp));
+    const proj = persp(FOV, asp, Math.min(30, dist * 0.5), dist + 60);
+    const cam = chain(T(0, -view.cy, -dist), R(0, 0.1 + view.pitch + pitchOff), R(1, -0.38 + view.yaw + yawOff));
     const sq = P[11];
-    const root = chain(view, T(0, P[10], 0), S(1 - sq * 0.5, 1 + sq, 1 - sq * 0.5), R(1, P[3]));
+    const root = chain(cam, T(0, P[10], 0), S(1 - sq * 0.5, 1 + sq, 1 - sq * 0.5), R(1, P[3]));
     const mats: Record<PartName, M4> = {
       head: chain(root, T(0, 24, 0), R(1, P[1] - P[3]), R(0, P[0]), R(2, P[2])),
       body: chain(root, T(0, 24, 0)),
@@ -306,7 +310,7 @@ export async function createPlayer(canvas: HTMLCanvasElement, opts: { skin: stri
     gl!.enable(gl!.BLEND); gl!.blendFunc(gl!.ONE, gl!.ONE_MINUS_SRC_ALPHA);
     const h = P[10], sc = 1 - Math.min(0.35, h / 22);
     gl!.uniformMatrix4fv(sP, false, proj);
-    gl!.uniformMatrix4fv(sM, false, chain(view, S(sc, 1, sc)));
+    gl!.uniformMatrix4fv(sM, false, chain(cam, S(sc, 1, sc)));
     gl!.uniform1f(sA, 0.42 * (1 - Math.min(0.55, h / 14)));
     gl!.drawElements(gl!.TRIANGLES, 6, gl!.UNSIGNED_SHORT, shadowStart * 2);
     gl!.disable(gl!.BLEND);
@@ -369,6 +373,7 @@ export async function createPlayer(canvas: HTMLCanvasElement, opts: { skin: stri
   draw(performance.now());
 
   return {
+    setView(v) { Object.assign(view, v); lastDraw = 0; kick(); },
     setSkin,
     gesture(g) {
       from = outPose.slice(); fromT = performance.now();

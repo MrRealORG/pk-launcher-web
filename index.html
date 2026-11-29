@@ -2,14 +2,25 @@
 <html lang="en" data-mood="pk">
 <head>
 <pk-head title="PK Launcher — play, level up, get known" desc="PK Launcher is a free Minecraft: Java Edition launcher. Claim your PK name, show your skin on your own profile and climb the live leaderboard." og="home" path="" mood="pk"></pk-head>
-<link rel="preload" as="image" href="{{B}}img/pk-hero-poster.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="{{B}}img/pk-pose-hero-1400.webp" imagesrcset="{{B}}img/pk-pose-hero-800.webp 627w, {{B}}img/pk-pose-hero-1400.webp 1098w" imagesizes="(max-width: 760px) 78vw, 46vw" type="image/webp" fetchpriority="high">
 </head>
 <body class="p-landing">
 <pk-nav active="home"></pk-nav>
 <main id="main">
 
-<!-- ======== HERO ======== -->
+<!-- ======== HERO: the PK mascot, big ======== -->
 <section class="hx" aria-labelledby="hxTitle">
+  <div class="hx__bg" aria-hidden="true">
+    <span class="hx__spot"></span>
+    <div class="stg stg--hero" id="hxStage" data-stage="hero" data-fit="37" data-fitw="29" data-cy="17.7" data-yaw="0.12">
+      <span class="stg__floor"></span>
+      <span class="hx__skel"><i></i><i></i><i></i></span>
+      <img class="stg__poster" src="{{B}}img/pk-pose-hero-1400.webp" srcset="{{B}}img/pk-pose-hero-800.webp 627w, {{B}}img/pk-pose-hero-1400.webp 1098w" sizes="(max-width: 760px) 78vw, 46vw" alt="" width="1098" height="1400" decoding="async" fetchpriority="high">
+      <canvas class="stg__gl" id="hxGl"></canvas>
+      <span class="hx__load" id="hxLoad"><i></i>Loading 3D</span>
+    </div>
+    <span class="hx__scrim"></span>
+  </div>
   <div class="hx__grid wrap">
     <div class="hx__copy">
       <p class="hx__kick"><span class="tag">PK accounts are open</span><span class="label"><i>PK</i> / Minecraft: Java Edition</span></p>
@@ -20,35 +31,38 @@
         <a class="btn btn--lg btn--ink hx__dl" href="{{B}}download/" data-os-cta><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-os-label>Coming soon</span></a>
       </div>
       <p class="hx__meta"><span data-os-meta>Public download coming soon</span><span class="hx__alt" id="hxAlt">Have a PK name? <a href="{{B}}signin/">Sign in</a></span></p>
-      <ul class="hx__facts" aria-label="PK Launcher in numbers">
-        <li><b>5</b> loaders</li><li><b>13</b> checked FPS mods</li><li><b>11</b> themes</li><li><b>0</b> fake FPS</li>
-      </ul>
     </div>
+  </div>
+  <a class="hx__down" href="#numTitle" aria-label="Scroll to PK Launcher in numbers"><i aria-hidden="true"></i></a>
+</section>
 
-    <div class="hx__side">
-      <div class="hcard">
-        <div class="hx__stage" id="hxStage" aria-hidden="true">
-          <span class="hx__floor"></span>
-          <span class="hx__skel"><i></i><i></i><i></i></span>
-          <img class="hx__poster" src="{{B}}img/pk-hero-poster.webp" alt="" width="560" height="700" decoding="async" fetchpriority="high">
-          <canvas class="hx__gl" id="hxGl"></canvas>
-          <span class="hx__load" id="hxLoad"><i></i>Loading 3D</span>
-          <p class="hx__crown" id="hxCrown">This spot is open</p>
-        </div>
-        <section class="hx__board" aria-labelledby="topTitle">
-          <header class="hx__bar"><h2 id="topTitle">Top 5 · Level</h2><span class="live is-off" id="topLive">Live</span></header>
-          <ol class="lb" id="top5" aria-live="polite" aria-busy="true">
-            <li class="lb__r lb__r--ghost"><span class="lb__n">1</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-            <li class="lb__r lb__r--ghost"><span class="lb__n">2</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-            <li class="lb__r lb__r--ghost"><span class="lb__n">3</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-            <li class="lb__r lb__r--ghost"><span class="lb__n">4</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-            <li class="lb__r lb__r--ghost"><span class="lb__n">5</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-          </ol>
-          <p class="empty" id="topEmpty" hidden></p>
-          <footer class="hx__foot"><span id="topMe" class="is-loading"><i class="spin" aria-hidden="true"></i>Loading the board…</span><a href="{{B}}leaderboard/">Full leaderboard <span aria-hidden="true">→</span></a></footer>
-        </section>
-      </div>
+<!-- ======== NUMBERS ======== -->
+<section class="nums" aria-labelledby="numTitle">
+  <div class="wrap">
+    <h2 class="label rv" id="numTitle"><i>PK</i> / PK Launcher in numbers</h2>
+    <ul class="nums__list" aria-label="PK Launcher in numbers">
+      <li class="rv" style="--i:0"><b data-count="5">5</b><span>loaders</span></li>
+      <li class="rv" style="--i:1"><b data-count="13">13</b><span>checked FPS mods</span></li>
+      <li class="rv" style="--i:2"><b data-count="11">11</b><span>themes</span></li>
+      <li class="rv" style="--i:3"><b data-count="0">0</b><span>fake FPS</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======== TURN: scroll turns the mascot ======== -->
+<section class="turn" id="turn" aria-labelledby="turnTitle">
+  <div class="turn__in">
+    <span class="turn__spot" aria-hidden="true"></span>
+    <div class="stg stg--turn" data-stage="turn" data-fit="40" data-fitw="30" data-cy="17" data-yaw="0" aria-hidden="true">
+      <span class="stg__floor"></span>
+      <img class="stg__poster" src="{{B}}img/pk-pose-turn-1400.webp" srcset="{{B}}img/pk-pose-turn-800.webp 600w, {{B}}img/pk-pose-turn-1400.webp 1050w" sizes="(max-width: 760px) 70vw, 36vw" alt="" width="1050" height="1400" loading="lazy" decoding="async">
     </div>
+    <h2 class="sr" id="turnTitle">One PK account</h2>
+    <ol class="turn__lines">
+      <li class="is-on"><p class="label"><i>01</i></p><b>Your PK name.</b><span>It's yours on the launcher, this site and the board.</span></li>
+      <li><p class="label"><i>02</i></p><b>Your skin, in 3D.</b><span>Show your skin on your own profile.</span></li>
+      <li><p class="label"><i>03</i></p><b>Climb the board.</b><span>Your level, season level and badges show on your profile and on the leaderboard.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -59,12 +73,20 @@
       <div><p class="label"><i>01</i> / Inside the launcher</p><h2 class="d2" id="fxTitle">Built for <em>playing.</em></h2></div>
       <a class="btn btn--line" href="{{B}}about/">Everything PK does <span aria-hidden="true">→</span></a>
     </header>
+    <div class="fx__body">
+    <div class="fx__pose rv" aria-hidden="true">
+      <div class="stg stg--pose" data-stage="pose" data-fit="40" data-fitw="30" data-cy="17" data-yaw="0.9">
+        <span class="stg__floor"></span>
+        <img class="stg__poster" src="{{B}}img/pk-pose-stride-1400.webp" srcset="{{B}}img/pk-pose-stride-800.webp 600w, {{B}}img/pk-pose-stride-1400.webp 1050w" sizes="(max-width: 760px) 60vw, 30vw" alt="" width="1050" height="1400" loading="lazy" decoding="async">
+      </div>
+    </div>
     <ul class="fx__list">
       <li class="fx__it rv" style="--i:0"><a href="{{B}}about/#world"><div class="frame step"><pk-shot name="performance" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>A</i> Boost FPS</span><b>13 mods, checked first</b><span class="fx__line">Matched to your version and loader. Clashes are skipped.</span></a></li>
       <li class="fx__it rv" style="--i:1"><a href="{{B}}about/#world"><div class="frame step"><pk-shot name="rust-home" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>B</i> Rust Edition</span><b>Flip one switch</b><span class="fx__line">Launch plays Horizon, a Rust rewrite by the Horizon Team.</span></a></li>
       <li class="fx__it rv" style="--i:2"><a href="{{B}}about/#slots"><div class="frame step"><pk-shot name="halloween" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>C</i> Themes</span><b>11 looks, 8 animated</b><span class="fx__line">Pick a mood. They sleep while your game runs.</span></a></li>
       <li class="fx__it rv" style="--i:3"><a href="{{B}}about/#slots"><div class="frame step"><pk-shot name="assistant" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>D</i> PK Assistant</span><b>Installs mods for you</b><span class="fx__line">Your own AI key or a local model. Keys stay on your PC.</span></a></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -99,12 +121,37 @@
 <!-- ======== PRESS PLAY ======== -->
 <section class="press" aria-labelledby="pressTitle">
   <div class="press__in rv">
+    <div class="stg stg--press" data-stage="press" data-fit="40" data-fitw="34" data-cy="17" data-yaw="0.25" aria-hidden="true">
+      <img class="stg__poster" src="{{B}}img/pk-pose-wave-1400.webp" srcset="{{B}}img/pk-pose-wave-800.webp 680w, {{B}}img/pk-pose-wave-1400.webp 1190w" sizes="(max-width: 760px) 70vw, 34vw" alt="" width="1190" height="1400" loading="lazy" decoding="async">
+    </div>
     <div class="wrap press__grid">
       <h2 class="d1" id="pressTitle">Your name<br>goes here.</h2>
       <div class="press__side">
         <a class="btn btn--lg btn--ink" href="{{B}}signup/" id="pressMain">Claim your PK name</a>
         <p class="press__fine">Free. Email, a PK name and a password. Email verification comes later, you can use your account right away.</p>
       </div>
+    </div>
+  </div>
+</section>
+<!-- ======== LIVE TOP 5 ======== -->
+<section class="board" aria-labelledby="topTitle">
+  <div class="wrap board__grid">
+    <header class="board__head rv">
+      <p class="label"><i>04</i> / Live leaderboard</p>
+      <h2 class="d2" id="topTitle">Top 5 <em>· Level</em></h2>
+      <p class="lede">The players with the highest PK level right now. Play to climb.</p>
+      <p class="board__meta"><span class="live is-off" id="topLive">Live</span><a class="btn btn--line" href="{{B}}leaderboard/">Full leaderboard <span aria-hidden="true">→</span></a></p>
+    </header>
+    <div class="board__card rv" style="--i:1">
+      <ol class="lb" id="top5" aria-live="polite" aria-busy="true">
+        <li class="lb__r lb__r--ghost"><span class="lb__n">1</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+        <li class="lb__r lb__r--ghost"><span class="lb__n">2</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+        <li class="lb__r lb__r--ghost"><span class="lb__n">3</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+        <li class="lb__r lb__r--ghost"><span class="lb__n">4</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+        <li class="lb__r lb__r--ghost"><span class="lb__n">5</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+      </ol>
+      <p class="empty" id="topEmpty" hidden></p>
+      <footer class="board__foot"><span id="topMe" class="is-loading"><i class="spin" aria-hidden="true"></i>Loading the board…</span></footer>
     </div>
   </div>
 </section>
