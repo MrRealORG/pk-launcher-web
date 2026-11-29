@@ -102,15 +102,30 @@ function bootPlayer() {
 }
 bootPlayer();
 
+/* ---- the light switch: a pull cord on the hero. On by default, the choice is remembered ---- */
+{
+  const btn = $<HTMLButtonElement>('#hxLight')!, root = document.documentElement, hx = $('.hx')!;
+  const paint = () => btn.setAttribute('aria-pressed', String(!root.classList.contains('pk-dark')));
+  hx.classList.add('no-tr'); paint(); requestAnimationFrame(() => requestAnimationFrame(() => hx.classList.remove('no-tr')));
+  let pullT = 0;
+  btn.addEventListener('click', () => {
+    const dark = root.classList.toggle('pk-dark');
+    try { localStorage.setItem('pk-light', dark ? 'off' : 'on'); } catch { /* private mode */ }
+    paint();
+    if (!RM) { btn.classList.add('is-pull'); clearTimeout(pullT); pullT = window.setTimeout(() => btn.classList.remove('is-pull'), 160); }
+  });
+}
+
 /* ---- scroll: hero parallax, the turn section, numbers ---- */
-const copy = $('.hx__copy')!;
+const mark = $('.hx__mark')!;
 const turnYaw = () => (RM ? 0 : Math.PI * 2 * Math.min(1, Math.max(0, (turnP - 0.08) / 0.62)));
 function onScroll() {
   const y = scrollY, vh = innerHeight;
+  document.body.classList.toggle('nav-on', y > vh * 0.55);
   if (!RM) {
     const k = Math.min(1, y / vh);
-    copy.style.transform = `translate3d(0, ${(y * 0.18).toFixed(1)}px, 0)`;
-    copy.style.opacity = String(1 - k * 1.1);
+    mark.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+    mark.style.opacity = String(Math.max(0, 1 - k * 1.4));
     heroStage.style.transform = `translate3d(0, ${(y * 0.1).toFixed(1)}px, 0) scale(${(1 + k * 0.04).toFixed(4)})`;
   }
   const r = turnSec.getBoundingClientRect();
