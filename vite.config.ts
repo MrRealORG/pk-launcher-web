@@ -2,9 +2,9 @@ import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
 import { ACCOUNTS_ENABLED } from './src/config';
 
-// Site lives at https://mrrealorg.github.io/pk-launcher-web/
-const BASE = '/pk-launcher-web/';
-const SITE = 'https://mrrealorg.github.io' + BASE;
+// Site lives at https://pklauncher.xyz/ (Cloudflare Worker pk-web + R2 bucket pk-web)
+const BASE = process.env.PK_BASE ?? '/';
+const SITE = (process.env.PK_ORIGIN ?? 'https://pklauncher.xyz') + BASE;
 
 // Pages: slot = hotbar key. `more` pages live in slot 9's drawer.
 export const PAGES = [
