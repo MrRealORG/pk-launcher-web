@@ -2,38 +2,48 @@
 <html lang="en" data-mood="pk">
 <head>
 <pk-head title="PK Launcher — play, level up, get known" desc="PK Launcher is a free Minecraft: Java Edition launcher. Claim your PK name, show your skin on your own profile and climb the live leaderboard." og="home" path="" mood="pk"></pk-head>
-<link rel="preload" as="image" href="{{B}}img/pk-pose-hero-1400.webp" imagesrcset="{{B}}img/pk-pose-hero-800.webp 627w, {{B}}img/pk-pose-hero-1400.webp 1098w" imagesizes="(max-width: 760px) 78vw, 46vw" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="{{B}}img/pk-pose-hero-1400.webp" imagesrcset="{{B}}img/pk-pose-hero-800.webp 627w, {{B}}img/pk-pose-hero-1400.webp 1098w" imagesizes="(max-width: 760px) 100vw, 62vh" type="image/webp" fetchpriority="high">
+<script>try{if(localStorage.getItem('pk-light')==='off')document.documentElement.classList.add('pk-dark')}catch(e){}</script>
 </head>
 <body class="p-landing">
 <pk-nav active="home"></pk-nav>
 <main id="main">
 
-<!-- ======== HERO: the PK mascot, big ======== -->
+<!-- ======== HERO: one thing. The PK mascot under a light from above ======== -->
 <section class="hx" aria-labelledby="hxTitle">
   <div class="hx__bg" aria-hidden="true">
-    <span class="hx__spot"></span>
+    <span class="hx__dark"></span>
+    <span class="hx__beam"></span>
+    <span class="hx__dusts"><i class="hx__dust"></i><i class="hx__dust hx__dust--b"></i></span>
+    <span class="hx__src"></span>
+    <span class="hx__pool"></span>
     <div class="stg stg--hero" id="hxStage" data-stage="hero" data-fit="37" data-fitw="29" data-cy="17.7" data-yaw="0.12">
-      <span class="stg__floor"></span>
       <span class="hx__skel"><i></i><i></i><i></i></span>
-      <img class="stg__poster" src="{{B}}img/pk-pose-hero-1400.webp" srcset="{{B}}img/pk-pose-hero-800.webp 627w, {{B}}img/pk-pose-hero-1400.webp 1098w" sizes="(max-width: 760px) 78vw, 46vw" alt="" width="1098" height="1400" decoding="async" fetchpriority="high">
+      <img class="stg__poster" src="{{B}}img/pk-pose-hero-1400.webp" srcset="{{B}}img/pk-pose-hero-800.webp 627w, {{B}}img/pk-pose-hero-1400.webp 1098w" sizes="(max-width: 760px) 100vw, 62vh" alt="" width="1098" height="1400" decoding="async" fetchpriority="high">
       <canvas class="stg__gl" id="hxGl"></canvas>
       <span class="hx__load" id="hxLoad"><i></i>Loading 3D</span>
     </div>
     <span class="hx__scrim"></span>
   </div>
-  <div class="hx__grid wrap">
-    <div class="hx__copy">
-      <p class="hx__kick"><span class="tag">PK accounts are open</span><span class="label"><i>PK</i> / Minecraft: Java Edition</span></p>
-      <h1 class="hx__t" id="hxTitle"><span>Play.</span> <span>Level up.</span> <em>Get known.</em></h1>
-      <p class="lede hx__lede">PK Launcher is a free launcher for Minecraft: Java Edition. Claim your PK name, show your skin on your own profile and climb the live leaderboard.</p>
-      <div class="hx__cta">
-        <a class="btn btn--lg" href="{{B}}signup/" id="hxMain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg><span>Sign up free</span></a>
-        <a class="btn btn--lg btn--ink hx__dl" href="{{B}}download/" data-os-cta><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-os-label>Coming soon</span></a>
-      </div>
-      <p class="hx__meta"><span data-os-meta>Public download coming soon</span><span class="hx__alt" id="hxAlt">Have a PK name? <a href="{{B}}signin/">Sign in</a></span></p>
-    </div>
+  <button class="hx__cord" id="hxLight" type="button" aria-pressed="true" aria-label="Spotlight" title="Light on / off"><span class="hx__cord-line" aria-hidden="true"></span><span class="hx__cord-bead" aria-hidden="true"></span><span class="hx__cord-tip" aria-hidden="true"><b>Light</b><em class="hx__cord-on">On</em><em class="hx__cord-off">Off</em></span></button>
+  <div class="hx__mark">
+    <h1 class="hx__wm" id="hxTitle">PK Launcher</h1>
+    <p class="hx__sub">The free launcher for Minecraft: Java Edition</p>
   </div>
-  <a class="hx__down" href="#numTitle" aria-label="Scroll to PK Launcher in numbers"><i aria-hidden="true"></i></a>
+</section>
+
+<!-- ======== INTRO: the words that used to sit in the hero ======== -->
+<section class="intro" aria-labelledby="introTitle">
+  <div class="wrap intro__in">
+    <p class="intro__kick rv"><span class="tag">PK accounts are open</span><span class="label"><i>PK</i> / Minecraft: Java Edition</span></p>
+    <h2 class="intro__t rv" id="introTitle" style="--i:1"><span>Play.</span> <span>Level up.</span> <em>Get known.</em></h2>
+    <p class="lede intro__lede rv" style="--i:2">PK Launcher is a free launcher for Minecraft: Java Edition. Claim your PK name, show your skin on your own profile and climb the live leaderboard.</p>
+    <div class="hx__cta intro__cta rv" style="--i:3">
+      <a class="btn btn--lg" href="{{B}}signup/" id="hxMain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg><span>Sign up free</span></a>
+      <a class="btn btn--lg btn--ink hx__dl" href="{{B}}download/" data-os-cta><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-os-label>Coming soon</span></a>
+    </div>
+    <p class="hx__meta intro__meta rv" style="--i:4"><span data-os-meta>Public download coming soon</span><span class="hx__alt" id="hxAlt">Have a PK name? <a href="{{B}}signin/">Sign in</a></span></p>
+  </div>
 </section>
 
 <!-- ======== NUMBERS ======== -->
