@@ -2,6 +2,7 @@
 <html lang="en" data-mood="pk">
 <head>
 <pk-head title="PK Launcher — play, level up, get known" desc="PK Launcher is a free Minecraft: Java Edition launcher. Claim your PK name, show your skin on your own profile and climb the live leaderboard." og="home" path="" mood="pk"></pk-head>
+<link rel="preload" as="image" href="{{B}}img/pk-hero-poster.webp" type="image/webp" fetchpriority="high">
 </head>
 <body class="p-landing">
 <pk-nav active="home"></pk-nav>
@@ -12,53 +13,57 @@
   <div class="hx__grid wrap">
     <div class="hx__copy">
       <p class="hx__kick"><span class="tag">PK accounts are open</span><span class="label"><i>PK</i> / Minecraft: Java Edition</span></p>
-      <h1 class="px hx__t shade" id="hxTitle"><span>Play.</span> <span>Level up.</span> <em>Get known.</em></h1>
+      <h1 class="hx__t" id="hxTitle"><span>Play.</span> <span>Level up.</span> <em>Get known.</em></h1>
       <p class="lede hx__lede">PK Launcher is a free launcher for Minecraft: Java Edition. Claim your PK name, show your skin on your own profile and climb the live leaderboard.</p>
       <div class="hx__cta">
-        <a class="btn btn--lg" href="{{B}}signup/" id="hxMain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z" fill="currentColor"/></svg><span>Sign up free</span></a>
-        <a class="btn btn--lg btn--ink hx__dl" href="{{B}}download/" data-os-cta><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v8h2V7h2v2h-1v1h-1v1h-1v1H8v-1H7v-1H6V9H5V8H3V7h2v2h2zM2 13h12v2H2z" fill="currentColor"/></svg><span data-os-label>Coming soon</span></a>
+        <a class="btn btn--lg" href="{{B}}signup/" id="hxMain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg><span>Sign up free</span></a>
+        <a class="btn btn--lg btn--ink hx__dl" href="{{B}}download/" data-os-cta><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-os-label>Coming soon</span></a>
       </div>
-      <p class="hx__meta"><span class="px" data-os-meta>Public download coming soon</span><span class="hx__alt" id="hxAlt">Have a PK name? <a href="{{B}}signin/">Sign in</a></span></p>
+      <p class="hx__meta"><span data-os-meta>Public download coming soon</span><span class="hx__alt" id="hxAlt">Have a PK name? <a href="{{B}}signin/">Sign in</a></span></p>
       <ul class="hx__facts" aria-label="PK Launcher in numbers">
-        <li><b class="px">5</b> loaders</li><li><b class="px">13</b> checked FPS mods</li><li><b class="px">11</b> themes</li><li><b class="px">0</b> fake FPS</li>
+        <li><b>5</b> loaders</li><li><b>13</b> checked FPS mods</li><li><b>11</b> themes</li><li><b>0</b> fake FPS</li>
       </ul>
     </div>
 
     <div class="hx__side">
-      <div class="hx__stage" aria-hidden="true">
-        <img class="hx__poster" src="{{B}}img/player-poster.webp" alt="" width="560" height="700" decoding="async" fetchpriority="high">
-        <canvas class="hx__gl" id="hxGl"></canvas>
-        <p class="hx__crown px" id="hxCrown">This spot is open</p>
+      <div class="hcard">
+        <div class="hx__stage" id="hxStage" aria-hidden="true">
+          <span class="hx__floor"></span>
+          <span class="hx__skel"><i></i><i></i><i></i></span>
+          <img class="hx__poster" src="{{B}}img/pk-hero-poster.webp" alt="" width="560" height="700" decoding="async" fetchpriority="high">
+          <canvas class="hx__gl" id="hxGl"></canvas>
+          <span class="hx__load" id="hxLoad"><i></i>Loading 3D</span>
+          <p class="hx__crown" id="hxCrown">This spot is open</p>
+        </div>
+        <section class="hx__board" aria-labelledby="topTitle">
+          <header class="hx__bar"><h2 id="topTitle">Top 5 · Level</h2><span class="live is-off" id="topLive">Live</span></header>
+          <ol class="lb" id="top5" aria-live="polite" aria-busy="true">
+            <li class="lb__r lb__r--ghost"><span class="lb__n">1</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+            <li class="lb__r lb__r--ghost"><span class="lb__n">2</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+            <li class="lb__r lb__r--ghost"><span class="lb__n">3</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+            <li class="lb__r lb__r--ghost"><span class="lb__n">4</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+            <li class="lb__r lb__r--ghost"><span class="lb__n">5</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
+          </ol>
+          <p class="empty" id="topEmpty" hidden></p>
+          <footer class="hx__foot"><span id="topMe" class="is-loading"><i class="spin" aria-hidden="true"></i>Loading the board…</span><a href="{{B}}leaderboard/">Full leaderboard <span aria-hidden="true">→</span></a></footer>
+        </section>
       </div>
-      <section class="panel step hx__board" aria-labelledby="topTitle">
-        <header class="panel__bar"><h2 class="px" id="topTitle">Top 5 · Level</h2><span class="live is-off" id="topLive">Live</span></header>
-        <div class="panel__body"><ol class="lb" id="top5" aria-live="polite">
-          <li class="lb__r lb__r--ghost"><span class="lb__n">1</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-          <li class="lb__r lb__r--ghost"><span class="lb__n">2</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-          <li class="lb__r lb__r--ghost"><span class="lb__n">3</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-          <li class="lb__r lb__r--ghost"><span class="lb__n">4</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-          <li class="lb__r lb__r--ghost"><span class="lb__n">5</span><span class="head"></span><span class="lb__who"><i></i></span><span class="lb__v"><i></i></span></li>
-        </ol></div>
-        <p class="empty" id="topEmpty" hidden></p>
-        <footer class="panel__foot"><span id="topMe">Loading the board…</span><a href="{{B}}leaderboard/">Full leaderboard →</a></footer>
-      </section>
     </div>
   </div>
-  <pk-terrain seed="landing-hero"></pk-terrain>
 </section>
 
 <!-- ======== FEATURES STRIP ======== -->
 <section class="fx" aria-labelledby="fxTitle">
   <div class="wrap">
-    <header class="fx__head">
-      <div><p class="label"><i>01</i> / Inside the launcher</p><h2 class="px d2" id="fxTitle">Built for <em>playing.</em></h2></div>
+    <header class="fx__head rv">
+      <div><p class="label"><i>01</i> / Inside the launcher</p><h2 class="d2" id="fxTitle">Built for <em>playing.</em></h2></div>
       <a class="btn btn--line" href="{{B}}about/">Everything PK does <span aria-hidden="true">→</span></a>
     </header>
     <ul class="fx__list">
-      <li class="fx__it"><a href="{{B}}about/#world"><div class="frame step"><pk-shot name="performance" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>A</i> Boost FPS</span><b class="px">13 mods, checked first</b><span class="fx__line">Matched to your version and loader. Clashes are skipped.</span></a></li>
-      <li class="fx__it"><a href="{{B}}about/#world"><div class="frame step"><pk-shot name="rust-home" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>B</i> Rust Edition</span><b class="px">Flip one switch</b><span class="fx__line">Launch plays Horizon, a Rust rewrite by the Horizon Team.</span></a></li>
-      <li class="fx__it"><a href="{{B}}about/#slots"><div class="frame step"><pk-shot name="halloween" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>C</i> Themes</span><b class="px">11 looks, 8 animated</b><span class="fx__line">Pick a mood. They sleep while your game runs.</span></a></li>
-      <li class="fx__it"><a href="{{B}}about/#slots"><div class="frame step"><pk-shot name="assistant" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>D</i> PK Assistant</span><b class="px">Installs mods for you</b><span class="fx__line">Your own AI key or a local model. Keys stay on your PC.</span></a></li>
+      <li class="fx__it rv" style="--i:0"><a href="{{B}}about/#world"><div class="frame step"><pk-shot name="performance" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>A</i> Boost FPS</span><b>13 mods, checked first</b><span class="fx__line">Matched to your version and loader. Clashes are skipped.</span></a></li>
+      <li class="fx__it rv" style="--i:1"><a href="{{B}}about/#world"><div class="frame step"><pk-shot name="rust-home" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>B</i> Rust Edition</span><b>Flip one switch</b><span class="fx__line">Launch plays Horizon, a Rust rewrite by the Horizon Team.</span></a></li>
+      <li class="fx__it rv" style="--i:2"><a href="{{B}}about/#slots"><div class="frame step"><pk-shot name="halloween" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>C</i> Themes</span><b>11 looks, 8 animated</b><span class="fx__line">Pick a mood. They sleep while your game runs.</span></a></li>
+      <li class="fx__it rv" style="--i:3"><a href="{{B}}about/#slots"><div class="frame step"><pk-shot name="assistant" alt="" sizes="(max-width: 800px) 80vw, 25vw"></pk-shot></div><span class="label"><i>D</i> PK Assistant</span><b>Installs mods for you</b><span class="fx__line">Your own AI key or a local model. Keys stay on your PC.</span></a></li>
     </ul>
   </div>
 </section>
@@ -66,15 +71,15 @@
 <!-- ======== ROAD TO THE BOARD ======== -->
 <section class="road" aria-labelledby="roadTitle">
   <div class="wrap">
-    <header class="fx__head">
-      <div><p class="label"><i>02</i> / Your first session</p><h2 class="px d2" id="roadTitle">Zero to <em>the board.</em></h2></div>
+    <header class="fx__head rv">
+      <div><p class="label"><i>02</i> / Your first session</p><h2 class="d2" id="roadTitle">Zero to <em>the board.</em></h2></div>
       <a class="btn btn--line" href="{{B}}play/">How to play <span aria-hidden="true">→</span></a>
     </header>
     <ol class="road__list">
-      <li class="road__it" data-step="account"><span class="road__n px">01</span><b class="px">Claim your name</b><p>Pick a PK name with your email and a password. It's yours on the launcher, this site and the board.</p><a class="road__go px" href="{{B}}signup/" data-road-link>Sign up →</a></li>
-      <li class="road__it"><span class="road__n px">02</span><b class="px">Get the launcher</b><p>Free for Windows 10 and 11. The button switches on the moment the public build is out.</p><a class="road__go px" href="{{B}}download/">Download →</a></li>
-      <li class="road__it"><span class="road__n px">03</span><b class="px">Sign in with Microsoft</b><p>The launcher checks you own Minecraft: Java Edition. Your Microsoft password only goes to Microsoft.</p><a class="road__go px" href="{{B}}docs/">Docs →</a></li>
-      <li class="road__it"><span class="road__n px">04</span><b class="px">Climb</b><p>Your level, season level and badges show on your profile and on the leaderboard.</p><a class="road__go px" href="{{B}}leaderboard/">Leaderboard →</a></li>
+      <li class="road__it rv" style="--i:0" data-step="account"><span class="road__n">01</span><b>Claim your name</b><p>Pick a PK name with your email and a password. It's yours on the launcher, this site and the board.</p><a class="road__go" href="{{B}}signup/" data-road-link>Sign up →</a></li>
+      <li class="road__it rv" style="--i:1"><span class="road__n">02</span><b>Get the launcher</b><p>Free for Windows 10 and 11. The button switches on the moment the public build is out.</p><a class="road__go" href="{{B}}download/">Download →</a></li>
+      <li class="road__it rv" style="--i:2"><span class="road__n">03</span><b>Sign in with Microsoft</b><p>The launcher checks you own Minecraft: Java Edition. Your Microsoft password only goes to Microsoft.</p><a class="road__go" href="{{B}}docs/">Docs →</a></li>
+      <li class="road__it rv" style="--i:3"><span class="road__n">04</span><b>Climb</b><p>Your level, season level and badges show on your profile and on the leaderboard.</p><a class="road__go" href="{{B}}leaderboard/">Leaderboard →</a></li>
     </ol>
   </div>
 </section>
@@ -82,21 +87,20 @@
 <!-- ======== ROLES ======== -->
 <section class="ranks" aria-labelledby="ranksTitle">
   <div class="wrap ranks__grid">
-    <header>
+    <header class="rv">
       <p class="label"><i>03</i> / Roles</p>
-      <h2 class="px d2" id="ranksTitle">Know who's <em>who.</em></h2>
+      <h2 class="d2" id="ranksTitle">Know who's <em>who.</em></h2>
       <p class="lede">Every name on PK wears its role, on profiles, on the board and in the launcher.</p>
     </header>
-    <ul class="ranks__list" id="roleList"></ul>
+    <ul class="ranks__list rv" id="roleList"></ul>
   </div>
 </section>
 
 <!-- ======== PRESS PLAY ======== -->
 <section class="press" aria-labelledby="pressTitle">
-  <pk-terrain seed="press-top"></pk-terrain>
-  <div class="press__in">
+  <div class="press__in rv">
     <div class="wrap press__grid">
-      <h2 class="px d1" id="pressTitle">Your name<br>goes here.</h2>
+      <h2 class="d1" id="pressTitle">Your name<br>goes here.</h2>
       <div class="press__side">
         <a class="btn btn--lg btn--ink" href="{{B}}signup/" id="pressMain">Claim your PK name</a>
         <p class="press__fine">Free. Email, a PK name and a password. Email verification comes later, you can use your account right away.</p>
