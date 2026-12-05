@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-mood="pk">
 <head>
-<pk-head title="PK Launcher — play, level up, get known" desc="PK Launcher is a free Minecraft: Java Edition launcher. Claim your PK name, show your skin on your own profile and climb the live leaderboard." og="home" path="" mood="pk"></pk-head>
+<pk-head title="PK Launcher — play, level up, get known" desc="PK Launcher is a free Minecraft: Java Edition launcher. Claim your PK name, show your skin on your own profile and climb the live leaderboard." og="home" path="" mood="pk" api></pk-head>
 <link rel="preload" as="image" href="{{B}}img/pk-pose-hero-1400.webp" imagesrcset="{{B}}img/pk-pose-hero-800.webp 627w, {{B}}img/pk-pose-hero-1400.webp 1098w" imagesizes="(max-width: 760px) 100vw, 62vh" type="image/webp" fetchpriority="high">
 <script>try{if(localStorage.getItem('pk-light')==='off')document.documentElement.classList.add('pk-dark')}catch(e){}</script>
 </head>
@@ -100,16 +100,34 @@
   </div>
 </section>
 
+<!-- ======== COMING NEXT ======== -->
+<section class="road nxt" aria-labelledby="nxtTitle">
+  <div class="wrap">
+    <header class="fx__head rv">
+      <div><p class="label"><i>02</i> / On the way</p><h2 class="d2" id="nxtTitle">What's <em>next.</em></h2></div>
+      <a class="btn btn--line" href="{{B}}changelog/#roadmap">Roadmap <span aria-hidden="true">→</span></a>
+    </header>
+    <ul class="nxt__list">
+      <li class="nxt__it rv" style="--i:0"><span class="tag tag--soon">Coming soon</span><b>Studio</b><p>Record clips while you play and cut them for Shorts in a timeline editor.</p></li>
+      <li class="nxt__it rv" style="--i:1"><span class="tag tag--soon">Coming soon</span><b>PK Client</b><p>An in-game PK menu: names and roles over players, a party HUD, synced settings.</p></li>
+      <li class="nxt__it rv" style="--i:2"><span class="tag tag--soon">Coming soon</span><b>Chat, calls &amp; party</b><p>Party up to five, chat and call inside the launcher, on any server.</p></li>
+      <li class="nxt__it rv" style="--i:0"><span class="tag tag--soon">Coming soon</span><b>AI modpack builder</b><p>Describe a pack. PK Assistant picks the mods, checks clashes and asks first.</p></li>
+      <li class="nxt__it rv" style="--i:1"><span class="tag tag--soon">Coming soon</span><b>Light mode</b><p>A light look, plus five new animated packs for the Theme Store.</p></li>
+      <li class="nxt__it nxt__it--now rv" style="--i:2"><span class="tag">In 1.4.0</span><b>Mod install</b><p>Install mods from Modrinth into any instance, or ask PK Assistant to.</p></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ======== ROAD TO THE BOARD ======== -->
 <section class="road" aria-labelledby="roadTitle">
   <div class="wrap">
     <header class="fx__head rv">
-      <div><p class="label"><i>02</i> / Your first session</p><h2 class="d2" id="roadTitle">Zero to <em>the board.</em></h2></div>
+      <div><p class="label"><i>03</i> / Your first session</p><h2 class="d2" id="roadTitle">Zero to <em>the board.</em></h2></div>
       <a class="btn btn--line" href="{{B}}play/">How to play <span aria-hidden="true">→</span></a>
     </header>
     <ol class="road__list">
       <li class="road__it rv" style="--i:0" data-step="account"><span class="road__n">01</span><b>Claim your name</b><p>Pick a PK name with your email and a password. It's yours on the launcher, this site and the board.</p><a class="road__go" href="{{B}}signup/" data-road-link>Sign up →</a></li>
-      <li class="road__it rv" style="--i:1"><span class="road__n">02</span><b>Get the launcher</b><p>Free for Windows 10 and 11. The button switches on the moment the public build is out.</p><a class="road__go" href="{{B}}download/">Download →</a></li>
+      <li class="road__it rv" style="--i:1"><span class="road__n">02</span><b>Get the launcher</b><p>Free for Windows 10 and 11. The button switches on the moment the public build is out.</p><a class="road__go" href="{{B}}download/">Download: coming soon →</a></li>
       <li class="road__it rv" style="--i:2"><span class="road__n">03</span><b>Sign in with Microsoft</b><p>The launcher checks you own Minecraft: Java Edition. Your Microsoft password only goes to Microsoft.</p><a class="road__go" href="{{B}}docs/">Docs →</a></li>
       <li class="road__it rv" style="--i:3"><span class="road__n">04</span><b>Climb</b><p>Your level, season level and badges show on your profile and on the leaderboard.</p><a class="road__go" href="{{B}}leaderboard/">Leaderboard →</a></li>
     </ol>
@@ -120,7 +138,7 @@
 <section class="ranks" aria-labelledby="ranksTitle">
   <div class="wrap ranks__grid">
     <header class="rv">
-      <p class="label"><i>03</i> / Roles</p>
+      <p class="label"><i>04</i> / Roles</p>
       <h2 class="d2" id="ranksTitle">Know who's <em>who.</em></h2>
       <p class="lede">Every name on PK wears its role, on profiles, on the board and in the launcher.</p>
     </header>

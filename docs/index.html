@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-mood="ocean">
 <head>
-<pk-head title="Docs & FAQ — PK Launcher" desc="Answers about PK Launcher: getting started, Boost FPS and performance, Rust Edition and its logs, accounts and AI keys, troubleshooting and platforms." og="docs" path="docs/" mood="ocean"></pk-head>
+<pk-head title="Docs & FAQ: help with PK Launcher" desc="Answers about PK Launcher: getting started, Boost FPS and performance, Rust Edition and its logs, accounts and AI keys, troubleshooting and platforms." og="docs" path="docs/" mood="ocean"></pk-head>
 </head>
 <body class="p-docs">
 <pk-nav active="docs"></pk-nav>
@@ -21,7 +21,7 @@
       <input id="q" type="search" placeholder="Search, e.g. logs" autocomplete="off" spellcheck="false">
     </label>
     <nav class="docs__toc" aria-label="Topics">
-      <a href="#start">Getting started</a><a href="#perf">Performance</a><a href="#rust">Rust Edition</a><a href="#acct">Accounts &amp; privacy</a><a href="#trouble">Troubleshooting</a><a href="#plat">Platforms</a>
+      <a href="#start">Getting started</a><a href="#perf">Performance</a><a href="#rust">Rust Edition</a><a href="#acct">Accounts &amp; privacy</a><a href="#trouble">Troubleshooting</a><a href="#next">What's coming</a><a href="#plat">Platforms</a>
     </nav>
     <p class="docs__count label" id="qCount" aria-live="polite"></p>
   </aside>
@@ -29,7 +29,8 @@
     <section id="start" class="grp"><h2 class="px d4">Getting started</h2>
       <details><summary>Is PK Launcher free?</summary><p>Yes, the launcher is free to download and use. A Theme Store with free and paid PK Pro packs is coming later. Everything on this site that isn't marked “Coming soon” is in the free launcher.</p></details>
       <details><summary>Do I need to own Minecraft?</summary><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition. Rust Edition checks this too, before every prepare and every start.</p></details>
-      <details><summary>How do I get going?</summary><p>Download the Windows installer, run it, and sign in with your Microsoft account. Then press <b>Create instance</b>, pick a version and a start (Performance, Vanilla, Modded or Rust Edition), and press Launch. The launcher fetches Java and the game files itself.</p></details>
+      <details><summary>Where can I download PK Launcher?</summary><p>Not yet. The first public Windows build is coming soon, and the <a href="{{B}}download/">Download</a> page switches on by itself the moment it is out. Until then you can <a href="{{B}}signup/">claim your PK name</a> and see the <a href="{{B}}leaderboard/">leaderboard</a>.</p></details>
+      <details><summary>How do I get going?</summary><p>Once the public build is out: download the Windows installer, run it, and sign in with your Microsoft account. Then press <b>Create instance</b>, pick a version and a start (Performance, Vanilla, Modded or Rust Edition), and press Launch. The launcher fetches Java and the game files itself.</p></details>
       <details><summary>Can I bring my worlds and modpacks from another launcher?</summary><p>Yes. <b>Detected on this PC</b> finds installs from the vanilla launcher, TLauncher, Prism, MultiMC, CurseForge, Modrinth App, ATLauncher and GDLauncher. Import &amp; play, or recreate the same setup. The scan only reads.</p></details>
     </section>
     <section id="perf" class="grp"><h2 class="px d4">Performance</h2>
@@ -53,6 +54,14 @@
       <details><summary>Dictation or the microphone doesn't work</summary><p>Check Windows Settings › Privacy › Microphone first. Then open Settings › Sound &amp; Voice in the launcher, pick your microphone and press <b>Test microphone</b>: the level meter shows whether sound arrives, and errors say what's wrong.</p></details>
       <details><summary>I can't click anything in the launcher</summary><p>That was a bug in early Windows builds, fixed in 1.1.0. Update to the latest version.</p></details>
       <details><summary>Where do I report a bug?</summary><p>On the <a href="{{B}}report-a-bug/">Report a bug</a> page. It builds a GitHub issue for you; nothing is sent until you submit it there.</p></details>
+    </section>
+    <section id="next" class="grp"><h2 class="px d4">What's coming</h2>
+      <details><summary>What is PK Studio?</summary><p>Coming soon. A place in the launcher to record clips while you play and cut them in a timeline editor with sounds, captions and a Shorts mode. It is built and being tested; it isn't in a public release.</p></details>
+      <details><summary>What is PK Client?</summary><p>Coming soon. An optional Fabric mod with an in-game PK menu: PK names and roles over players, a party HUD and settings that sync with the launcher. It talks only to the launcher on your own PC.</p></details>
+      <details><summary>Will there be chat, voice calls and parties?</summary><p>Yes, coming soon. Parties of up to five, chat and DMs with your PK friends, and voice calls inside the launcher so they work on any server and version. The web app will share the same friends and chat.</p></details>
+      <details><summary>Can PK Assistant build a whole modpack?</summary><p>Not yet; an AI modpack builder is coming soon. Today PK Assistant installs the mods you ask for, matched to your version and loader on Modrinth, and asks before it installs anything.</p></details>
+      <details><summary>Is there a light mode?</summary><p>Not yet. A light look is planned, alongside five more animated packs for the Theme Store. Today there are eleven built-in looks, eight of them animated, all dark.</p></details>
+      <details><summary>Where can I see what's planned?</summary><p>On the <a href="{{B}}changelog/#roadmap">Changelog &amp; roadmap</a> page. Everything there that isn't released is marked Coming soon.</p></details>
     </section>
     <section id="plat" class="grp"><h2 class="px d4">Platforms</h2>
       <details><summary>When are macOS, Linux and Android coming?</summary><p>They're in progress: Linux and macOS builds already pass in CI. Builds will show up on GitHub Releases when they're ready, and the <a href="{{B}}download/">Download</a> page switches their buttons on by itself.</p></details>

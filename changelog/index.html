@@ -1,21 +1,40 @@
 <!doctype html>
 <html lang="en" data-mood="halloween">
 <head>
-<pk-head title="Changelog — PK Launcher" desc="Every PK Launcher release, newest on top: what is being tested now, 1.4.0's FPS work and Rust Edition v2, animated themes in 1.3.0, the new UI in 1.2.0 and the 1.1.0 overhaul." og="changelog" path="changelog/" mood="halloween"></pk-head>
+<pk-head title="Changelog & roadmap — PK Launcher" desc="The PK Launcher roadmap (Studio, PK Client, chat and calls, AI modpack builder, light mode) and every release, newest on top: 1.4.0's FPS work and Rust Edition v2, animated themes in 1.3.0, the new UI in 1.2.0 and the 1.1.0 overhaul." og="changelog" path="changelog/" mood="halloween"></pk-head>
 </head>
 <body class="p-log">
 <pk-nav active="changelog"></pk-nav>
 <main id="main">
 <header class="phero wrap">
-  <div class="phero__kick"><span class="label"><i>09</i> / Changelog</span></div>
+  <div class="phero__kick"><span class="label"><i>09</i> / Changelog &amp; roadmap</span></div>
   <div class="phero__row">
     <h1 class="px d1 shade rv">Dig <em>down.</em></h1>
-    <p class="lede rv" style="--i:1">Every release is a layer. The newest sits on the surface, and the deeper you scroll the older it gets. Full notes for each build are on <a data-releases href="https://github.com/MrRealORG/PK-Launcher/releases/latest" rel="noopener">GitHub Releases</a>.</p>
+    <p class="lede rv" style="--i:1">Every release is a layer. The newest sits on the surface, and the deeper you scroll the older it gets. Full notes will be on GitHub Releases once the first public build is out.</p>
   </div>
 </header>
 
 <div class="strata">
-  <div class="sv" style="--t1:#7A4FA0;--tb:#241529;--t3:#3A2240;--t4:#FF8A1F"><pk-terrain seed="s0"></pk-terrain></div>
+  <div class="sv" style="--t1:#3B5B8C;--tb:#1A2236;--t3:#26324F;--t4:#8FD3FF"><pk-terrain seed="sky" flip></pk-terrain></div>
+  <section class="stratum" id="roadmap" style="--sb:#1A2236" aria-labelledby="v-road">
+    <div class="wrap stratum__in">
+      <div class="stratum__depth"><span class="px">Sky</span><span class="label">Roadmap</span></div>
+      <div class="stratum__body">
+        <h2 class="px d3" id="v-road">Roadmap <span class="tag tag--soon">Coming soon</span></h2>
+        <p class="stratum__lede">What is being built, in no fixed order and with no dates promised. Nothing here is in a public release yet.</p>
+        <ul>
+          <li><b>Public download</b> for Windows 10 and 11, then Linux (AppImage, .deb) and macOS (universal .dmg).</li>
+          <li><b>Studio:</b> record clips while you play, cut them in a timeline editor with sounds and captions, and export for Shorts.</li>
+          <li><b>PK Client:</b> an optional Fabric mod with an in-game PK menu, PK names and roles over players, a party HUD and settings synced with the launcher.</li>
+          <li><b>Chat, calls &amp; party:</b> parties of up to five, chat and DMs, and voice calls inside the launcher. The same friends and chat in the web app.</li>
+          <li><b>AI modpack builder:</b> describe a pack and PK Assistant picks the mods, checks clashes and asks before installing.</li>
+          <li><b>Light mode</b> and the <b>Theme Store</b> with five new animated packs. Payments aren't live.</li>
+          <li><b>Lobby</b> with your own 3D player, <b>Play Together</b> without port forwarding, and Android apps.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="sv" style="--t1:#7A4FA0;--tb:#241529;--t3:#3A2240;--t4:#FF8A1F;background:#1A2236"><pk-terrain seed="s0"></pk-terrain></div>
   <section class="stratum" style="--sb:#241529" aria-labelledby="v-next">
     <div class="wrap stratum__in">
       <div class="stratum__depth"><span class="px">Surface</span><span class="label">Being tested</span></div>

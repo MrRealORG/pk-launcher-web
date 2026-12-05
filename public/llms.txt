@@ -1,0 +1,30 @@
+# PK Launcher
+
+> PK Launcher is a free desktop launcher for Minecraft: Java Edition, made by Team RealHackers. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft. Playing needs a Microsoft account that owns Minecraft: Java Edition.
+
+Status (December 2026): there is no public download yet. The Windows 10/11 build (version 1.4.0) is being prepared for a public release; Linux, macOS and Android are coming soon. PK accounts (a PK name, a profile with your skin and a spot on the leaderboard) are open on this site.
+
+In the launcher (1.4.0): Boost FPS with 13 performance mods checked on Modrinth for your version and loader; frame pacing and a Java runtime picker; two-click instances for Fabric, Forge, NeoForge, Quilt and vanilla; import from 8 other launchers; mod install from Modrinth; PK Assistant, an AI agent that reads your instance and installs mods with your approval (bring your own key or a local model); eleven built-in themes, eight animated; a 3D skin studio; stats and quests; Rust Edition, which launches Horizon (a Rust rewrite of Minecraft: Java Edition by the Horizon Team).
+
+Coming soon (not in a public release): Studio (record and edit clips), PK Client (an optional in-game menu mod), chat, voice calls and parties, an AI modpack builder, a light mode and the Theme Store, a 3D lobby, Play Together, Linux/macOS/Android builds.
+
+## Pages
+
+- [Home](https://pklauncher.xyz/): what PK Launcher is, the live top 5 and what is coming next
+- [About](https://pklauncher.xyz/about/): the full overview, comparison and quick answers
+- [Features](https://pklauncher.xyz/features/): everything in 1.4.0, plus what is being built
+- [Download](https://pklauncher.xyz/download/): download status (coming soon) and system requirements
+- [Rust Edition](https://pklauncher.xyz/rust-edition/): how PK Launcher plays Horizon
+- [Themes](https://pklauncher.xyz/themes/): the built-in looks
+- [Multiplayer](https://pklauncher.xyz/multiplayer/): servers, friends and party
+- [AI & MCP](https://pklauncher.xyz/ai/): PK Assistant, providers and keys
+- [Mobile](https://pklauncher.xyz/mobile/): the planned Android apps
+- [Changelog & roadmap](https://pklauncher.xyz/changelog/): every release and what is planned
+- [Docs & FAQ](https://pklauncher.xyz/docs/): answers, logs and how-tos
+- [Leaderboard](https://pklauncher.xyz/leaderboard/): top PK players
+- [Play](https://pklauncher.xyz/play/): how to start
+- [Report a bug](https://pklauncher.xyz/report-a-bug/)
+
+## Optional
+
+- [Sitemap](https://pklauncher.xyz/sitemap.xml)

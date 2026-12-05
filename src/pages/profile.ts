@@ -1,5 +1,5 @@
 import { $, reduced } from '../shared';
-import { SKIN_API } from '../config';
+import { mcSkin } from '../social/mcskin';
 import { pk, type Profile, type Me } from '../sdk/pk';
 import { roleBadge, nf, hours, joined, esc, skinFor, accountsOn, profileUrl, DEFAULT_SKIN } from '../social/social';
 import '../inner.css';
@@ -130,10 +130,11 @@ if (isMe) {
       const r = await pk.me();
       if (!r.ok) { if (r.code === 'unauthorized') location.href = `${B}signin/?next=me/`; return; }
       pk.remember(r.data); paintMe(r.data);
-      const mcSkin = r.data.minecraft?.[0]?.skinUrl || (r.data.mcName ? SKIN_API.replace('{name}', encodeURIComponent(r.data.mcName)) : null);
+      const byName = r.data.mcName ? await mcSkin(r.data.mcName) : null;
+      const mcSkinUrl = r.data.minecraft?.[0]?.skinUrl || byName?.url || null;
       const pr = await pk.profile(r.data.username);
-      if (pr.ok) { paintProfile(pr.data); baseSkin = await skinFor(pr.data.skinUrl || r.data.skinUrl || mcSkin); }
-      else baseSkin = await skinFor(r.data.skinUrl || mcSkin);
+      if (pr.ok) { paintProfile(pr.data); baseSkin = await skinFor(pr.data.skinUrl || r.data.skinUrl || mcSkinUrl); }
+      else baseSkin = await skinFor(r.data.skinUrl || mcSkinUrl);
       if (!pr.ok && pr.code === 'soon') { lv.hidden = false; }
       show(baseSkin);
     })();
@@ -145,9 +146,11 @@ if (isMe) {
       const n = ($<HTMLInputElement>('#skinName')!.value || '').trim();
       if (!/^[A-Za-z0-9_]{3,16}$/.test(n)) { skinMsg.textContent = 'Minecraft names are 3 to 16 letters, numbers or _.'; return; }
       skinMsg.textContent = 'Loading…';
-      const url = SKIN_API.replace('{name}', encodeURIComponent(n));
+      const found = await mcSkin(n);
+      if (found.missing) { skinMsg.textContent = `No Minecraft: Java Edition player is called ${n}.`; return; }
+      const url = found.url;
       const ok = (await skinFor(url)) === url;
-      if (!ok) { skinMsg.textContent = `Couldn't load a skin for ${n}.`; return; }
+      if (!ok) { skinMsg.textContent = `Couldn't load a skin for ${n}. Try again in a moment.`; return; }
       await show(url); skinMsg.textContent = `Previewing ${n}'s skin. Only you see this.`;
       player?.gesture('wave');
     });

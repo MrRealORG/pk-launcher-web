@@ -1,3 +1,4 @@
+import { fastGL } from '../gpu';
 import { $, reduced } from '../shared';
 import { paintCTAs, loadRelease } from '../downloads';
 import { pk, ROLES, type BoardEntry } from '../sdk/pk';
@@ -77,6 +78,8 @@ function pick() {
 const sio = new IntersectionObserver((es) => { es.forEach((e) => ratios.set(e.target as HTMLElement, e.intersectionRatio)); pick(); }, { threshold: [0, 0.15, 0.3, 0.5, 0.7, 0.9, 1] });
 
 function bootPlayer() {
+  // Software-drawn WebGL (no usable GPU) or Save-Data: keep the posters, which show the same mascot.
+  if (!fastGL()) { stages.forEach((st) => st.classList.add('gl-off')); return; }
   const go = async () => {
     try {
       const { createPlayer } = await import('../hero/player');

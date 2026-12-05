@@ -1,6 +1,7 @@
 /* v4 social layer: role badges, player heads, number formats and the account chip in the top bar.
  * Imported by shared.ts, so it runs on every page. No DOM helpers from shared (avoids a cycle). */
 import './social.css';
+import { mcSkin } from './mcskin';
 import { ACCOUNTS_ENABLED } from '../config';
 import { pk, normRole, absUrl, toMs, type Role, type Board } from '../sdk/pk';
 
@@ -100,7 +101,8 @@ function chip() {
     const u = pk.session()?.user; if (!u) return;
     who.innerHTML = `<details class="who__menu"><summary class="who__me" aria-label="Your account: ${esc(u.username)}"><span class="who__h"></span><b class="px">${esc(u.username)}</b>${roleBadge(u.role, { quiet: true })}</summary>
       <div class="who__pop step"><a href="${B}me/">Your profile</a><a href="${profileUrl(u.username)}">Public page</a><a href="${B}leaderboard/">Leaderboard</a><a href="${B}account/settings/">Settings</a><button type="button" data-signout>Sign out</button></div></details>`;
-    who.querySelector('.who__h')!.append(head(u.skinUrl || (u.mcName ? `https://minotar.net/skin/${encodeURIComponent(u.mcName)}` : null)));
+    const h = head(u.skinUrl || null); who.querySelector('.who__h')!.append(h);
+    if (!u.skinUrl && u.mcName) mcSkin(u.mcName).then((m) => { if (m.url) paintHead(h, m.url); });
     who.querySelector('[data-signout]')!.addEventListener('click', () => { pk.logout(); location.href = B; });
     const d = who.querySelector('details')!;
     document.addEventListener('click', (e) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });

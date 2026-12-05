@@ -72,7 +72,7 @@ html:has(.p-landing) { background: #0B0B0E; }
 
 /* ---- page intro: a short fade-up, transform/opacity only ---- */
 @keyframes hx-in { from { opacity: 0; transform: translateY(18px); } }
-@keyframes hx-stage { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+@keyframes hx-stage { from { transform: translateY(24px) scale(.97); } }
 @keyframes hx-fade { from { opacity: 0; } }
 .js .p-landing .hx__mark { animation: hx-in 1.1s var(--ez) .25s both; }
 .js .p-landing .hx__beam, .js .p-landing .hx__src { animation: hx-fade 1.6s var(--ez) both; }
@@ -81,7 +81,7 @@ html:has(.p-landing) { background: #0B0B0E; }
 /* ---- stages: a poster image, and the one live 3D canvas when it is here ---- */
 .p-landing .stg { position: absolute; pointer-events: none; }
 .p-landing .stg__poster, .p-landing .stg__gl { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 50%; }
-.p-landing .stg__poster { opacity: 0; transition: opacity .6s var(--ez); }
+.p-landing .stg__poster { opacity: 1; transition: opacity .6s var(--ez); }
 .p-landing .stg.is-poster .stg__poster { opacity: 1; }
 .p-landing .stg__gl { opacity: 0; transition: opacity .55s var(--ez); pointer-events: auto; cursor: pointer; }
 .p-landing .stg.gl-on .stg__gl { opacity: 1; }
@@ -294,6 +294,15 @@ html:has(.p-landing) { background: #0B0B0E; }
 .p-landing .fx__it b { font-size: 19px; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; transition: color .2s; }
 .p-landing .fx__it a:hover b { color: var(--ink); }
 .p-landing .fx__line { color: var(--mute); font-size: 15px; line-height: 1.5; }
+
+/* coming next */
+.p-landing .nxt__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.p-landing .nxt__it { display: grid; align-content: start; justify-items: start; gap: 10px; padding: 26px; border-radius: var(--r); background: var(--card); box-shadow: var(--sh), 0 0 0 1px var(--hair); }
+.p-landing .nxt__it b { font-size: 20px; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; margin-top: 6px; }
+.p-landing .nxt__it p { margin: 0; color: var(--mute); font-size: 15px; line-height: 1.55; }
+.p-landing .nxt__it--now { box-shadow: var(--sh), inset 0 0 0 1px rgba(242,51,63,.55); }
+@media (max-width: 900px) { .p-landing .nxt__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .p-landing .nxt__list { grid-template-columns: 1fr; gap: 14px; } }
 
 /* road */
 .p-landing .road__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }

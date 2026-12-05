@@ -1,0 +1,6 @@
+# PK Launcher: https://pklauncher.xyz
+User-agent: *
+Allow: /
+# Account pages carry noindex; they stay crawlable so search engines can see it.
+
+Sitemap: https://pklauncher.xyz/sitemap.xml
