@@ -1,6 +1,8 @@
 import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
-import { ACCOUNTS_ENABLED } from './src/config';
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { ACCOUNTS_ENABLED, DOWNLOAD_URL, VERSION } from './src/config';
 
 // Site lives at https://pklauncher.xyz/ (Cloudflare Worker pk-web + R2 bucket pk-web)
 const BASE = process.env.PK_BASE ?? '/';
@@ -15,11 +17,11 @@ export const PAGES = [
   { id: 'features', path: 'features/', label: 'Features', short: 'Features', slot: 5, desc: '' },
   { id: 'rust', path: 'rust-edition/', label: 'Rust Edition', short: 'Rust', slot: 6, desc: '' },
   { id: 'themes', path: 'themes/', label: 'Themes', short: 'Themes', slot: 7, desc: '' },
-  { id: 'download', path: 'download/', label: 'Download', short: 'Get it', slot: 8, desc: '' },
+  { id: 'download', path: 'download/', label: 'Download (soon)', short: 'Soon', slot: 8, desc: '' },
   { id: 'multiplayer', path: 'multiplayer/', label: 'Multiplayer', short: 'Servers', slot: 9, desc: 'Servers, LAN and quick join' },
   { id: 'ai', path: 'ai/', label: 'AI & MCP', short: 'AI', slot: 9, desc: 'PK Assistant and MCP' },
   { id: 'mobile', path: 'mobile/', label: 'Mobile', short: 'Mobile', slot: 9, desc: 'The Android companion' },
-  { id: 'changelog', path: 'changelog/', label: 'Changelog', short: 'Changelog', slot: 9, desc: 'Every release, newest first' },
+  { id: 'changelog', path: 'changelog/', label: 'Changelog & roadmap', short: 'Roadmap', slot: 9, desc: 'What shipped and what is next' },
   { id: 'docs', path: 'docs/', label: 'Docs & FAQ', short: 'Docs', slot: 9, desc: 'Answers, logs and how-tos' },
   { id: 'bug', path: 'report-a-bug/', label: 'Report a bug', short: 'Bug', slot: 9, desc: 'Tell us what broke' },
 ];
@@ -44,33 +46,82 @@ const MOOD_COLOR: Record<string, string> = {
   end: '#0C0A16', halloween: '#130B12', mesa: '#1A0F0B', ocean: '#06161F', nether: '#170707',
 };
 
+const ORG = { '@type': 'Organization', '@id': `${SITE}#org`, name: 'Team RealHackers', url: SITE, logo: `${SITE}img/icon-512.png`, sameAs: ['https://github.com/MrRealORG'] };
+const APP = {
+  '@type': 'SoftwareApplication', '@id': `${SITE}#app`, name: 'PK Launcher', url: SITE,
+  description: 'A free launcher for Minecraft: Java Edition with checked performance mods, animated themes, an AI assistant that installs mods, and Rust Edition powered by Horizon. Not an official Minecraft product.',
+  applicationCategory: 'GameApplication', applicationSubCategory: 'Game launcher', operatingSystem: 'Windows 10, Windows 11',
+  softwareVersion: VERSION, isAccessibleForFree: true, image: `${SITE}img/og/home.png`,
+  screenshot: [`${SITE}img/home-1440.webp`, `${SITE}img/performance-1440.webp`, `${SITE}img/assistant-1440.webp`],
+  releaseNotes: `${SITE}changelog/`, publisher: { '@id': `${SITE}#org` }, author: { '@id': `${SITE}#org` },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: DOWNLOAD_URL ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' },
+};
+const SITE_LD = { '@type': 'WebSite', '@id': `${SITE}#site`, name: 'PK Launcher', url: SITE, inLanguage: 'en', publisher: { '@id': `${SITE}#org` } };
+const APP_PAGES = new Set(['', 'about/', 'download/', 'features/']);
+const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const isNoindex = (a: string) => { const path = attr(a, 'path') ?? ''; return path === '404' || /\bprivate\b/.test(a) || /\bnoindex\b/.test(a); };
+
 function head(a: string) {
   const title = attr(a, 'title') || 'PK Launcher';
   const desc = attr(a, 'desc') || '';
   const og = attr(a, 'og') || 'home';
+  const ogAlt = attr(a, 'ogalt') || `${title.replace(/ — PK Launcher$/, '')}: PK Launcher, a free launcher for Minecraft: Java Edition`;
   const path = attr(a, 'path') ?? '';
   const mood = attr(a, 'mood') || 'pk';
   const url = SITE + path;
+  const noindex = isNoindex(a);
+  const page = [...PAGES, ...EXTRA].find((p) => p.path === path);
+  const graph: object[] = [ORG, SITE_LD];
+  if (!noindex) {
+    graph.push({ '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description: desc, isPartOf: { '@id': `${SITE}#site` }, inLanguage: 'en', primaryImageOfPage: `${SITE}img/og/${og}.png`, ...(APP_PAGES.has(path) ? { about: { '@id': `${SITE}#app` } } : {}) });
+    if (APP_PAGES.has(path)) graph.push(APP);
+    if (path) graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: page ? page.label.replace(/ \(soon\)$/, '') : title.replace(/ — PK Launcher$/, ''), item: url },
+    ] });
+  }
+  const api = /\bapi\b/.test(a) && ACCOUNTS_ENABLED;
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex, follow">' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${url}">`}
 <meta name="theme-color" content="${MOOD_COLOR[mood] || '#141518'}">
 <meta name="color-scheme" content="dark">
+<meta name="author" content="Team RealHackers">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PK Launcher">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}img/og/${og}.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}img/og/${og}.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
-${path === '404' || /\bprivate\b/.test(a) || (/\bnoindex\b/.test(a) && !ACCOUNTS_ENABLED) ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}img/og/${og}.png">
+<meta name="twitter:image:alt" content="${esc(ogAlt)}">
+<link rel="icon" href="${BASE}favicon.ico" sizes="32x32">
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
-<link rel="icon" href="${BASE}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${BASE}img/apple-touch-icon.png">
+<link rel="manifest" href="${BASE}site.webmanifest">
+<link rel="sitemap" type="application/xml" href="${BASE}sitemap.xml">
+${api ? '<link rel="preconnect" href="https://pk-api.pklauncher.workers.dev" crossorigin>' : ''}
+${ld({ '@context': 'https://schema.org', '@graph': graph })}
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"${BASE}*"},"eagerness":"moderate"}]}</script>
 <script>document.documentElement.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')}catch(e){}</script>`;
+}
+
+/** FAQPage from the visible <details><summary>Q</summary><p>A</p></details> blocks of a page. */
+function faq(html: string) {
+  const strip = (x: string) => x.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&rsquo;|&#39;/g, "'").replace(/&ldquo;|&rdquo;|&quot;/g, '"').trim();
+  const qs = [...html.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map((m) => ({ q: strip(m[1]), a: strip(m[2]) })).filter((x) => x.q && x.a);
+  if (qs.length < 2) return '';
+  return ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
 }
 
 function nav(a: string) {
@@ -114,7 +165,7 @@ ${terrain('foot', 'bedrock')}
   <div class="foot__cols">
     <nav aria-label="Footer: product">${['about', 'features', 'rust', 'themes', 'multiplayer', 'ai', 'mobile'].map(link).join('')}</nav>
     <nav aria-label="Footer: players">${['play', 'leaderboard'].map(link).join('')}${ACCOUNTS_ENABLED ? `<a href="${BASE}signup/">Sign up</a><a href="${BASE}signin/">Sign in</a><a href="${BASE}me/">Your profile</a>` : ''}</nav>
-    <nav aria-label="Footer: help">${['download', 'changelog', 'docs', 'bug'].map(link).join('')}<a data-releases href="https://github.com/MrRealORG/PK-Launcher/releases/latest" rel="noopener">GitHub Releases</a></nav>
+    <nav aria-label="Footer: help">${['download', 'changelog', 'docs', 'bug'].map(link).join('')}${DOWNLOAD_URL ? `<a href="${DOWNLOAD_URL}" rel="noopener">Get the build</a>` : ''}</nav>
     <div class="foot__legal">
       <p><b>Not an official Minecraft product.</b> PK Launcher is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang AB. Minecraft artwork seen inside launcher screenshots is © Mojang.</p>
       <p>Rust Edition plays <a href="https://playhorizon.dev" rel="noopener">Horizon</a>, made by the Horizon Team and licensed LGPL-3.0-or-later (earlier code MIT). PK Launcher bundles no Horizon code and is not affiliated with the Horizon Team.</p>
@@ -169,8 +220,12 @@ function pkHtml(): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
+        const indexable = !/<pk-head[^>]*\b(noindex|private)\b/.test(html) && !/<pk-head[^>]*path="404"/.test(html);
+        const faqLd = indexable ? faq(html) : '';
         return html
-          .replace(/<pk-head([^>]*)><\/pk-head>/g, (_m, a) => head(a))
+          .replace(/<pk-head([^>]*)><\/pk-head>/g, (_m, a) => head(a) + faqLd)
+          // No public build yet: links to the private repo's releases would 404, so they become plain "Coming soon" text.
+          .replace(/<a ([^>]*)data-releases([^>]*)>([\s\S]*?)<\/a>/g, (_m, a1, a2, inner) => DOWNLOAD_URL ? `<a ${a1}${a2.replace(/href="[^"]*"/, `href="${DOWNLOAD_URL}"`)}>${inner}</a>` : `<span class="is-soon">${inner} (coming soon)</span>`)
           .replace(/<pk-nav([^>]*)><\/pk-nav>/g, (_m, a) => nav(a))
           .replace(/<pk-footer><\/pk-footer>/g, () => footer())
           .replace(/<pk-terrain([^>]*)><\/pk-terrain>/g, (_m, a) => terrain(attr(a, 'seed') || 'x', attr(a, 'kind') || 'grass', /\bflip\b/.test(a)))
@@ -181,11 +236,34 @@ function pkHtml(): Plugin {
   };
 }
 
+/** sitemap.xml: every indexable page, lastmod = the last git commit that touched it (or the build time). */
+function sitemap(): Plugin {
+  const lastmod = (file: string) => {
+    try { const d = execSync(`git log -1 --format=%ct -- "${file}"`, { cwd: __dirname }).toString().trim(); if (/^\d+$/.test(d)) return new Date(+d * 1000).toISOString().replace(/\.\d{3}Z$/, '+00:00'); } catch { /* no git */ }
+    return new Date().toISOString();
+  };
+  return {
+    name: 'pk-sitemap',
+    apply: 'build',
+    generateBundle() {
+      const rows = [...PAGES, ...EXTRA].filter((p) => {
+        const src = readFileSync(resolve(__dirname, p.path, 'index.html'), 'utf8');
+        const tag = (src.match(/<pk-head[^>]*>/) || [''])[0];
+        return !isNoindex(tag);
+      }).map((p) => {
+        const pr = p.path === '' ? '1.0' : ['download/', 'features/', 'about/'].includes(p.path) ? '0.9' : '0.7';
+        return `  <url><loc>${SITE}${p.path}</loc><lastmod>${lastmod(resolve(__dirname, p.path, 'index.html'))}</lastmod><priority>${pr}</priority></url>`;
+      });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n` });
+    },
+  };
+}
+
 const input: Record<string, string> = { '404': resolve(__dirname, '404.html') };
 for (const p of [...PAGES, ...EXTRA]) input[p.id] = resolve(__dirname, p.path, 'index.html');
 
 export default defineConfig({
   base: BASE,
-  plugins: [pkHtml()],
+  plugins: [pkHtml(), sitemap()],
   build: { target: 'es2020', cssMinify: true, assetsInlineLimit: 2048, rollupOptions: { input } },
 });

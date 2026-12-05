@@ -1,6 +1,7 @@
+import { fastGL } from '../gpu';
 import { $, $$, reduced, finePointer } from '../shared';
 import { paintCTAs, loadRelease } from '../downloads';
-import { SKIN_API } from '../config';
+import { mcSkin } from '../social/mcskin';
 import './home.css';
 
 paintCTAs();
@@ -28,9 +29,7 @@ let api: { setProgress(p: number): void; setPointer(x: number, y: number): void;
 let progress = 0;
 let anchors: Record<string, [number, number, number]> = {};
 
-function hasGL() {
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl')); } catch { return false; }
-}
+function hasGL() { return fastGL(); }
 
 function readProgress() {
   if (still) return 0;
@@ -278,11 +277,13 @@ async function applySkin(name: string, quiet = false) {
   if (skinMsg && !quiet) skinMsg.textContent = 'Loading skin…';
   const p = await bootPlayer();
   try {
-    const img = await loadImg(SKIN_API.replace('{name}', encodeURIComponent(clean)));
+    const found = await mcSkin(clean);
+    if (found.missing) { if (skinMsg) skinMsg.textContent = `No Minecraft: Java Edition player is called “${clean}”. Check the spelling.`; return; }
+    const img = await loadImg(found.url);
     await p?.setSkin(img);
     paintCard(img, clean);
     try { localStorage.setItem('pk.skinName', clean); } catch { /* private mode */ }
-    if (skinMsg) skinMsg.textContent = `Hi ${clean}. Move your cursor, or try the buttons.`;
+    if (skinMsg) skinMsg.textContent = p ? `Hi ${clean}. Move your cursor, or try the buttons.` : `Hi ${clean}. Your face is on the card. The 3D preview needs hardware graphics (add ?3d=1 to try anyway).`;
     if (!quiet) { p?.gesture('wave'); say('👋'); }
   } catch {
     if (skinMsg) skinMsg.textContent = `Couldn't load a skin for “${clean}”. Check the spelling, or try again later.`;
