@@ -1,0 +1,37 @@
+/* ============ Cosmetics showcase ============ */
+.phero h1 em, .cosf h2 em { font-style: normal; color: var(--acc); }
+.cosb { padding-bottom: 40px; }
+.cosb__bar { display: grid; gap: 8px; padding: 6px 0 26px; }
+.cosb__slots, .cosb__rar { display: flex; flex-wrap: wrap; gap: 6px; }
+.skt { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 2px; border: 0; cursor: pointer; background: var(--bg2); color: var(--ink);
+  font: 12px/1 'PK Blockletter', monospace; text-transform: uppercase; -webkit-font-smoothing: none; box-shadow: inset 0 0 0 2px var(--line);
+  transition: background-color .15s, color .15s, box-shadow .15s, transform .14s cubic-bezier(.2,.8,.2,1); }
+.skt small { font: inherit; color: var(--mute); }
+.skt:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px var(--ink); }
+.skt.is-on { background: var(--ink); color: var(--bg); box-shadow: none; }
+.skt.is-on small { color: var(--bg3); }
+.cosg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.cos { --rc: #4A4753; display: flex; flex-direction: column; background: var(--bg2); box-shadow: inset 0 0 0 2px var(--line); transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .2s;
+  animation: cosIn .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 30ms); }
+@keyframes cosIn { from { opacity: 0; transform: translateY(14px); } }
+.cos:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 2px var(--rc); }
+.cos--rare { --rc: #3D7BD9; } .cos--epic { --rc: #9B4FE0; } .cos--legendary { --rc: #F2333F; }
+.cos__img { position: relative; aspect-ratio: 44 / 50; background: var(--bg3); box-shadow: inset 0 -4px 0 var(--rc); overflow: hidden; }
+.cos__img img { width: 100%; height: 100%; object-fit: contain; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.cos:hover .cos__img img { transform: scale(1.04); }
+.cos__body { display: grid; gap: 8px; padding: 14px; }
+.cos__top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.cos__top b { font-size: 16px; }
+.cos__r { font: 11px/1 'PK Blockletter', monospace; text-transform: uppercase; -webkit-font-smoothing: none; color: var(--rc); white-space: nowrap; }
+.cos--common .cos__r { color: var(--mute); }
+.cos p { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.45; }
+.cos__tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.cosf { border-top: 2px solid var(--line); }
+.cosf h2 { margin-bottom: 26px; }
+.cosf__l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.cosf__l li { padding: 20px; background: var(--bg2); color: var(--mute); }
+.cosf__l b { color: var(--ink); display: block; margin-bottom: 4px; }
+.cosf__fine { margin-top: 18px; font-size: 14px; }
+@media (max-width: 760px) { .cosf__l { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cos { animation: none; transition: none; } }
+.rm .cos { animation: none; }

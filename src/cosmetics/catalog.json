@@ -1,0 +1,332 @@
+{
+ "slots": [
+  {
+   "id": "head",
+   "label": "Head"
+  },
+  {
+   "id": "above",
+   "label": "Above head"
+  },
+  {
+   "id": "neck",
+   "label": "Neck"
+  },
+  {
+   "id": "back",
+   "label": "Back"
+  },
+  {
+   "id": "aura",
+   "label": "Aura"
+  },
+  {
+   "id": "trail",
+   "label": "Trail"
+  },
+  {
+   "id": "pet",
+   "label": "Companion"
+  },
+  {
+   "id": "effect",
+   "label": "Emote effect"
+  }
+ ],
+ "rarities": [
+  "common",
+  "rare",
+  "epic",
+  "legendary"
+ ],
+ "items": [
+  {
+   "id": "top_hat",
+   "name": "Top Hat",
+   "slot": "head",
+   "rarity": "rare",
+   "about": "Felt top hat with a silk band, steel buckle and a swaying plume",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "frost_crown",
+   "name": "Frost Crown",
+   "slot": "head",
+   "rarity": "epic",
+   "about": "Faceted ice crown with a pulsing ruby and drifting frost",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "cat_ears",
+   "name": "Cat Ears",
+   "slot": "head",
+   "rarity": "common",
+   "about": "Soft fur ears that twitch now and then",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "headphones",
+   "name": "Headphones",
+   "slot": "head",
+   "rarity": "rare",
+   "about": "Studio cans with steel sliders and an LED that pulses to the beat",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "halo",
+   "name": "Halo",
+   "slot": "above",
+   "rarity": "rare",
+   "about": "A warm double ring that turns, glows and sheds sparks",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "scarf",
+   "name": "Scarf",
+   "slot": "neck",
+   "rarity": "common",
+   "about": "Chunky knit scarf with stripes, a knot and tails that swing as you run",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "backpack",
+   "name": "Backpack",
+   "slot": "back",
+   "rarity": "common",
+   "about": "Canvas explorer pack with a leather flap, steel buckles and a bedroll",
+   "animated": false,
+   "free": true
+  },
+  {
+   "id": "voxel_wings",
+   "name": "Voxel Wings",
+   "slot": "back",
+   "rarity": "epic",
+   "about": "Layered feather wings that beat harder when you run (not a cape)",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "orbit",
+   "name": "Orbit",
+   "slot": "aura",
+   "rarity": "rare",
+   "about": "Three ruby gems on tilted orbits, each with a glowing tail",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "cube_buddy",
+   "name": "Cube Buddy",
+   "slot": "pet",
+   "rarity": "rare",
+   "about": "A hovering cube friend with a screen face, blinking eyes and a little thruster",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "ember_crown",
+   "name": "Ember Crown",
+   "slot": "head",
+   "rarity": "legendary",
+   "about": "Obsidian crown with flickering flame points and rising embers",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "oni_horns",
+   "name": "Oni Horns",
+   "slot": "head",
+   "rarity": "epic",
+   "about": "Curved obsidian horns with molten cracks that breathe",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "pixel_shades",
+   "name": "Pixel Shades",
+   "slot": "head",
+   "rarity": "common",
+   "about": "Chunky red-lens shades with a sliding glint",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "beanie_pom",
+   "name": "Pom Beanie",
+   "slot": "head",
+   "rarity": "common",
+   "about": "Knit beanie with a folded cuff and a bouncy pom-pom",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "shard_halo",
+   "name": "Shard Halo",
+   "slot": "above",
+   "rarity": "legendary",
+   "about": "Eight crystal shards circling above you, each bobbing on its own",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "pixel_heart",
+   "name": "Pixel Heart",
+   "slot": "above",
+   "rarity": "rare",
+   "about": "A beating pixel heart that floats above your head",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "nether_wings",
+   "name": "Nether Wings",
+   "slot": "back",
+   "rarity": "legendary",
+   "about": "Bat-bone wings with glowing veins, slow and powerful (not a cape)",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "jet_pack",
+   "name": "Jet Pack",
+   "slot": "back",
+   "rarity": "epic",
+   "about": "Twin-tank jet pack with fins and flickering exhaust",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "katana_back",
+   "name": "Back Katana",
+   "slot": "back",
+   "rarity": "rare",
+   "about": "A sheathed blade slung across your back: lacquered saya, steel guard, wrapped grip",
+   "animated": false,
+   "free": false
+  },
+  {
+   "id": "rune_ring",
+   "name": "Rune Ring",
+   "slot": "aura",
+   "rarity": "epic",
+   "about": "Twelve glowing rune tablets turning around your waist",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "ember_aura",
+   "name": "Ember Aura",
+   "slot": "aura",
+   "rarity": "rare",
+   "about": "A glowing ground ring and embers drifting up around you",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "flame_trail",
+   "name": "Flame Trail",
+   "slot": "trail",
+   "rarity": "epic",
+   "about": "Little flames lick your heels and stream behind you as you run",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "spark_trail",
+   "name": "Spark Trail",
+   "slot": "trail",
+   "rarity": "rare",
+   "about": "Bright sparks that skip off your footsteps",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "dust_steps",
+   "name": "Dust Steps",
+   "slot": "trail",
+   "rarity": "common",
+   "about": "Soft dust puffs where you walk",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "mini_dragon",
+   "name": "Mini Dragon",
+   "slot": "pet",
+   "rarity": "legendary",
+   "about": "A pocket obsidian dragon with beating wings, a swishing tail and ember eyes",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "lantern_wisp",
+   "name": "Lantern Wisp",
+   "slot": "pet",
+   "rarity": "epic",
+   "about": "A swinging iron lantern with a living flame inside",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "confetti_pop",
+   "name": "Confetti Pop",
+   "slot": "effect",
+   "rarity": "common",
+   "about": "A burst of confetti when you emote",
+   "animated": true,
+   "free": true
+  },
+  {
+   "id": "gg_burst",
+   "name": "GG Burst",
+   "slot": "effect",
+   "rarity": "rare",
+   "about": "Big pixel \"GG\" pops above you with a ring of sparks",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "thunder_clap",
+   "name": "Thunder Clap",
+   "slot": "effect",
+   "rarity": "legendary",
+   "about": "A lightning bolt strikes beside you and a shock ring rolls out",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "war_banner",
+   "name": "War Banner",
+   "slot": "back",
+   "rarity": "legendary",
+   "about": "A PK battle standard on your back: the flag ripples frame by frame, the finial shimmers (not a cape)",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "spirit_fox",
+   "name": "Spirit Fox",
+   "slot": "pet",
+   "rarity": "epic",
+   "about": "A floating three-tailed spirit fox: it blinks, twitches its ears and trails foxfire from shimmering tails",
+   "animated": true,
+   "free": false
+  },
+  {
+   "id": "glitch_field",
+   "name": "Glitch Field",
+   "slot": "aura",
+   "rarity": "legendary",
+   "about": "Reality glitches around you: blocks jump between frames, a scanline ring sweeps your body and the floor scans",
+   "animated": true,
+   "free": false
+  }
+ ]
+}

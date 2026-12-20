@@ -35,6 +35,7 @@ export const VERSION = '1.4.0';
  * the SDK answers every call with { ok: false, code: 'not_live' } and the pages say so.
  * ACCOUNTS_ENABLED: false keeps the account pages out of the nav, sitemap and search (noindex).
  * They still build, and ?accounts=preview shows them in their working state against the stub.
+ * VITE_PK_API (build-time env) points a local/preview build at another API, e.g. a local `wrangler dev`.
  */
-export const API_BASE: string = 'https://pk-api.pklauncher.workers.dev';
+export const API_BASE: string = (import.meta.env?.VITE_PK_API as string | undefined) ?? 'https://pk-api.pklauncher.workers.dev';
 export const ACCOUNTS_ENABLED: boolean = true;

@@ -447,3 +447,21 @@ html:has(.p-landing) { background: #0B0B0E; }
   .p-landing .turn__in { grid-template-columns: 1fr; }
   .p-landing .stg--turn { height: 50vh; }
 }
+
+/* ---- skins + cosmetics teaser ---- */
+.p-landing .wear { padding: 120px 0 0; }
+.p-landing .wear__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
+.p-landing .wear__card { display: grid; gap: 10px; align-content: start; padding: 22px 22px 26px; border-radius: 28px; background: #16161B; box-shadow: var(--sh), 0 0 0 1px var(--hair); text-decoration: none; color: inherit;
+  transition: transform .45s var(--ez), box-shadow .45s var(--ez); }
+.p-landing .wear__card:hover { transform: translateY(-4px); }
+.p-landing .wear__card .label { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.p-landing .wear__card b { font-size: 24px; letter-spacing: -.01em; }
+.p-landing .wear__line { color: var(--mute); }
+.p-landing .wear__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border-radius: 18px; background: #1E1E24; padding: 10px 6px 0; overflow: hidden; }
+.p-landing .wear__row img, .p-landing .wear__one img { width: 100%; height: auto; transition: transform .6s var(--ez); }
+.p-landing .wear__card:hover .wear__row img { transform: translateY(-6px); }
+.p-landing .wear__card:hover .wear__row img:nth-child(2n) { transform: translateY(-10px); }
+.p-landing .wear__one { border-radius: 18px; background: #1E1E24; overflow: hidden; display: grid; place-items: center; aspect-ratio: 16 / 10.6; }
+.p-landing .wear__one img { height: 100%; width: auto; }
+.p-landing .wear__card:hover .wear__one img { transform: scale(1.05); }
+@media (max-width: 860px) { .p-landing .wear__grid { grid-template-columns: 1fr; } .p-landing .wear { padding-top: 80px; } }

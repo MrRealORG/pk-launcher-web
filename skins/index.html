@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Skins Marketplace: original Minecraft skins — PK Launcher" desc="Browse original Minecraft: Java Edition skins made by PK players. Turn them in 3D, download the PNG for free, like your favourites and share your own." og="skins" path="skins/" mood="pk" api></pk-head>
+</head>
+<body class="p-skins">
+<pk-nav active="skins"></pk-nav>
+<main id="main">
+<header class="phero wrap skh">
+  <div class="phero__kick"><span class="label"><i>07</i> / Skins</span><span class="tag tag--plain" id="skCount">PK Originals</span><span class="tag tag--soon is-off" id="skOffline" hidden>Community offline</span></div>
+  <div class="phero__row">
+    <h1 class="px d1 shade rv">Wear <em>something</em> new.</h1>
+    <div class="skh__side rv" style="--i:1">
+      <p class="lede">Original skins made by PK players. Turn any of them in 3D, download the PNG, or send it straight to PK Launcher. Every skin here is free.</p>
+      <div class="skh__cta"><a class="btn btn--sm" href="{{B}}skins/upload/">Share your skin</a><a class="btn btn--sm btn--line" href="#skGrid">Browse</a></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap skb" aria-label="Skins">
+  <div class="skb__bar" id="skBar">
+    <div class="skb__sort" role="tablist" aria-label="Sort">
+      <button role="tab" data-sort="new" aria-selected="true">New</button>
+      <button role="tab" data-sort="popular" aria-selected="false" tabindex="-1">Popular</button>
+      <button role="tab" data-sort="downloads" aria-selected="false" tabindex="-1">Most downloaded</button>
+    </div>
+    <form class="skb__search" role="search" id="skSearch" autocomplete="off">
+      <label class="sr" for="skQ">Search skins</label>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h1v1h1v4h-1v1h-1v1h1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9V9H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h3V6h1V4H9V3z" fill="currentColor"/></svg>
+      <input id="skQ" type="search" maxlength="40" spellcheck="false" placeholder="Search skins or creators">
+    </form>
+  </div>
+  <div class="skb__tags" id="skTags" role="group" aria-label="Tags">
+    <button class="skt is-on" data-tag="" aria-pressed="true">All</button>
+    <label class="skt skt--free"><input type="checkbox" id="skFree"><span>Free only</span></label>
+  </div>
+  <p class="note skb__note" id="skNote" hidden></p>
+  <ol class="skg" id="skGrid" aria-live="polite" aria-busy="true"></ol>
+  <p class="skb__none mute" id="skNone" hidden>No skins match. Try another tag, or <a href="{{B}}skins/upload/">share the first one</a>.</p>
+  <div class="skb__more"><button class="btn btn--line" id="skMore" hidden>Load more</button></div>
+</section>
+
+<section class="wrap sec--tight skhow" aria-labelledby="skHowT">
+  <h2 class="px d3" id="skHowT">Use a skin <em>in three steps.</em></h2>
+  <ol class="skhow__l">
+    <li><b class="px">1</b><span><b>Pick one</b> and open it. Drag to turn it and try the moves.</span></li>
+    <li><b class="px">2</b><span><b>Use in PK Launcher</b>, or download the PNG and open <i>Skins</i> in the launcher.</span></li>
+    <li><b class="px">3</b><span><b>Play.</b> Friends with PK see it in the lobby, on any server.</span></li>
+  </ol>
+  <p class="skhow__fine mute">Only original work is allowed here: no characters, logos or art you don't own. See something that breaks this? Open the skin and press <b>Report</b>.</p>
+</section>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/skins.ts"></script>
+</body>
+</html>

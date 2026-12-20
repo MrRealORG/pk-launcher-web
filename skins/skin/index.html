@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Skin — PK Launcher Skins" desc="An original Minecraft skin on the PK Launcher Skins Marketplace: turn it in 3D, download the PNG or use it in PK Launcher." og="skins" path="skins/skin/" mood="pk" api noindex></pk-head>
+</head>
+<body class="p-skin">
+<pk-nav active="skins"></pk-nav>
+<main id="main">
+<div class="wrap skd" id="skd">
+  <nav class="skd__crumbs label" aria-label="Breadcrumb"><a href="{{B}}skins/">Skins</a> <i>/</i> <span id="sdCrumb">Skin</span></nav>
+  <div class="skd__grid">
+    <figure class="skd__stage" id="sdStage">
+      <img class="skd__poster" id="sdPoster" alt="" width="440" height="560" hidden>
+      <canvas class="skd__gl" id="sdGl" aria-label="3D skin preview. Drag to turn it." role="img"></canvas>
+      <div class="skd__hint label" id="sdHint">Drag to turn</div>
+      <div class="skd__moves" role="group" aria-label="Moves">
+        <button data-move="wave">Wave</button><button data-move="walk">Walk</button><button data-move="jump">Jump</button><button data-move="sixseven">6 7</button><button data-move="nod">Nod</button><button data-move="look">Look</button>
+        <button data-spin aria-pressed="false" class="skd__spin">Spin</button>
+      </div>
+    </figure>
+    <div class="skd__info">
+      <div class="skd__tags" id="sdTags"></div>
+      <h1 class="px d2" id="sdName">Loading…</h1>
+      <a class="skd__by" id="sdBy" href="{{B}}skins/"></a>
+      <p class="skd__desc" id="sdDesc"></p>
+      <dl class="skd__stats" id="sdStats"></dl>
+      <div class="skd__acts">
+        <a class="btn" id="sdUse" href="#">Use in PK Launcher</a>
+        <a class="btn btn--line" id="sdDl" href="#" download>Download PNG</a>
+        <button class="btn btn--line skd__like" id="sdLike" aria-pressed="false"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1h2v1h2V1h2v1h1v2H7v1H6v1H5v1H3V6H2V5H1V4H0V2h1z" fill="currentColor"/></svg><span>Like</span></button>
+      </div>
+      <details class="skd__how" id="sdHow">
+        <summary>Nothing opened?</summary>
+        <ol>
+          <li>Download the PNG with <b>Download PNG</b>.</li>
+          <li>In PK Launcher open <b>Skins</b>, press <b>Add skin</b> and pick the file. Choose <b id="sdModel">Classic</b> arms.</li>
+          <li>Press <b>Use</b>. Friends with PK see it in the lobby.</li>
+        </ol>
+        <button class="btn btn--sm btn--line" id="sdCopy" type="button">Copy skin link</button>
+      </details>
+      <p class="skd__msg note" id="sdMsg" hidden></p>
+      <div class="skd__fine">
+        <span class="label" id="sdModelTag">Classic arms</span>
+        <button class="skd__report" id="sdReport" type="button">Report</button>
+        <button class="skd__report" id="sdDelete" type="button" hidden>Delete my skin</button>
+      </div>
+    </div>
+  </div>
+  <section class="skd__more" aria-labelledby="sdMoreT">
+    <h2 class="px d4" id="sdMoreT">More like this</h2>
+    <ol class="skg skg--row" id="sdMore"></ol>
+  </section>
+</div>
+
+<dialog class="skrep" id="sdRepDlg" aria-labelledby="sdRepT">
+  <form method="dialog" id="sdRepForm">
+    <h2 class="px d4" id="sdRepT">Report this skin</h2>
+    <p class="mute">Moderators look at every report. Three reports hide a skin until it is checked.</p>
+    <fieldset class="skrep__r" id="sdRepReasons"><legend class="sr">Reason</legend></fieldset>
+    <label class="skf__l" for="sdRepNote">Anything else? <small>(optional)</small></label>
+    <textarea id="sdRepNote" maxlength="300" rows="3"></textarea>
+    <p class="skrep__msg note" id="sdRepMsg" hidden></p>
+    <div class="skrep__acts"><button class="btn btn--sm btn--line" value="cancel" formnovalidate>Cancel</button><button class="btn btn--sm" id="sdRepGo" value="send">Send report</button></div>
+  </form>
+</dialog>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/skin.ts"></script>
+</body>
+</html>
