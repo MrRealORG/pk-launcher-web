@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-mood="pk">
+<head>
+<pk-head title="Share a skin — PK Launcher Skins" desc="Share your own original Minecraft skin on the PK Launcher Skins Marketplace." og="skins" path="skins/upload/" mood="pk" api noindex></pk-head>
+</head>
+<body class="p-skup">
+<pk-nav active="skins"></pk-nav>
+<main id="main">
+<div class="wrap sku">
+  <nav class="skd__crumbs label" aria-label="Breadcrumb"><a href="{{B}}skins/">Skins</a> <i>/</i> <span>Share a skin</span></nav>
+  <div class="sku__grid">
+    <div class="sku__copy">
+      <h1 class="px d2">Share <em>your</em> skin.</h1>
+      <p class="lede">Upload a 64x64 skin you made yourself. It shows up in the marketplace for every PK player, with your name on it.</p>
+      <ul class="sku__rules">
+        <li><b>Your own work only.</b> No characters, logos or art from games, films or brands.</li>
+        <li><b>64x64 PNG</b> (old 64x32 skins work too), up to 16 KB.</li>
+        <li><b>Free for everyone.</b> Players can download it and wear it.</li>
+        <li>Three reports hide a skin until a moderator checks it.</li>
+      </ul>
+    </div>
+    <form class="sku__box" id="upForm" novalidate>
+      <div class="sku__gate note" id="upGate" hidden></div>
+      <fieldset id="upFields">
+        <label class="sku__drop" id="upDrop" for="upFile">
+          <canvas class="sku__prev" id="upPrev" width="440" height="560" aria-hidden="true"></canvas>
+          <span class="sku__dropt" id="upDropT"><b>Drop your skin here</b><small>or click to pick a PNG</small></span>
+          <input id="upFile" type="file" accept="image/png" class="sr">
+        </label>
+        <p class="sku__err note" id="upFileErr" hidden></p>
+        <label class="skf__l" for="upName">Name</label>
+        <input id="upName" maxlength="32" minlength="2" required placeholder="Ember Knight" autocomplete="off">
+        <label class="skf__l" for="upDesc">Description <small>(optional)</small></label>
+        <textarea id="upDesc" maxlength="280" rows="2" placeholder="What makes it yours?"></textarea>
+        <span class="skf__l">Arms</span>
+        <div class="sku__arms" role="radiogroup" aria-label="Arms">
+          <label><input type="radio" name="model" value="classic" checked><span>Classic (4 px)</span></label>
+          <label><input type="radio" name="model" value="slim"><span>Slim (3 px)</span></label>
+        </div>
+        <span class="skf__l">Tags <small>(up to 5)</small></span>
+        <div class="sku__tags" id="upTags"></div>
+        <label class="sku__own"><input type="checkbox" id="upOwn"><span>I made this skin myself. It has no characters, logos or art I don't own.</span></label>
+        <button class="btn sku__go" id="upGo" type="submit">Share skin</button>
+        <p class="sku__msg note" id="upMsg" hidden></p>
+      </fieldset>
+    </form>
+  </div>
+</div>
+</main>
+<pk-footer></pk-footer>
+<script type="module" src="/src/pages/skin-upload.ts"></script>
+</body>
+</html>

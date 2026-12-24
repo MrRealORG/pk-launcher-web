@@ -1,0 +1,168 @@
+[
+ {
+  "id": "pk-ember-knight",
+  "file": "ember-knight.png",
+  "name": "Ember Knight",
+  "tags": [
+   "armor",
+   "fantasy",
+   "pvp"
+  ],
+  "description": "Obsidian plate with molten seams and a horned visor helm.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-frost-ranger",
+  "file": "frost-ranger.png",
+  "name": "Frost Ranger",
+  "tags": [
+   "winter",
+   "fantasy"
+  ],
+  "description": "A blue travelling cloak with a fur-lined hood and frost stitching.",
+  "model": "slim"
+ },
+ {
+  "id": "pk-neon-runner",
+  "file": "neon-runner.png",
+  "name": "Neon Runner",
+  "tags": [
+   "street",
+   "sci-fi"
+  ],
+  "description": "Black techwear with glowing cyan and magenta lines and a backwards cap.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-moss-golem",
+  "file": "moss-golem.png",
+  "name": "Moss Golem",
+  "tags": [
+   "nature",
+   "fantasy"
+  ],
+  "description": "Living stone wrapped in moss, with warm amber eyes.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-byte-bot",
+  "file": "byte-bot.png",
+  "name": "Byte Bot",
+  "tags": [
+   "robot",
+   "sci-fi",
+   "cute"
+  ],
+  "description": "A friendly service bot with a pixel screen face and a PK red core.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-pumpkin-pal",
+  "file": "pumpkin-pal.png",
+  "name": "Pumpkin Pal",
+  "tags": [
+   "spooky",
+   "cute"
+  ],
+  "description": "A grinning pumpkin head in patched denim overalls.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-fox-hoodie",
+  "file": "fox-hoodie.png",
+  "name": "Fox Hoodie",
+  "tags": [
+   "animal",
+   "hoodie",
+   "cute"
+  ],
+  "description": "An orange fox hoodie with pointy ears and a cream muzzle pocket.",
+  "model": "slim"
+ },
+ {
+  "id": "pk-sky-pilot",
+  "file": "sky-pilot.png",
+  "name": "Sky Pilot",
+  "tags": [
+   "retro"
+  ],
+  "description": "Leather flight jacket, brass goggles and a long red scarf.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-desert-nomad",
+  "file": "desert-nomad.png",
+  "name": "Desert Nomad",
+  "tags": [
+   "fantasy",
+   "nature"
+  ],
+  "description": "Layered sand wraps, a face scarf and sun-worn boots.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-pk-courier",
+  "file": "pk-courier.png",
+  "name": "PK Courier",
+  "tags": [
+   "pk",
+   "street"
+  ],
+  "description": "PK red courier jacket, cap and a messenger strap. Delivers launches.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-mono",
+  "file": "mono.png",
+  "name": "Mono",
+  "tags": [
+   "minimal"
+  ],
+  "description": "Black tee, white trousers, nothing extra. Clean.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-panda-chef",
+  "file": "panda-chef.png",
+  "name": "Panda Chef",
+  "tags": [
+   "animal",
+   "cute"
+  ],
+  "description": "A panda in chef whites with a tall hat and a red neckerchief.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-void-mage",
+  "file": "void-mage.png",
+  "name": "Void Mage",
+  "tags": [
+   "fantasy",
+   "spooky"
+  ],
+  "description": "A deep violet robe with star trim and eyes that glow in the dark.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-arena-duelist",
+  "file": "arena-duelist.png",
+  "name": "Arena Duelist",
+  "tags": [
+   "pvp",
+   "street"
+  ],
+  "description": "Sleeveless red and black fight gear, wrist wraps and a headband.",
+  "model": "classic"
+ },
+ {
+  "id": "pk-lime-skater",
+  "file": "lime-skater.png",
+  "name": "Lime Skater",
+  "tags": [
+   "street",
+   "retro"
+  ],
+  "description": "Oversized lime tee, grey cargos and checkered shoes.",
+  "model": "slim"
+ }
+]

@@ -5,7 +5,7 @@
 .stratum--last { padding-bottom: 200px; }
 .stratum__in { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
 .stratum__depth { position: sticky; top: 40px; align-self: start; display: grid; gap: 8px; }
-.stratum__depth .px { font-size: clamp(30px, 3.4vw, 48px); color: var(--t4); text-shadow: .1em .1em 0 rgba(0,0,0,.4); }
+.stratum__depth .px { font-size: clamp(26px, 2.6vw, 40px); color: var(--t4); text-shadow: .1em .1em 0 rgba(0,0,0,.4); }
 .stratum__body { max-width: 760px; }
 .stratum__body h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; }
 .stratum__lede { color: var(--mute); margin-top: -6px; }

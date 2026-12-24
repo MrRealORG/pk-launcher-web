@@ -16,8 +16,10 @@ export const PAGES = [
   { id: 'leaderboard', path: 'leaderboard/', label: 'Leaderboard', short: 'Ranks', slot: 4, desc: '' },
   { id: 'features', path: 'features/', label: 'Features', short: 'Features', slot: 5, desc: '' },
   { id: 'rust', path: 'rust-edition/', label: 'Rust Edition', short: 'Rust', slot: 6, desc: '' },
-  { id: 'themes', path: 'themes/', label: 'Themes', short: 'Themes', slot: 7, desc: '' },
+  { id: 'skins', path: 'skins/', label: 'Skins', short: 'Skins', slot: 7, desc: '' },
   { id: 'download', path: 'download/', label: 'Download (soon)', short: 'Soon', slot: 8, desc: '' },
+  { id: 'cosmetics', path: 'cosmetics/', label: 'Cosmetics', short: 'Cosmetics', slot: 9, desc: 'Hats, wings, pets and auras' },
+  { id: 'themes', path: 'themes/', label: 'Themes', short: 'Themes', slot: 9, desc: '11 launcher looks, 8 animated' },
   { id: 'multiplayer', path: 'multiplayer/', label: 'Multiplayer', short: 'Servers', slot: 9, desc: 'Servers, LAN and quick join' },
   { id: 'ai', path: 'ai/', label: 'AI & MCP', short: 'AI', slot: 9, desc: 'PK Assistant and MCP' },
   { id: 'mobile', path: 'mobile/', label: 'Mobile', short: 'Mobile', slot: 9, desc: 'The Android companion' },
@@ -36,6 +38,9 @@ export const EXTRA = [
   { id: 'account', path: 'account/', label: 'Account' },
   { id: 'settings', path: 'account/settings/', label: 'Settings' },
   { id: 'app', path: 'app/', label: 'Web app' },
+  { id: 'skin', path: 'skins/skin/', label: 'Skin' },
+  { id: 'creator', path: 'skins/creator/', label: 'Creator' },
+  { id: 'upload', path: 'skins/upload/', label: 'Share a skin' },
 ];
 
 const attr = (s: string, k: string) => (s.match(new RegExp(`${k}="([^"]*)"`)) || [])[1];
@@ -163,7 +168,7 @@ ${terrain('foot', 'bedrock')}
 <div class="foot__in">
   <div class="foot__big px" aria-hidden="true" data-t="PK"></div>
   <div class="foot__cols">
-    <nav aria-label="Footer: product">${['about', 'features', 'rust', 'themes', 'multiplayer', 'ai', 'mobile'].map(link).join('')}</nav>
+    <nav aria-label="Footer: product">${['about', 'features', 'skins', 'cosmetics', 'rust', 'themes', 'multiplayer', 'ai', 'mobile'].map(link).join('')}</nav>
     <nav aria-label="Footer: players">${['play', 'leaderboard'].map(link).join('')}${ACCOUNTS_ENABLED ? `<a href="${BASE}signup/">Sign up</a><a href="${BASE}signin/">Sign in</a><a href="${BASE}me/">Your profile</a>` : ''}</nav>
     <nav aria-label="Footer: help">${['download', 'changelog', 'docs', 'bug'].map(link).join('')}${DOWNLOAD_URL ? `<a href="${DOWNLOAD_URL}" rel="noopener">Get the build</a>` : ''}</nav>
     <div class="foot__legal">

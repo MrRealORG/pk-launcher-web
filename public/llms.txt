@@ -15,6 +15,8 @@ Coming soon (not in a public release): Studio (record and edit clips), PK Client
 - [Features](https://pklauncher.xyz/features/): everything in 1.4.0, plus what is being built
 - [Download](https://pklauncher.xyz/download/): download status (coming soon) and system requirements
 - [Rust Edition](https://pklauncher.xyz/rust-edition/): how PK Launcher plays Horizon
+- [Skins Marketplace](https://pklauncher.xyz/skins/): original skins by PK players, free to download, with 3D previews; signed-in players can share their own
+- [Cosmetics](https://pklauncher.xyz/cosmetics/): hats, wings, pets, auras and effects coming in the next update (visual only, no capes)
 - [Themes](https://pklauncher.xyz/themes/): the built-in looks
 - [Multiplayer](https://pklauncher.xyz/multiplayer/): servers, friends and party
 - [AI & MCP](https://pklauncher.xyz/ai/): PK Assistant, providers and keys
